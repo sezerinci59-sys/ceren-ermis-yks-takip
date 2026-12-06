@@ -92,3 +92,17 @@
 .giris-form input { font-size: 26px; letter-spacing: 0.3em; }
 .giris-hata { min-height: 20px; font-size: 14px; color: var(--kirmizi); }
 .giris-not { margin-top: 18px; }
+
+/* ---- Ek önizleme ---- */
+.ek-kucuk { position: relative; display: block; aspect-ratio: 1; background: var(--kagit-koyu); overflow: hidden; }
+.ek-kucuk img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ek-kucuk-bos { position: absolute; inset: 0; }
+.ek-etiket { display: grid; place-items: center; font-size: 12px; color: var(--soluk); border: 1px solid var(--cizgi); background: transparent; }
+.ek-yukleniyor { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--murekkep); opacity: 0.5; transform-origin: left; animation: ek-yuk 1.4s ease-in-out infinite; }
+@keyframes ek-yuk { 0% { transform: scaleX(0.05); } 60% { transform: scaleX(0.8); } 100% { transform: scaleX(0.05); } }
+.ek-buyuk-foto { width: 100%; height: auto; display: block; background: var(--kagit-koyu); }
+.ek-buyuk-bos { aspect-ratio: 4 / 3; background: var(--kagit-koyu); }
+.ek-youtube { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.ek-youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ek-satir { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; text-decoration: none; border-bottom: 1px solid var(--cizgi); }
+.ek-satir > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
