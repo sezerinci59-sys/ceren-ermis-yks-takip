@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
-import { acikKonu, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
+import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
 import { bugun, goreceli, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import '../../stiller/bugun.css'
@@ -22,7 +22,7 @@ function blokBaslik(b: PlanBlok, konu?: Konu): string {
   return konu && tip ? `${ad}, ${tip}` : ad
 }
 
-const dersAdi = (k?: Konu) => (k ? `${k.sinav} ${k.ders}` : '')
+const dersAdi = (k?: Konu) => (k ? dersEtiket(k) : "")
 
 const calismaTipi = (t: string): CalismaTip => (t === 'konu' || t === 'soru' || t === 'tekrar' || t === 'deneme' ? t : 'soru')
 
@@ -370,7 +370,7 @@ function KonuTekrarPanel({ konu, kapat }: { konu: Konu; kapat: () => void }) {
   }
   return (
     <div className="yaptim">
-      <p className="kucuk panel-bilgi">{konu.sinav} {konu.ders}{gun ? `, ${gun}. gün tekrarı` : ''}. Soru çözdüysen sayıları gir, istersen boş bırak.</p>
+      <p className="kucuk panel-bilgi">{dersEtiket(konu)}{gun ? `, ${gun}. gün tekrarı` : ''}. Soru çözdüysen sayıları gir, istersen boş bırak.</p>
       <SayiAlanlari d={d} set={(p) => setD((x) => ({ ...x, ...p }))} />
       <div className="panel-dugmeler tek">
         <Bas className="dugme dolu" onClick={bitti}>Tekrar ettim</Bas>
