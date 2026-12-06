@@ -1,10 +1,26 @@
+import '@fontsource/fraunces/400.css'
+import '@fontsource/fraunces/600.css'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import './stiller/temel.css'
+import './stiller/bilesenler.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { HashRouter } from 'react-router-dom'
+import { Toaster } from 'sonner'
+import { MotionConfig } from 'motion/react'
+import App from './App'
+import { baslat } from './lib/depo'
+
+baslat()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <App />
+      </HashRouter>
+      <Toaster position="top-center" visibleToasts={3} gap={6} offset={14} />
+    </MotionConfig>
   </StrictMode>,
 )

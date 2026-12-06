@@ -1,122 +1,93 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { AnimatePresence, motion } from 'motion/react'
+import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
+import Giris from './ekranlar/Giris'
+import KocKabuk from './ekranlar/koc/KocKabuk'
+import Bugun from './ekranlar/ogrenci/Bugun'
+import Denemeler from './ekranlar/ogrenci/Denemeler'
+import KonuDetay from './ekranlar/ogrenci/KonuDetay'
+import Konular from './ekranlar/ogrenci/Konular'
+import Sayac from './ekranlar/ogrenci/Sayac'
+import YanlisEkle from './ekranlar/ogrenci/YanlisEkle'
+import { useDurum } from './lib/depo'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
+  const d = useDurum()
+  if (!d.hazir) return null
+  if (!d.oturum) return <Giris />
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <SenkronIsareti />
+      <Routes>
+        <Route path="/koc/*" element={d.oturum.rol === 'koc' ? <KocKabuk /> : <Navigate to="/" replace />} />
+        <Route path="/*" element={d.oturum.rol === 'koc' && !sessionStorage.getItem('koc-ogrenci-gorunumu') ? <Navigate to="/koc" replace /> : <OgrenciKabuk />} />
+      </Routes>
     </>
   )
 }
 
-export default App
+/** Öğrenci tarafı: sayfalar + alt menü. Sayfa geçişleri hafif kaymayla. */
+function OgrenciKabuk() {
+  const konum = useLocation()
+  // Konu detayı kendi içinde paylaşılan öğe geçişi kullanır; anahtar ana sekmeye göre
+  const anahtar = konum.pathname.split('/')[1] || 'bugun'
+  return (
+    <div className="ogrenci-kabuk">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.main
+          key={anahtar}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ ...YAY, opacity: { duration: 0.15 } }}
+        >
+          <Routes location={konum}>
+            <Route path="/" element={<Bugun />} />
+            <Route path="/konular" element={<Konular />} />
+            <Route path="/konular/:id" element={<KonuDetay />} />
+            <Route path="/ekle" element={<YanlisEkle />} />
+            <Route path="/denemeler" element={<Denemeler />} />
+            <Route path="/sayac" element={<Sayac />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </motion.main>
+      </AnimatePresence>
+      {anahtar !== 'sayac' && <AltMenu />}
+    </div>
+  )
+}
+
+const SEKMELER = [
+  { yol: '/', ad: 'Bugün' },
+  { yol: '/konular', ad: 'Konular' },
+  null, // ortadaki ekle düğmesi
+  { yol: '/denemeler', ad: 'Denemeler' },
+  { yol: '/sayac', ad: 'Sayaç' },
+]
+
+function AltMenu() {
+  const git = useNavigate()
+  const konum = useLocation()
+  return (
+    <nav className="alt-menu" aria-label="Ana menü">
+      {SEKMELER.map((s) =>
+        s ? (
+          <NavLink key={s.yol} to={s.yol} end={s.yol === '/'} className={({ isActive }) => (isActive || (s.yol === '/konular' && konum.pathname.startsWith('/konular')) ? 'aktif' : '')}>
+            {({ isActive }) => (
+              <>
+                {s.ad}
+                {(isActive || (s.yol === '/konular' && konum.pathname.startsWith('/konular'))) && (
+                  <motion.span layoutId="alt-menu-cizgi" className="alt-menu-cizgi" transition={YAY} />
+                )}
+              </>
+            )}
+          </NavLink>
+        ) : (
+          <Bas key="ekle" className="alt-menu-ekle" aria-label="Yanlış ekle" onClick={() => git('/ekle')}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </Bas>
+        ),
+      )}
+    </nav>
+  )
+}

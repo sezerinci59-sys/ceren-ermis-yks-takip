@@ -1,0 +1,130 @@
+/* Defter kimliği: sıcak kâğıt, mürekkep, tek vurgu (kırmızı kalem) ve üç fosfor. */
+
+@font-face {
+  font-family: 'Mutlu';
+  src: url('/fonts/hand-writing-mutlu.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --kagit: #f4efe4;
+  --kagit-koyu: #ece5d6;
+  --murekkep: #1e2433;
+  --soluk: #6b6a66;
+  --silik: #9a978f;
+  --cizgi: #d9d0bd;
+  --kirmizi: #b8312f;
+  --kare: rgba(70, 90, 120, 0.07);
+  --not-kagidi: #faf3d4;
+
+  /* Fosfor kalemler: her rengin tek anlamı var */
+  --f-yesil: rgba(120, 205, 120, 0.5); /* yapıldı, bitti, çözüldü */
+  --f-sari: rgba(255, 214, 64, 0.55); /* tekrar zamanı */
+  --f-kirmizi: rgba(255, 110, 110, 0.42); /* yanlış, çözülmedi */
+
+  --el: 'Mutlu', cursive;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --kenar: 22px;
+  --menu-h: 72px;
+  --yay: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--kagit);
+  color: var(--murekkep);
+  font: 400 15px/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; }
+input, select, textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--cizgi);
+  padding: 8px 0;
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-bottom-color: var(--murekkep); }
+:focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+
+/* ---- Tipografi ---- */
+.el { font-family: var(--el); font-weight: 400; }
+.baslik-el { font: 400 25px/1.2 var(--el); }
+.kucuk { font-size: 13px; color: var(--soluk); }
+.silik { color: var(--silik); }
+.rakam { font-variant-numeric: tabular-nums; }
+
+/* ---- Fosfor ---- */
+.fos {
+  --r: var(--f-sari);
+  background: linear-gradient(100deg, transparent 1%, var(--r) 3%, var(--r) 97%, transparent 99%);
+  background-size: 100% 62%;
+  background-position: 0 75%;
+  background-repeat: no-repeat;
+  padding: 0 4px;
+  margin: 0 -4px;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.fos.yesil { --r: var(--f-yesil); }
+.fos.sari { --r: var(--f-sari); }
+.fos.kirmizi { --r: var(--f-kirmizi); }
+
+/* ---- Kareli doku (sadece seçili yerlerde) ---- */
+.kareli {
+  background-image: linear-gradient(var(--kare) 1px, transparent 1px), linear-gradient(90deg, var(--kare) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* ---- Çizgili liste ---- */
+.cizgili { list-style: none; }
+.cizgili > li { border-top: 1px solid var(--cizgi); }
+.cizgili > li:last-child { border-bottom: 1px solid var(--cizgi); }
+
+/* ---- Bölüm başlığı ---- */
+.bolum {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 26px var(--kenar) 10px;
+}
+.bolum h2 { font: 400 25px/1.2 var(--el); }
+.bolum small { font-size: 13px; color: var(--soluk); }
+
+/* ---- Düğmeler ---- */
+.dugme {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 18px;
+  border: 1.5px solid var(--murekkep); border-radius: 4px;
+  font-weight: 500;
+}
+.dugme.dolu { background: var(--murekkep); color: var(--kagit); }
+.dugme.kirmizi { background: var(--kirmizi); border-color: var(--kirmizi); color: #fff; }
+.dugme.sade { border-color: var(--cizgi); }
+.dugme[disabled] { opacity: 0.45; }
+
+/* Seçim çipleri: kutu yerine alt çizgi */
+.secim { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.secim button { padding: 6px 0; border-bottom: 2px solid transparent; color: var(--soluk); }
+.secim button[aria-pressed='true'] { color: var(--murekkep); border-bottom-color: var(--murekkep); font-weight: 500; }
+
+/* ---- Sayfa ---- */
+.sayfa { min-height: 100dvh; padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 24px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
