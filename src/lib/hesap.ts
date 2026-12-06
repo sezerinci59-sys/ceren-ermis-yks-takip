@@ -209,3 +209,6 @@ export function konuIlerleme(k: Konu, calismalar: Calisma[]): number {
   const hedef = Math.max(60, (k.ortalama_soru ?? 1) * 40)
   return Math.min(0.9, 0.1 + cozulen / hedef)
 }
+
+/** "TYT Matematik", "AYT Matematik" — ders adı zaten sınavla başlıyorsa tekrar etme */
+export const dersEtiket = (k: { sinav: string; ders: string }) => (k.ders.startsWith(k.sinav) ? k.ders : `${k.sinav} ${k.ders}`)
