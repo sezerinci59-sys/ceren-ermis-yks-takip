@@ -1,4 +1,406 @@
-// Geçici: alt ajan dolduracak
+// Bugün: açılış ekranı. Geri sayım, koç notu, günün planı, tekrar zamanı, koçun eklediği kaynaklar.
+
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
+import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
+import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
+import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
+import { acikKonu, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
+import { bugun, goreceli, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
+import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
+import '../../stiller/bugun.css'
+
+/* ---------- Yardımcılar ---------- */
+
+const TIP_ADI: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', serbest: '' }
+
+function blokBaslik(b: PlanBlok, konu?: Konu): string {
+  const ad = konu?.konu || b.serbest_gorev || (b.tip === 'deneme' ? 'Deneme' : b.tip === 'analiz' ? 'Analiz' : 'Serbest çalışma')
+  const tip = TIP_ADI[b.tip]
+  return konu && tip ? `${ad}, ${tip}` : ad
+}
+
+const dersAdi = (k?: Konu) => (k ? `${k.sinav} ${k.ders}` : '')
+
+const calismaTipi = (t: string): CalismaTip => (t === 'konu' || t === 'soru' || t === 'tekrar' || t === 'deneme' ? t : 'soru')
+
+function calismaSatiri(o: Partial<Calisma>): Record<string, unknown> {
+  return { id: yeniId('c'), tarih: bugun(), konu_id: '', plan_id: '', tip: 'soru', sure_dk: 0, cozulen: 0, dogru: 0, yanlis: 0, bos: 0, not: '', ...o }
+}
+
+const bosHesap = (c: number, d: number, y: number) => Math.max(0, c - d - y)
+
+function ekOlustur(k: Kaynak): Ek {
+  return { id: k.id, tip: k.tip, url: k.url || undefined, drive_id: k.dosya_id && !k.dosya_id.startsWith('yerel:') ? k.dosya_id : undefined, ad: k.baslik || undefined }
+}
+
+type Panel = { tur: 'blok' | 'konu' | 'yanlis' | 'kaynak'; id: string }
+
+/* ---------- Ekran ---------- */
+
 export default function Bugun() {
-  return <div className="sayfa"><p style={{ padding: 22 }}>Bugun</p></div>
+  const v = useVeri()
+  const a = useAyarlar()
+  const [simdi, setSimdi] = useState(() => new Date())
+  const [panel, setPanel] = useState<Panel | null>(null)
+  const [acik, setAcik] = useState(false)
+  // Liste girişleri sadece ilk açılışta sırayla gelsin; fosfor yayı sonradan yapılanlar için çalışsın
+  const [ilk, setIlk] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setIlk(false), 900)
+    return () => clearTimeout(t)
+  }, [])
+  useEffect(() => {
+    const yenile = () => setSimdi(new Date())
+    const t = setInterval(yenile, 30_000)
+    document.addEventListener('visibilitychange', yenile)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', yenile) }
+  }, [])
+
+  const bugunStr = isoGun(simdi)
+  const saatStr = `${String(simdi.getHours()).padStart(2, '0')}:${String(simdi.getMinutes()).padStart(2, '0')}`
+
+  const konular = useMemo(() => new Map(v.Konular.map((k) => [k.id, k])), [v.Konular])
+
+  /* Geri sayım */
+  const [hedefAd, hedefTarih] = a.tyt_tarihi >= bugunStr ? (['TYT', a.tyt_tarihi] as const) : (['AYT', a.ayt_tarihi] as const)
+  const kalanGun = Math.max(0, gunFarki(bugunStr, hedefTarih))
+
+  /* Koç notları */
+  const notlar = useMemo(
+    () =>
+      v.KocNotlari
+        .filter((n) => !n.okundu_tarihi && (n.hedef_tip === 'genel' || (n.hedef_tip === 'gun' && n.hedef === bugunStr)))
+        .sort((x, y) => (x.tarih < y.tarih ? 1 : -1)),
+    [v.KocNotlari, bugunStr],
+  )
+
+  /* Plan */
+  const plan = useMemo(
+    () =>
+      v.Plan
+        .filter((b) => b.tarih === bugunStr && b.yayinlandi)
+        .sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati) || x.sira - y.sira),
+    [v.Plan, bugunStr],
+  )
+  const planToplam = plan.filter((b) => b.durum !== 'kaydirildi').length
+  const planYapilan = plan.filter((b) => b.durum === 'yapildi').length
+
+  /* Tekrar */
+  const tekrarKonular = useMemo(
+    () => v.Konular.filter((k) => tekrarZamaniGeldi(k.sonraki_tekrar, bugunStr) && acikKonu(k, a)),
+    [v.Konular, a, bugunStr],
+  )
+  const tekrarYanlislar = useMemo(
+    () => v.Yanlislar.filter((y) => !y.cozuldu && tekrarZamaniGeldi(y.sonraki_tekrar, bugunStr)),
+    [v.Yanlislar, bugunStr],
+  )
+  const tekrarSayi = tekrarKonular.length + tekrarYanlislar.length
+
+  /* Koçun eklediği kaynaklar (son 7 gün) */
+  const kaynaklar = useMemo(
+    () => v.Kaynaklar.filter((k) => k.ekleyen === 'koc' && k.tarih.slice(0, 10) >= gunEkle(bugunStr, -7)).sort((x, y) => (x.tarih < y.tarih ? 1 : -1)),
+    [v.Kaynaklar, bugunStr],
+  )
+
+  const ac = (p: Panel) => { setPanel(p); setAcik(true) }
+  const kapat = () => setAcik(false)
+  const sira = (i: number) => (ilk ? { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { ...YAY_YUMUSAK, delay: i * 0.03 } } : {})
+
+  const seciliBlok = panel?.tur === 'blok' ? plan.find((b) => b.id === panel.id) ?? v.Plan.find((b) => b.id === panel.id) : undefined
+  const seciliKonu = panel?.tur === 'konu' ? konular.get(panel.id) : undefined
+  const seciliYanlis = panel?.tur === 'yanlis' ? v.Yanlislar.find((y) => y.id === panel.id) : undefined
+  const seciliKaynak = panel?.tur === 'kaynak' ? v.Kaynaklar.find((k) => k.id === panel.id) : undefined
+
+  let panelBaslik = ''
+  if (seciliBlok) panelBaslik = blokBaslik(seciliBlok, konular.get(seciliBlok.konu_id))
+  else if (seciliKonu) panelBaslik = seciliKonu.konu
+  else if (seciliYanlis) panelBaslik = 'Bu soruyu tekrar çöz'
+  else if (seciliKaynak) panelBaslik = seciliKaynak.baslik || 'Kaynak'
+
+  return (
+    <div className="sayfa bugun">
+      <header className="ust kareli">
+        <div className="tarih">{uzunGun(bugunStr)}</div>
+        <div className="geri-sayim">
+          <b className="el" aria-label={`${kalanGun} gün kaldı`}>{kalanGun}</b>
+          <span>
+            gün kaldı
+            <br />
+            <em>{hedefAd}, {gunAy(hedefTarih)}</em>
+          </span>
+        </div>
+      </header>
+
+      <NotAlani notlar={notlar} />
+
+      <div className="bolum">
+        <h2>Bugünün planı</h2>
+        {planToplam > 0 && <small>{planYapilan} / {planToplam} blok</small>}
+      </div>
+      {plan.length === 0 ? (
+        <p className="bos-cumle">Bugün için plan yok. Koçun yayınlayınca burada görünecek.</p>
+      ) : (
+        <ul className="cizgili plan">
+          {plan.map((b, i) => {
+            const konu = konular.get(b.konu_id)
+            const bekliyor = b.durum === 'bekliyor'
+            const suan = bekliyor && !!b.bitis_saati && b.baslangic_saati <= saatStr && saatStr < b.bitis_saati
+            const yapildi = b.durum === 'yapildi'
+            const silik = b.durum === 'kaydirildi' || b.durum === 'atlandi'
+            return (
+              <motion.li key={b.id} className={suan ? 'simdi' : ''} {...sira(i)}>
+                <Bas className={`plan-satir ${silik ? 'silik-blok' : ''}`} onClick={() => ac({ tur: 'blok', id: b.id })} aria-label={`${blokBaslik(b, konu)}, ${saatYaz(b.baslangic_saati)}`}>
+                  <span className="saat">{saatYaz(b.baslangic_saati)}</span>
+                  <span className="plan-orta">
+                    <span className="plan-baslik">
+                      {yapildi ? <FosIz animasyonlu={!ilk}>{blokBaslik(b, konu)}</FosIz> : blokBaslik(b, konu)}
+                    </span>
+                    {(dersAdi(konu) || (!konu && b.serbest_gorev && b.tip !== 'serbest')) && <span className="plan-alt">{dersAdi(konu) || b.serbest_gorev}</span>}
+                  </span>
+                  <span className="hedef">
+                    {b.durum === 'kaydirildi' ? 'kaydırıldı' : b.durum === 'atlandi' ? 'atlandı' : b.hedef_soru > 0 ? `${b.hedef_soru} soru` : ''}
+                  </span>
+                </Bas>
+              </motion.li>
+            )
+          })}
+        </ul>
+      )}
+
+      {tekrarSayi > 0 && (
+        <>
+          <div className="bolum">
+            <h2>Tekrar zamanı</h2>
+            <small>{tekrarSayi}</small>
+          </div>
+          <ul className="cizgili tekrar">
+            {tekrarKonular.map((k, i) => (
+              <motion.li key={k.id} {...sira(i)}>
+                <Bas className="tekrar-satir" onClick={() => ac({ tur: 'konu', id: k.id })}>
+                  <span className="fos sari">{k.konu}</span>
+                  <span className="neden">{a.konu_tekrar_gun[k.tekrar_asamasi] ? `${a.konu_tekrar_gun[k.tekrar_asamasi]}. gün tekrarı` : 'tekrar'}</span>
+                </Bas>
+              </motion.li>
+            ))}
+            {tekrarYanlislar.map((y, i) => {
+              const konu = konular.get(y.konu_id)
+              return (
+                <motion.li key={y.id} {...sira(tekrarKonular.length + i)}>
+                  <Bas className="tekrar-satir" onClick={() => ac({ tur: 'yanlis', id: y.id })}>
+                    <span className="fos kirmizi">Yanlış: {y.kaynak_adi || konu?.konu || 'soru'}</span>
+                    <span className="neden">{y.kaynak_adi ? konu?.konu || '' : noktali(y.tarih)}</span>
+                  </Bas>
+                </motion.li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+
+      {kaynaklar.length > 0 && (
+        <>
+          <div className="bolum">
+            <h2>Koçun ekledikleri</h2>
+          </div>
+          <ul className="cizgili koc-kaynak">
+            {kaynaklar.map((k) => {
+              const ek = ekOlustur(k)
+              return (
+                <li key={k.id}>
+                  {k.tip === 'youtube' ? (
+                    <Bas className="ek-satir" onClick={() => ac({ tur: 'kaynak', id: k.id })}>
+                      <span>{ek.ad || ek.url || 'Video'}</span>
+                      <span className="kucuk">YouTube</span>
+                    </Bas>
+                  ) : (
+                    <EkSatir ek={ek} />
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+
+      <AltPanel acik={acik} kapat={kapat} baslik={panelBaslik}>
+        {seciliBlok && <BlokPanel blok={seciliBlok} konu={konular.get(seciliBlok.konu_id)} kapat={kapat} />}
+        {seciliKonu && <KonuTekrarPanel konu={seciliKonu} kapat={kapat} />}
+        {seciliYanlis && <YanlisPanel yanlis={seciliYanlis} konu={konular.get(seciliYanlis.konu_id)} kapat={kapat} />}
+        {seciliKaynak && <EkBuyuk ek={ekOlustur(seciliKaynak)} />}
+      </AltPanel>
+    </div>
+  )
+}
+
+/* ---------- Yeşil fosfor: yapıldığında soldan sağa çekilir ---------- */
+
+function FosIz({ children, animasyonlu }: { children: string; animasyonlu: boolean }) {
+  return (
+    <span className="fos-iz-kap">
+      <motion.i
+        className="fos-iz"
+        aria-hidden
+        initial={animasyonlu ? { scaleX: 0 } : false}
+        animate={{ scaleX: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 26, delay: 0.05 }}
+      />
+      {children}
+    </span>
+  )
+}
+
+/* ---------- Koç notu: bantlı sarı kâğıt ---------- */
+
+function NotAlani({ notlar }: { notlar: KocNotu[] }) {
+  const ust = notlar[0]
+  const oku = (n: KocNotu) => kaydet('KocNotlari', { id: n.id, okundu_tarihi: new Date().toISOString() })
+  return (
+    <div className="not-alan">
+      {notlar.length > 2 && <span className="not-arka n3" aria-hidden />}
+      {notlar.length > 1 && <span className="not-arka n2" aria-hidden />}
+      <AnimatePresence mode="popLayout" initial={false}>
+        {ust && (
+          <Bas
+            key={ust.id}
+            className="not"
+            aria-label="Koçun notu, dokununca okundu olur"
+            onClick={() => oku(ust)}
+            initial={{ opacity: 0, y: 14, rotate: -2.4 }}
+            animate={{ opacity: 1, y: 0, rotate: -1.2 }}
+            exit={{ opacity: 0, scale: 0.6, y: -48, rotate: 7, transition: { type: 'spring', stiffness: 380, damping: 26 } }}
+            transition={YAY}
+          >
+            <span className="not-metin">{ust.metin}</span>
+            <small>
+              <span>Koç, {goreceli(ust.tarih)}</span>
+              {notlar.length > 1 && <span>{notlar.length} not var</span>}
+            </small>
+          </Bas>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/* ---------- Plan bloğu paneli ---------- */
+
+function SayiAlanlari({ d, set, sure }: { d: { cozulen: number; dogru: number; yanlis: number; sure?: number }; set: (p: Partial<{ cozulen: number; dogru: number; yanlis: number; sure: number }>) => void; sure?: boolean }) {
+  const bos = bosHesap(d.cozulen, d.dogru, d.yanlis)
+  return (
+    <div className="sayi-alanlari">
+      <SayiGir etiket="Çözülen" deger={d.cozulen} degis={(n) => set({ cozulen: n })} ad="cozulen" />
+      <SayiGir etiket="Doğru" deger={d.dogru} degis={(n) => set({ dogru: n, cozulen: Math.max(d.cozulen, n + d.yanlis) })} ad="dogru" />
+      <SayiGir etiket="Yanlış" deger={d.yanlis} degis={(n) => set({ yanlis: n, cozulen: Math.max(d.cozulen, d.dogru + n) })} ad="yanlis" />
+      <div className="bos-satir"><span className="kucuk">Boş</span><span>{bos}</span></div>
+      {sure && <SayiGir etiket="Süre (dk)" deger={d.sure ?? 0} degis={(n) => set({ sure: n })} ad="sure" />}
+    </div>
+  )
+}
+
+function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: () => void }) {
+  const git = useNavigate()
+  const [mod, setMod] = useState<'menu' | 'yaptim'>('menu')
+  const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0, sure: 0 })
+  const [not, setNot] = useState('')
+  const bilgi = [`${saatYaz(blok.baslangic_saati)}${blok.bitis_saati ? ` - ${saatYaz(blok.bitis_saati)}` : ''}`, dersAdi(konu), blok.hedef_soru > 0 ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
+
+  const yaptim = () => {
+    const cozulen = Math.max(d.cozulen, d.dogru + d.yanlis)
+    const degisiklikler: Parameters<typeof coklu>[0] = [
+      { tip: 'kaydet', sekme: 'Calismalar', satir: calismaSatiri({ konu_id: blok.konu_id, plan_id: blok.id, tip: calismaTipi(blok.tip), sure_dk: d.sure, cozulen, dogru: d.dogru, yanlis: d.yanlis, bos: bosHesap(cozulen, d.dogru, d.yanlis), not: not.trim() }) },
+      { tip: 'kaydet', sekme: 'Plan', satir: { id: blok.id, durum: 'yapildi' } },
+    ]
+    if (konu && konu.durum === 'baslanmadi') degisiklikler.push({ tip: 'kaydet', sekme: 'Konular', satir: { id: konu.id, durum: 'calisiliyor', baslama_tarihi: bugun() } })
+    coklu(degisiklikler)
+    kapat()
+    toast('Kaydedildi')
+  }
+
+  const kaydir = () => {
+    coklu([
+      { tip: 'kaydet', sekme: 'Plan', satir: { id: blok.id, durum: 'kaydirildi' } },
+      { tip: 'kaydet', sekme: 'Plan', satir: { ...blok, id: yeniId('p'), tarih: gunEkle(blok.tarih, 1), durum: 'bekliyor', yayinlandi: true } },
+    ])
+    kapat()
+    toast('Yarına kaydırıldı')
+  }
+
+  if (mod === 'yaptim') {
+    return (
+      <div className="yaptim">
+        <SayiAlanlari d={d} set={(p) => setD((x) => ({ ...x, ...p }))} sure />
+        <input className="not-giris" placeholder="Not (isteğe bağlı)" value={not} onChange={(e) => setNot(e.target.value)} aria-label="Not" />
+        <div className="panel-dugmeler">
+          <Bas className="dugme sade" onClick={() => setMod('menu')}>Vazgeç</Bas>
+          <Bas className="dugme dolu" onClick={yaptim}>Kaydet</Bas>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <p className="kucuk panel-bilgi">{bilgi}</p>
+      <ul className="cizgili islemler">
+        <li><Bas className="islem" onClick={() => { kapat(); git(`/sayac?plan=${blok.id}`) }}><span className="el">Başla</span><span className="kucuk">sayaçla çalış</span></Bas></li>
+        <li><Bas className="islem" onClick={() => setMod('yaptim')}><span className="el">Yaptım</span><span className="kucuk">soru sayılarını gir</span></Bas></li>
+        {blok.durum !== 'kaydirildi' && <li><Bas className="islem" onClick={kaydir}><span className="el">Kaydır</span><span className="kucuk">yarına al</span></Bas></li>}
+      </ul>
+    </>
+  )
+}
+
+/* ---------- Konu tekrarı paneli ---------- */
+
+function KonuTekrarPanel({ konu, kapat }: { konu: Konu; kapat: () => void }) {
+  const a = useAyarlar()
+  const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0 })
+  const gun = a.konu_tekrar_gun[konu.tekrar_asamasi]
+  const bitti = () => {
+    const cozulen = Math.max(d.cozulen, d.dogru + d.yanlis)
+    coklu([
+      { tip: 'kaydet', sekme: 'Konular', satir: { id: konu.id, ...konuTekrarYapildi(konu, a) } },
+      { tip: 'kaydet', sekme: 'Calismalar', satir: calismaSatiri({ konu_id: konu.id, tip: 'tekrar', cozulen, dogru: d.dogru, yanlis: d.yanlis, bos: bosHesap(cozulen, d.dogru, d.yanlis) }) },
+    ])
+    kapat()
+    toast('Tekrar kaydedildi')
+  }
+  return (
+    <div className="yaptim">
+      <p className="kucuk panel-bilgi">{konu.sinav} {konu.ders}{gun ? `, ${gun}. gün tekrarı` : ''}. Soru çözdüysen sayıları gir, istersen boş bırak.</p>
+      <SayiAlanlari d={d} set={(p) => setD((x) => ({ ...x, ...p }))} />
+      <div className="panel-dugmeler tek">
+        <Bas className="dugme dolu" onClick={bitti}>Tekrar ettim</Bas>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Yanlış tekrarı paneli ---------- */
+
+function YanlisPanel({ yanlis, konu, kapat }: { yanlis: Yanlis; konu?: Konu; kapat: () => void }) {
+  const a = useAyarlar()
+  const ek = yanlis.dosyalar[0]
+  const sonuc = (cozebildi: boolean) => {
+    const s = yanlisTekrarSonucu(yanlis.tekrar_asamasi, cozebildi, a)
+    kaydet('Yanlislar', { id: yanlis.id, ...s, ...(cozebildi && !s.sonraki_tekrar ? { cozuldu: true } : {}) })
+    kapat()
+    if (!cozebildi) toast('Tekrar önüne gelecek')
+    else toast(s.sonraki_tekrar ? `Sonraki tekrar ${noktali(s.sonraki_tekrar)}` : 'Bu soru tamam')
+  }
+  return (
+    <div className="yanlis-panel">
+      <p className="kucuk panel-bilgi">{[yanlis.kaynak_adi, konu?.konu].filter(Boolean).join(', ')}</p>
+      {ek && <div className="yanlis-ek"><EkBuyuk ek={ek} /></div>}
+      {yanlis.not && <p className="yanlis-not">{yanlis.not}</p>}
+      {yanlis.koc_yorumu && <p className="yanlis-not kucuk">Koç: {yanlis.koc_yorumu}</p>}
+      <div className="panel-dugmeler">
+        <Bas className="dugme sade" onClick={() => sonuc(false)}>Çözemedim</Bas>
+        <Bas className="dugme dolu" onClick={() => sonuc(true)}>Çözebildim</Bas>
+      </div>
+    </div>
+  )
 }

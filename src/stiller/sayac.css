@@ -1,0 +1,42 @@
+/* Odak sayacı: tam ekran, sade */
+
+.sayac-ekran {
+  min-height: 100dvh; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 8px) var(--kenar) calc(env(safe-area-inset-bottom) + 28px);
+  background: var(--kagit);
+}
+.sy-kapat { align-self: flex-start; min-height: 44px; padding: 0 12px 0 0; color: var(--soluk); font-size: 15px; }
+
+.sy-orta { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-bottom: 40px; text-align: center; }
+.sy-konu { font-size: 14px; color: var(--soluk); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sy-sayi { font: 400 clamp(88px, 28vw, 124px)/1.05 var(--el); color: var(--murekkep); }
+.sy-sayi-dugme { min-height: 44px; }
+.sy-rakamlar { display: inline-flex; align-items: baseline; justify-content: center; }
+.sy-hane { display: inline-block; width: 0.62em; text-align: center; }
+.sy-ayrac { display: inline-block; width: 0.3em; text-align: center; transform: translateY(-0.06em); }
+
+.sy-etiket { font-size: 26px; line-height: 1.2; color: var(--soluk); }
+
+.sy-cizgi { width: 160px; height: 2px; background: var(--cizgi); margin-top: 14px; overflow: hidden; }
+.sy-cizgi-dolu { display: block; width: 100%; height: 100%; background: var(--murekkep); }
+
+.sy-secenek { min-height: 44px; margin-top: 12px; display: flex; align-items: center; }
+.sy-secenek .secim { gap: 6px 22px; justify-content: center; }
+.sy-secenek .secim button { min-height: 44px; font-size: 16px; }
+
+.sy-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 360px; width: 100%; margin: 0 auto; }
+.sy-dugmeler .sy-buyuk { grid-column: 1 / -1; }
+.sy-dugmeler .dugme { min-height: 52px; font-size: 16px; }
+
+/* Kayıttan sonra paneli */
+.sy-soru { display: flex; flex-direction: column; gap: 2px; }
+.sy-soru > .kucuk { margin-bottom: 8px; }
+.sy-soru .sayi-gir { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--cizgi); padding: 4px 0; }
+.sy-soru .sayi-gir-satir { width: 190px; }
+.sy-soru .sayi-gir input { border-bottom: 0; }
+.sy-soru .sayi-gir .kucuk { font-size: 15px; color: var(--murekkep); }
+.sy-bos { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
+.sy-bos span:last-child { width: 190px; text-align: center; font-size: 20px; color: var(--soluk); }
+.sy-panel-dugme { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.sy-blok-bitti { align-self: center; margin-top: 10px; min-height: 44px; padding: 0 8px; border-bottom: 1.5px solid var(--murekkep); font-weight: 500; }
