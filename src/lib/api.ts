@@ -4,7 +4,7 @@
 import type { Degisiklik, Rol } from './tipler'
 import { anahtarAlan, SEMA } from './sema'
 
-const URL_ = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || ''
+const URL_ = (import.meta.env?.VITE_API_URL as string | undefined)?.trim() || ''
 export const denemeModu = !URL_
 
 export const DENEME_PIN = { ogrenci: '1111', koc: '2222' }
