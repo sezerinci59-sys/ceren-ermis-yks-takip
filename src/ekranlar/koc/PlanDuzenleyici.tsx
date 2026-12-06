@@ -1,4 +1,196 @@
-// Geçici: alt ajan dolduracak
+// Koç paneli: plan düzenleyici (Gün / Hafta / Ay). Taslak hafta oluşturma, sürükle-bırak, yayınlama.
+import '../../stiller/koc-plan.css'
+import { AnimatePresence, motion } from 'motion/react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { toast } from 'sonner'
+import { Bas, YAY } from '../../bilesenler/ortak'
+import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
+import { useAyarlar, useOncelik } from '../../lib/hesap'
+import { haftaOlustur } from '../../lib/plan'
+import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
+import type { PlanBlok } from '../../lib/tipler'
+import AyGorunum from './plan/AyGorunum'
+import BlokForm, { type BlokTaslak } from './plan/BlokForm'
+import GunNotu from './plan/GunNotu'
+import { ADIM, BAS_DK, SON_DK, ayYil, cakisir, dk, saat, tut } from './plan/ortak'
+import Zaman from './plan/Zaman'
+
+type Gorunum = 'gun' | 'hafta' | 'ay'
+const GORUNUMLER: { id: Gorunum; ad: string }[] = [{ id: 'gun', ad: 'Gün' }, { id: 'hafta', ad: 'Hafta' }, { id: 'ay', ad: 'Ay' }]
+
+const oku = (k: string) => { try { return sessionStorage.getItem(k) } catch { return null } }
+const yaz = (k: string, v: string) => { try { sessionStorage.setItem(k, v) } catch { /* yok */ } }
+
 export default function PlanDuzenleyici() {
-  return <div className="koc-sayfa"><h1 className="baslik-el">PlanDuzenleyici</h1></div>
+  const v = useVeri()
+  const a = useAyarlar()
+  const oncelik = useOncelik()
+  const bugunStr = bugun()
+
+  const [gorunum, setGorunum] = useState<Gorunum>(() => { const g = oku('koc-plan-gorunum'); return g === 'gun' || g === 'ay' ? g : 'hafta' })
+  const [tarih, setTarih] = useState(() => oku('koc-plan-tarih') || bugunStr)
+  const [panel, setPanel] = useState<BlokTaslak | null>(null)
+  const [onay, setOnay] = useState<'olustur' | 'sil' | null>(null)
+  const [anim, setAnim] = useState<Map<string, number>>(() => new Map())
+
+  useEffect(() => { yaz('koc-plan-gorunum', gorunum) }, [gorunum])
+  useEffect(() => { yaz('koc-plan-tarih', tarih) }, [tarih])
+  useEffect(() => {
+    if (!onay) return
+    const t = setTimeout(() => setOnay(null), 4500)
+    return () => clearTimeout(t)
+  }, [onay])
+  useEffect(() => {
+    if (!anim.size) return
+    const t = setTimeout(() => setAnim(new Map()), 3000)
+    return () => clearTimeout(t)
+  }, [anim])
+
+  const konular = useMemo(() => new Map(v.Konular.map((k) => [k.id, k])), [v.Konular])
+  const hb = haftaBasi(tarih)
+  const hSon = gunEkle(hb, 6)
+  const haftaGunleri = useMemo(() => Array.from({ length: 7 }, (_, i) => gunEkle(hb, i)), [hb])
+  const haftaBloklari = useMemo(() => v.Plan.filter((b) => b.tarih >= hb && b.tarih <= hSon), [v.Plan, hb, hSon])
+  const taslaklar = useMemo(() => haftaBloklari.filter((b) => !b.yayinlandi), [haftaBloklari])
+
+  const ozet = useMemo(() => {
+    let dak = 0, tyt = 0, ayt = 0, deneme = 0
+    for (const b of haftaBloklari) {
+      if (b.durum === 'kaydirildi') continue
+      dak += Math.max(0, dk(b.bitis_saati) - dk(b.baslangic_saati))
+      const k = konular.get(b.konu_id)
+      if (k?.sinav === 'TYT') tyt++
+      else if (k?.sinav === 'AYT') ayt++
+      if (b.tip === 'deneme') deneme++
+    }
+    const top = tyt + ayt
+    return { saat: Math.round(dak / 6) / 10, tytYuzde: top ? Math.round((tyt / top) * 100) : 0, aytYuzde: top ? 100 - Math.round((tyt / top) * 100) : 0, deneme, bos: top === 0 }
+  }, [haftaBloklari, konular])
+
+  /* ---- Gezinme ---- */
+  const git = (yon: -1 | 1) => {
+    if (gorunum === 'gun') setTarih(gunEkle(tarih, yon))
+    else if (gorunum === 'hafta') setTarih(gunEkle(tarih, 7 * yon))
+    else { const d = gunden(tarih); setTarih(isoGun(new Date(d.getFullYear(), d.getMonth() + yon, 1))) }
+  }
+  const etiket = gorunum === 'gun' ? uzunGun(tarih) : gorunum === 'hafta' ? `${gunAy(hb)} - ${gunAy(hSon)}` : ayYil(tarih)
+
+  /* ---- Blok işlemleri ---- */
+  const tasi = useCallback((id: string, t: string, bas: number, bit: number) => {
+    kaydet('Plan', { id, tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit) })
+  }, [])
+  const ac = useCallback((b: PlanBlok) => setPanel({ blok: b, yeni: false }), [])
+  const yeni = useCallback((t: string, dakika: number) => {
+    const bas = tut(dakika, BAS_DK, SON_DK - ADIM)
+    const bit = Math.min(bas + a.odak_dk, SON_DK)
+    setPanel({
+      yeni: true,
+      blok: { id: yeniId('p'), tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: '', serbest_gorev: '', tip: 'soru', hedef_soru: 40, durum: 'bekliyor', yayinlandi: false, sira: 0 },
+    })
+  }, [a.odak_dk])
+  const panelKapat = useCallback(() => setPanel(null), [])
+  const formKaydet = useCallback((b: PlanBlok, yeniMi: boolean) => {
+    if (yeniMi) {
+      const sira = Math.max(0, ...durumAl().veri.Plan.filter((x) => x.tarih === b.tarih).map((x) => x.sira)) + 1
+      kaydet('Plan', { ...b, sira })
+    } else kaydet('Plan', { ...b })
+    setPanel(null)
+  }, [])
+  const formSil = useCallback((id: string) => { sil('Plan', id); setPanel(null); toast('Blok silindi.') }, [])
+
+  /* ---- Araç çubuğu ---- */
+  const olustur = () => {
+    if (taslaklar.length && onay !== 'olustur') { setOnay('olustur'); return }
+    setOnay(null)
+    const yayinli = v.Plan.filter((b) => b.yayinlandi && b.tarih >= hb && b.tarih <= hSon)
+    const uretilen = haftaOlustur(v, a, oncelik, { haftaBasi: hb })
+    const yeniler = uretilen.filter((n) => !yayinli.some((y) => cakisir(n, y)))
+    const atlanan = uretilen.length - yeniler.length
+    coklu([
+      ...taslaklar.map((b) => ({ tip: 'sil' as const, sekme: 'Plan' as const, satir: { id: b.id } })),
+      ...yeniler.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { ...b } as unknown as Record<string, unknown> })),
+    ])
+    setAnim(new Map(yeniler.map((b, i) => [b.id, i])))
+    if (gorunum === 'ay') setGorunum('hafta')
+    toast(yeniler.length ? `${yeniler.length} blok taslak olarak eklendi${atlanan ? `, ${atlanan} blok yayınlanmışlarla çakıştığı için atlandı` : ''}.` : 'Bu hafta için eklenecek blok çıkmadı.')
+  }
+  const yayinla = () => {
+    if (!taslaklar.length) return
+    coklu(taslaklar.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true } })))
+    toast(`${taslaklar.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
+  }
+  const taslagiSil = () => {
+    if (!taslaklar.length) return
+    if (onay !== 'sil') { setOnay('sil'); return }
+    setOnay(null)
+    coklu(taslaklar.map((b) => ({ tip: 'sil' as const, sekme: 'Plan' as const, satir: { id: b.id } })))
+    toast(`${taslaklar.length} taslak blok silindi.`)
+  }
+
+  const gunBloklari = useMemo(() => v.Plan.filter((b) => b.tarih === tarih), [v.Plan, tarih])
+
+  return (
+    <div className="koc-sayfa plan-sayfa">
+      <div className="koc-baslik">
+        <h1>Plan</h1>
+        <div className="pz-baslik-sag">
+          <div className="pz-gorunum" role="tablist" aria-label="Görünüm">
+            {GORUNUMLER.map((g) => (
+              <Bas key={g.id} role="tab" aria-selected={gorunum === g.id} className={gorunum === g.id ? 'aktif' : ''} onClick={() => setGorunum(g.id)}>
+                {g.ad}
+                {gorunum === g.id && <motion.span layoutId="plan-gorunum-cizgi" className="pz-gorunum-cizgi" transition={YAY} />}
+              </Bas>
+            ))}
+          </div>
+          <div className="pz-gezin">
+            <Bas aria-label="Önceki" onClick={() => git(-1)}>‹</Bas>
+            <Bas className="pz-bugun" onClick={() => setTarih(bugunStr)}>bugün</Bas>
+            <Bas aria-label="Sonraki" onClick={() => git(1)}>›</Bas>
+            <span className="pz-etiket">{etiket}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="pz-arac">
+        <div className="pz-arac-sol">
+          <Bas className={`dugme ${onay === 'olustur' ? 'kirmizi' : 'dolu'}`} onClick={olustur}>{onay === 'olustur' ? 'Taslağın üstüne yaz?' : 'Haftayı oluştur'}</Bas>
+          {onay === 'olustur' && <Bas className="dugme sade" onClick={() => setOnay(null)}>Vazgeç</Bas>}
+          <Bas className="dugme sade" disabled={!taslaklar.length} onClick={yayinla}>Yayınla ({taslaklar.length})</Bas>
+          <Bas className={`dugme ${onay === 'sil' ? 'kirmizi' : 'sade'}`} disabled={!taslaklar.length} onClick={taslagiSil}>{onay === 'sil' ? 'Evet, taslağı sil' : 'Taslağı sil'}</Bas>
+        </div>
+        <p className="pz-ozet">
+          <span><b>{ozet.saat.toLocaleString('tr-TR')}</b> saat</span>
+          <span>{ozet.bos ? 'TYT / AYT yok' : <>TYT <b>%{ozet.tytYuzde}</b>, AYT <b>%{ozet.aytYuzde}</b></>}</span>
+          <span><b>{ozet.deneme}</b> deneme</span>
+        </p>
+      </div>
+
+      {gorunum !== 'ay' && (
+        <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>
+      )}
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={gorunum} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+          {gorunum === 'hafta' && (
+            <Zaman gunler={haftaGunleri} bloklar={haftaBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
+          )}
+          {gorunum === 'gun' && (
+            <div className="pz-gun-duzen">
+              <Zaman gunler={[tarih]} bloklar={gunBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
+              <GunNotu tarih={tarih} />
+            </div>
+          )}
+          {gorunum === 'ay' && (
+            <AyGorunum ay={tarih} bugun={bugunStr} plan={v.Plan} denemeler={v.Denemeler} hedefler={v.DonemHedefleri} git={(g) => { setTarih(g); setGorunum('gun') }} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {panel && (
+          <BlokForm key={panel.blok.id} taslak={panel} konular={v.Konular} kapat={panelKapat} kaydet={formKaydet} sil={formSil} />
+        )}
+      </AnimatePresence>
+    </div>
+  )
 }
