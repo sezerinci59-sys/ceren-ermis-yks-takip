@@ -33,6 +33,11 @@ function OgrenciKabuk() {
   const anahtar = konum.pathname.split('/')[1] || 'bugun'
   return (
     <div className="ogrenci-kabuk">
+      {useDurum().oturum?.rol === 'koc' && (
+        <button className="koc-don kucuk" onClick={() => { sessionStorage.removeItem('koc-ogrenci-gorunumu'); location.hash = '#/koc' }}>
+          Koç paneline dön
+        </button>
+      )}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.main
           key={anahtar}
