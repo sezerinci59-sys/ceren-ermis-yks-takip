@@ -10,8 +10,11 @@ import { HashRouter } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { MotionConfig } from 'motion/react'
 import App from './App'
-import { baslat } from './lib/depo'
+import { baslat, tazelemeKuraliEkle } from './lib/depo'
+import { gunSonuDegisiklikleri } from './lib/devir'
 
+// Gün sonu: yapılmayan bloklara ceza, bekleyenleri ertesi güne aktar
+tazelemeKuraliEkle((v) => gunSonuDegisiklikleri(v))
 baslat()
 
 createRoot(document.getElementById('root')!).render(

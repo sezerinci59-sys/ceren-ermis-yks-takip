@@ -20,6 +20,10 @@ export interface Konu {
   varsayilan_kapali: boolean
   tekrar_asamasi: number // kaçıncı tekrar aralığında (0'dan)
   sonraki_tekrar: string // yyyy-aa-gg, boşsa tekrar yok
+  /** Tanışma ekranında öğrencinin kendi değerlendirmesi: -1 belirtilmedi, 0 bilmiyorum, 1 biraz, 2 iyiyim */
+  seviye: number
+  /** Tanışmada girilen başarı yüzdesi (0-100), boş olabilir */
+  baslangic_basari: number | null
 }
 
 export type CalismaTip = 'konu' | 'soru' | 'tekrar' | 'deneme'
@@ -87,7 +91,7 @@ export interface Deneme {
   not: string
 }
 
-export type PlanTip = 'konu' | 'soru' | 'tekrar' | 'deneme' | 'analiz' | 'serbest'
+export type PlanTip = 'konu' | 'soru' | 'tekrar' | 'deneme' | 'analiz' | 'video' | 'serbest'
 export type PlanDurum = 'bekliyor' | 'yapildi' | 'kaydirildi' | 'atlandi'
 
 export interface PlanBlok {
@@ -141,6 +145,27 @@ export interface DonemHedefi {
   tamam: boolean
 }
 
+/** Günlük hedefte yapılmayan blok için ceza kaydı (gün bitince otomatik yazılır) */
+export interface Ceza {
+  id: string // z-<plan id>
+  tarih: string // blok günü
+  plan_id: string
+  dk: number
+  puan: number
+  aciklama: string
+}
+
+export type IstekDurum = 'yeni' | 'okundu' | 'yapildi' | 'olmaz'
+
+/** Öğrencinin uygulama için istek ve önerileri */
+export interface Istek {
+  id: string
+  tarih: string // ISO zaman
+  metin: string
+  durum: IstekDurum
+  cevap: string
+}
+
 export interface AyarSatir {
   anahtar: string
   deger: string
@@ -156,6 +181,8 @@ export interface Veri {
   KocNotlari: KocNotu[]
   Hedefler: Hedef[]
   DonemHedefleri: DonemHedefi[]
+  Cezalar: Ceza[]
+  Istekler: Istek[]
   Ayarlar: AyarSatir[]
 }
 
@@ -170,5 +197,5 @@ export interface Degisiklik {
 
 export const BOS_VERI: Veri = {
   Konular: [], Calismalar: [], Yanlislar: [], Denemeler: [], Plan: [],
-  Kaynaklar: [], KocNotlari: [], Hedefler: [], DonemHedefleri: [], Ayarlar: [],
+  Kaynaklar: [], KocNotlari: [], Hedefler: [], DonemHedefleri: [], Cezalar: [], Istekler: [], Ayarlar: [],
 }

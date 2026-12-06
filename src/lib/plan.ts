@@ -83,7 +83,7 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
   const bloklar: PlanBlok[] = []
   let sira = 0
   const ekle = (tarih: string, bas: number, bit: number, tip: PlanTip, k?: Konu, serbest = '') => {
-    const hedef = tip === 'soru' ? 40 : tip === 'konu' ? 20 : tip === 'tekrar' ? 15 : 0
+    const hedef = tip === 'soru' ? 40 : tip === 'konu' ? 20 : tip === 'tekrar' ? 15 : 0 // video bloğunda soru hedefi yok
     bloklar.push({
       id: `p${tarih.replace(/-/g, '')}${String(++sira).padStart(3, '0')}${Math.random().toString(36).slice(2, 5)}`,
       tarih, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: k?.id || '', serbest_gorev: serbest,
@@ -155,6 +155,22 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
       if (x) ekle(tarih, sl.bas, sl.bit, x.tip, x.konu)
     })
     // Yerleşemeyen tekrarlar sonraki güne kayar (tekrarlar listesinde kalır)
+  }
+
+  // Gece bloğu: yatmadan önce video ile konu öğrenme ya da tekrar (soru çözme değil).
+  // Öncelik: o gün zamanı gelen ama gündüz yerleşmemiş tekrar > o gün işlenen yeni konu (pekiştirme) > sıradaki konu
+  const gece = a.gece_blok
+  if (gece?.acik && dk(gece.bitis) > dk(gece.baslangic)) {
+    for (let gunNo = 0; gunNo < 7; gunNo++) {
+      if (!a.calisma_saatleri[gunNo]?.acik) continue
+      const tarih = gunEkle(s.haftaBasi, gunNo)
+      const gunun = bloklar.filter((b) => b.tarih === tarih)
+      const tekrarli = new Set(bloklar.filter((b) => b.tip === 'tekrar' || b.tip === 'video').map((b) => b.konu_id))
+      const tekrar = tekrarlar.find((k) => k.sonraki_tekrar <= tarih && !tekrarli.has(k.id))
+      const yeniKonu = gunun.find((b) => b.tip === 'konu')?.konu_id
+      const konu = tekrar ?? acik.find((k) => k.id === yeniKonu) ?? tytAday.concat(aytAday).find((k) => k.durum === 'baslanmadi')
+      ekle(tarih, dk(gece.baslangic), dk(gece.bitis), 'video', konu, tekrar ? 'Video ile konu tekrarı' : 'Video ile konu anlatımı')
+    }
   }
   return bloklar
 }

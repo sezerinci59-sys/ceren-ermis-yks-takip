@@ -25,6 +25,27 @@ export interface Ayarlar {
   haftalik_ayt_deneme: number
   bos_yarim_gun: number // 0..6, öğleden sonrası boş kalır
   oncelik: OncelikAyar
+  /** Her gece yatmadan önce video ile konu öğrenme / tekrar bloğu */
+  gece_blok: { acik: boolean; baslangic: string; bitis: string }
+  /** Yapılmayan her saat için ceza puanı */
+  ceza_puan_saat: number
+  /** Yapılmayan bloklar ertesi güne aktarılsın mı */
+  devir_acik: boolean
+  /** Öğrenci tanışma ekranını bitirdi mi */
+  tanisma_tamam: boolean
+  hedef_bolum?: string
+  /** Tanışmada öğrencinin anlattıkları */
+  ogrenci_profili?: OgrenciProfili
+}
+
+export interface OgrenciProfili {
+  hedef: string // hedef bölüm / üniversite, kendi cümlesiyle
+  gunluk_saat: number // günde kaç saat çalışabilir
+  uyku_saati: string // SS:DD, genelde kaçta yatar
+  zor_dersler: string[]
+  son_tyt_net: number | null
+  son_ayt_net: number | null
+  not: string // kendini anlattığı serbest metin
 }
 
 export interface OncelikAyar {
@@ -55,6 +76,10 @@ export const VARSAYILAN_AYAR: Ayarlar = {
   haftalik_tyt_deneme: 1,
   haftalik_ayt_deneme: 1,
   bos_yarim_gun: 6,
+  gece_blok: { acik: true, baslangic: '21:30', bitis: '23:00' },
+  ceza_puan_saat: 1,
+  devir_acik: true,
+  tanisma_tamam: false,
   oncelik: {
     us_soru: 1, us_dogruluk: 1, us_tazelik: 1,
     varsayilan_dogruluk: 0.5, varsayilan_soru: 1,
@@ -181,7 +206,8 @@ export function oncelikHesapla(v: Veri, a: Ayarlar, gun = bugun()): Map<string, 
     const soru = k.ortalama_soru ?? o.varsayilan_soru
     const x = dy.get(k.id)
     const dogruluk = x && x.d + x.y > 0 ? x.d / (x.d + x.y) : null
-    const dg = dogruluk ?? o.varsayilan_dogruluk
+    // Çalışma verisi yoksa tanışmadaki kendi değerlendirmesi kullanılır
+    const dg = dogruluk ?? tanismaDogrulugu(k) ?? o.varsayilan_dogruluk
     const son = sonCalisma.get(k.id)
     const tazelik = son ? Math.min(o.tazelik_ust, 1 + gunFarki(son, gun) / o.tazelik_gun) : o.tazelik_ust
     const deneme = Math.min(o.deneme_ust, 1 + (denemeYanlis.get(k.id) || 0) * o.deneme_artis)
@@ -193,6 +219,17 @@ export function oncelikHesapla(v: Veri, a: Ayarlar, gun = bugun()): Map<string, 
   }
   return sonuc
 }
+
+/** Tanışma cevabından tahmini doğruluk: başarı yüzdesi girildiyse o, yoksa seviye */
+export function tanismaDogrulugu(k: Konu): number | null {
+  if (k.baslangic_basari !== null && k.baslangic_basari !== undefined && k.baslangic_basari >= 0) return Math.min(1, k.baslangic_basari / 100)
+  if (k.seviye === 0) return 0.2
+  if (k.seviye === 1) return 0.5
+  if (k.seviye === 2) return 0.8
+  return null
+}
+
+export const SEVIYE_ADI = ['bilmiyorum', 'biraz', 'iyiyim'] as const
 
 export function useOncelik() {
   const v = useVeri()

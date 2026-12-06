@@ -132,6 +132,10 @@ export async function cikisYap() {
 
 let tazeleniyor: Promise<void> | null = null
 
+/** Sunucudan taze veri gelince çalışacak kurallar (ör. gün sonu aktarma ve ceza). Döndürdükleri değişiklikler kaydedilir. */
+const tazelemeKurallari: ((v: Veri) => Degisiklik[])[] = []
+export function tazelemeKuraliEkle(f: (v: Veri) => Degisiklik[]) { tazelemeKurallari.push(f) }
+
 export function tazele(): Promise<void> {
   if (!durum.oturum) return Promise.resolve()
   if (tazeleniyor) return tazeleniyor
@@ -143,6 +147,10 @@ export function tazele(): Promise<void> {
       for (const d of durum.kuyruk) veri = uygula(veri, d)
       ayarla({ veri, sonTazeleme: Date.now() })
       if (veri.Konular.length === 0) konulariTohumla()
+      for (const kural of tazelemeKurallari) {
+        const d = kural(durum.veri)
+        if (d.length) coklu(d)
+      }
     } catch (e) {
       oturumHatasiMi(e)
     } finally {
@@ -169,7 +177,7 @@ function konulariTohumla() {
     sinav: k.sinav, ders: k.ders, konu: k.konu, sira: k.sira,
     ortalama_soru: k.ortalama_soru, durum: 'baslanmadi', baslama_tarihi: '', bitis_tarihi: '',
     oncelik_puani: 0, koc_agirlik_carpani: 1, varsayilan_kapali: k.varsayilan_kapali,
-    tekrar_asamasi: 0, sonraki_tekrar: '',
+    tekrar_asamasi: 0, sonraki_tekrar: '', seviye: -1, baslangic_basari: null,
   }))
   coklu(satirlar.map((satir) => ({ tip: 'kaydet', sekme: 'Konular', satir })))
 }

@@ -11,7 +11,7 @@ var OTURUM_GUN = 14; // giriş anahtarının geçerlilik süresi (gün)
 
 // Her sekme ve sütunları. Sıra önemli: Sheets'teki başlık satırı buna göre kurulur.
 var SEMA = {
-  Konular: ['id', 'sinav', 'ders', 'konu', 'sira', 'ortalama_soru', 'durum', 'baslama_tarihi', 'bitis_tarihi', 'oncelik_puani', 'koc_agirlik_carpani', 'varsayilan_kapali', 'tekrar_asamasi', 'sonraki_tekrar'],
+  Konular: ['id', 'sinav', 'ders', 'konu', 'sira', 'ortalama_soru', 'durum', 'baslama_tarihi', 'bitis_tarihi', 'oncelik_puani', 'koc_agirlik_carpani', 'varsayilan_kapali', 'tekrar_asamasi', 'sonraki_tekrar', 'seviye', 'baslangic_basari'],
   Calismalar: ['id', 'tarih', 'konu_id', 'plan_id', 'tip', 'sure_dk', 'cozulen', 'dogru', 'yanlis', 'bos', 'not'],
   Yanlislar: ['id', 'tarih', 'konu_id', 'kaynak', 'kaynak_adi', 'sebep', 'dosyalar', 'not', 'koc_yorumu', 'cozuldu', 'tekrar_asamasi', 'sonraki_tekrar'],
   Denemeler: ['id', 'tarih', 'tur', 'yayin', 'dersler', 'toplam_net', 'sure_dk', 'yanlis_konular', 'not'],
@@ -20,11 +20,15 @@ var SEMA = {
   KocNotlari: ['id', 'tarih', 'hedef_tip', 'hedef', 'metin', 'okundu_tarihi'],
   Hedefler: ['id', 'sinav', 'ders', 'hedef_net', 'bolum_net'],
   DonemHedefleri: ['id', 'tarih', 'metin', 'tamam'],
+  Cezalar: ['id', 'tarih', 'plan_id', 'dk', 'puan', 'aciklama'],
+  Istekler: ['id', 'tarih', 'metin', 'durum', 'cevap'],
   Ayarlar: ['anahtar', 'deger']
 };
 
 // Öğrencinin yazabileceği sekmeler. Koç hepsine yazabilir.
-var OGRENCI_YAZMA = ['Konular', 'Calismalar', 'Yanlislar', 'Denemeler', 'Plan', 'Kaynaklar', 'KocNotlari'];
+var OGRENCI_YAZMA = ['Konular', 'Calismalar', 'Yanlislar', 'Denemeler', 'Plan', 'Kaynaklar', 'KocNotlari', 'Cezalar', 'Istekler', 'Ayarlar'];
+// Öğrencinin Ayarlar'da yazabileceği anahtarlar (diğer ayarlar koçta)
+var OGRENCI_AYAR = ['tanisma_tamam', 'ogrenci_profili'];
 
 var KLASORLER = ['yanlislar', 'kaynaklar', 'denemeler'];
 
@@ -182,6 +186,7 @@ function yaz(rol, degisiklikler) {
     degisiklikler.forEach(function (d) {
       if (!SEMA[d.sekme]) throw new Error('bilinmeyen sekme: ' + d.sekme);
       if (rol !== 'koc' && OGRENCI_YAZMA.indexOf(d.sekme) < 0) throw new Error('yetki yok: ' + d.sekme);
+      if (rol !== 'koc' && d.sekme === 'Ayarlar' && OGRENCI_AYAR.indexOf(String(d.satir.anahtar)) < 0) throw new Error('yetki yok: ayar');
       (gruplar[d.sekme] = gruplar[d.sekme] || []).push(d);
     });
 
