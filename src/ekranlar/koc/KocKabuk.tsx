@@ -34,7 +34,7 @@ export default function KocKabuk() {
     <div className="koc">
       <aside className="koc-menu">
         <div className="koc-logo">
-          <span className="el">YKS defteri</span>
+          <span className="el">yks defteri</span>
           <small className="kucuk">koç paneli{denemeModu ? ', deneme modu' : ''}</small>
         </div>
         <nav>

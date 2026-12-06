@@ -79,9 +79,15 @@
 }
 
 /* ---- Masaüstünde telefon sütunu ---- */
-@media (min-width: 720px) {
-  .ogrenci-kabuk { max-width: 480px; margin: 0 auto; border-left: 1px solid var(--cizgi); border-right: 1px solid var(--cizgi); min-height: 100dvh; }
-  .alt-menu { max-width: 480px; margin: 0 auto; }
+/* iPad ve geniş ekran: defter sayfası ortada, kenarlarda çizgi; yazı biraz büyür */
+@media (min-width: 700px) {
+  :root { --kenar: 36px; }
+  body { font-size: 16px; }
+  .ogrenci-kabuk { max-width: 720px; margin: 0 auto; border-left: 1px solid var(--cizgi); border-right: 1px solid var(--cizgi); min-height: 100dvh; }
+  .alt-menu { max-width: 720px; margin: 0 auto; border-left: 1px solid var(--cizgi); border-right: 1px solid var(--cizgi); font-size: 14px; }
+  .panel { max-width: 640px; }
+  .senkron { right: calc(50% - 350px); }
+  .koc-don { left: calc(50% - 350px); }
 }
 
 /* ---- Giriş ---- */

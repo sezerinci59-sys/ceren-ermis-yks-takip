@@ -1,15 +1,18 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { lazy, Suspense } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
 import Giris from './ekranlar/Giris'
-import KocKabuk from './ekranlar/koc/KocKabuk'
 import Bugun from './ekranlar/ogrenci/Bugun'
-import Denemeler from './ekranlar/ogrenci/Denemeler'
 import KonuDetay from './ekranlar/ogrenci/KonuDetay'
 import Konular from './ekranlar/ogrenci/Konular'
 import Sayac from './ekranlar/ogrenci/Sayac'
 import YanlisEkle from './ekranlar/ogrenci/YanlisEkle'
 import { useDurum } from './lib/depo'
+
+// Koç paneli ve grafikler ayrı dosyada; telefonda ilk açılış hafif kalsın
+const KocKabuk = lazy(() => import('./ekranlar/koc/KocKabuk'))
+const Denemeler = lazy(() => import('./ekranlar/ogrenci/Denemeler'))
 
 export default function App() {
   const d = useDurum()
@@ -19,7 +22,7 @@ export default function App() {
     <>
       <SenkronIsareti />
       <Routes>
-        <Route path="/koc/*" element={d.oturum.rol === 'koc' ? <KocKabuk /> : <Navigate to="/" replace />} />
+        <Route path="/koc/*" element={d.oturum.rol === 'koc' ? <Suspense fallback={null}><KocKabuk /></Suspense> : <Navigate to="/" replace />} />
         <Route path="/*" element={d.oturum.rol === 'koc' && !sessionStorage.getItem('koc-ogrenci-gorunumu') ? <Navigate to="/koc" replace /> : <OgrenciKabuk />} />
       </Routes>
     </>
@@ -51,7 +54,7 @@ function OgrenciKabuk() {
             <Route path="/konular" element={<Konular />} />
             <Route path="/konular/:id" element={<KonuDetay />} />
             <Route path="/ekle" element={<YanlisEkle />} />
-            <Route path="/denemeler" element={<Denemeler />} />
+            <Route path="/denemeler" element={<Suspense fallback={null}><Denemeler /></Suspense>} />
             <Route path="/sayac" element={<Sayac />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -15,6 +15,7 @@ export default function Giris() {
   const [hata, setHata] = useState('')
   const [bekliyor, setBekliyor] = useState(false)
   const [kapsam, sars] = useAnimate()
+  const kocGirisi = location.hash.startsWith('#/koc')
 
   async function gonder(e: React.FormEvent) {
     e.preventDefault()
@@ -37,8 +38,8 @@ export default function Giris() {
   return (
     <div className="giris kareli">
       <motion.form ref={kapsam} onSubmit={gonder} className="giris-form" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="el giris-baslik">YKS defteri</h1>
-        <p className="kucuk">Ceren Ermiş</p>
+        <h1 className="el giris-baslik">yks defteri</h1>
+        <p className="kucuk">{kocGirisi ? 'Koç girişi' : 'Ceren Ermiş'}</p>
         <label className="giris-etiket" htmlFor="pin">PIN</label>
         <input
           id="pin"
@@ -55,7 +56,7 @@ export default function Giris() {
         </Bas>
         {denemeModu && (
           <p className="kucuk giris-not">
-            Deneme modu: sunucu bağlı değil, veriler sadece bu cihazda kalır. Öğrenci PIN'i {DENEME_PIN.ogrenci}, koç PIN'i {DENEME_PIN.koc}.
+            Deneme modu: sunucu bağlı değil, veriler sadece bu cihazda kalır. {kocGirisi ? `Koç PIN'i ${DENEME_PIN.koc}.` : `Öğrenci PIN'i ${DENEME_PIN.ogrenci}.`}
           </p>
         )}
       </motion.form>
