@@ -1,0 +1,81 @@
+/* Yanlış ekle ekranı */
+
+.ye-sayfa { padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 110px); }
+
+.ye-ust { padding: calc(env(safe-area-inset-top) + 8px) var(--kenar) 12px; border-bottom: 1px solid var(--cizgi); }
+.ye-vazgec { min-height: 44px; min-width: 44px; color: var(--soluk); display: inline-flex; align-items: center; }
+.ye-baslik-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ye-baslik-satir h1 { font-size: 30px; }
+.ye-mod { flex-wrap: nowrap; gap: 0 16px; }
+.ye-mod button { min-height: 44px; padding: 6px 0; }
+
+.ye-bolum { padding: 18px var(--kenar) 0; }
+.ye-etiket { font-size: 13px; color: var(--soluk); margin: 22px 0 6px; }
+.ye-bolum > .ye-etiket:first-child { margin-top: 0; }
+
+/* Seçilen konu */
+.ye-secili-konu {
+  width: 100%; min-height: 56px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--murekkep);
+}
+.ye-secili-ad { font-size: 18px; font-weight: 500; }
+
+/* Konu listeleri */
+.ye-liste { margin-bottom: 14px; }
+.ye-konu-satir {
+  width: 100%; min-height: 52px; padding: 8px 0;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.ye-konu-satir > span:first-child { font-weight: 500; }
+.ye-konu-satir > span:last-child { text-align: right; flex: none; }
+.ye-ara { font-size: 16px; padding: 12px 0; margin-top: 4px; -webkit-appearance: none; appearance: none; }
+.ye-ara::-webkit-search-cancel-button { -webkit-appearance: none; }
+.ye-bos { padding: 10px 0; }
+
+/* Hızlı mod */
+.ye-sayilar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ye-sayilar .sayi-gir-satir { grid-template-columns: 1fr; }
+.ye-sayilar .sayi-dugme { display: none; }
+.ye-sayilar .sayi-gir input { font-size: 44px; padding: 10px 0 6px; font-weight: 400; border-bottom-color: var(--murekkep); }
+.ye-sayilar .sayi-gir .kucuk { display: block; text-align: center; }
+.ye-ozet { margin-top: 14px; text-align: center; min-height: 20px; }
+
+/* Detaylı mod */
+.ye-ekle-dugmeleri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ye-ek-dugme {
+  min-height: 48px; padding: 0 6px; text-align: center;
+  border: 1.5px solid var(--murekkep); border-radius: 4px; font-weight: 500; font-size: 14px;
+}
+.ye-sinir { margin-top: 6px; }
+.ye-link-satir { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 14px; }
+.ye-link-ekle { min-height: 44px; padding: 0 4px; font-weight: 500; }
+.ye-link-ekle[disabled] { opacity: 0.4; }
+.ye-uyari { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+
+.ye-ek-izgara { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; margin-top: 14px; }
+.ye-ek-kutu { border: 1px solid var(--cizgi); }
+.ye-ek-yazi { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 6px; text-align: center; }
+.ye-ek-yazi b { font-weight: 500; font-size: 13px; }
+.ye-ek-yazi small { font-size: 11px; color: var(--soluk); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ye-ek-cikar { display: block; width: 100%; min-height: 44px; text-align: center; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; }
+
+.ye-alan { margin-top: 10px; font-size: 15px; }
+textarea.ye-alan { resize: none; line-height: 1.5; border: 1px solid var(--cizgi); padding: 10px; border-radius: 4px; }
+textarea.ye-alan:focus { border-color: var(--murekkep); }
+.ye-detay .secim button { min-height: 44px; }
+
+.ye-yukleme { padding: 22px var(--kenar) 0; }
+
+/* Sabit kaydet çubuğu: alt menünün hemen üstünde */
+.ye-alt {
+  position: fixed; left: 0; right: 0; z-index: 19;
+  bottom: calc(var(--menu-h) + env(safe-area-inset-bottom));
+  max-width: 480px; margin: 0 auto;
+  padding: 10px var(--kenar) 24px;
+  background: var(--kagit); border-top: 1px solid var(--cizgi);
+}
+.ye-kaydet { width: 100%; min-height: 50px; font-size: 16px; }
+.ye-ara:focus-visible { outline: none; }
+.ye-sayilar input:focus-visible, .ye-alan:focus-visible, .ye-link-satir input:focus-visible { outline: none; }
+.ye-sayilar input:focus { border-bottom: 2px solid var(--kirmizi); }
