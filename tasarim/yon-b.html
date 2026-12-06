@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yön B — Çizgili ajanda, fosforlu sarı</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/source-serif-4/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/source-serif-4/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/source-serif-4/400-italic.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/work-sans/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/work-sans/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/caveat/500.css">
+<style>
+  :root{
+    --kagit:#f7f3ea; --murekkep:#1b2236; --soluk:#6d6a62; --satir:#dfe3ea; --marj:#d98c8c;
+    --sari:#f3d34a; --sari-y:rgba(243,211,74,.6); --damga:#2f4a8a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--kagit);color:var(--murekkep);font:400 15px/28px "Work Sans",sans-serif;font-variant-numeric:tabular-nums;
+       width:390px;min-height:844px;position:relative;-webkit-font-smoothing:antialiased;
+       background-image:linear-gradient(90deg,transparent 52px,var(--marj) 52px,var(--marj) 53px,transparent 53px);}
+  .sayfa{padding-left:66px;padding-right:20px}
+  .ust{padding-top:26px;padding-bottom:10px}
+  .gun{font:400 italic 17px/1.2 "Source Serif 4",serif;color:var(--soluk)}
+  h1{font:600 30px/1.1 "Source Serif 4",serif;margin-top:2px}
+  .kalan{position:absolute;left:0;top:26px;width:52px;text-align:center;font-size:11px;line-height:1.2;color:var(--soluk)}
+  .kalan b{display:block;font:600 22px/1 "Source Serif 4",serif;color:var(--murekkep);font-variant-numeric:lining-nums tabular-nums;margin-bottom:3px}
+
+  .not{margin:14px 0 6px;padding:2px 0 2px 12px;border-left:3px solid var(--sari);font:500 21px/26px "Caveat",cursive;color:#29365a}
+  .not small{display:block;font:400 11px/18px "Work Sans";color:var(--soluk);letter-spacing:.04em}
+
+  h2{font:600 13px/28px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin-top:18px;display:flex;justify-content:space-between}
+  .cizgili{list-style:none;background-image:linear-gradient(transparent 27px,var(--satir) 27px);background-size:100% 28px}
+  .blok{display:grid;grid-template-columns:44px 1fr auto;column-gap:10px;position:relative}
+  .blok .s{font-size:13px;color:var(--soluk)}
+  .blok .d{font-size:13px;color:var(--soluk)}
+  .blok .k{font-size:12px;color:var(--soluk);grid-column:2/4;line-height:28px}
+  .blok .t{justify-self:start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .blok.yapildi .t{text-decoration:line-through;text-decoration-color:rgba(27,34,54,.45);color:#8a877f}
+  .blok.simdi .t{background:linear-gradient(transparent 38%,var(--sari-y) 38%,var(--sari-y) 88%,transparent 88%)}
+  .blok.simdi .s{color:var(--murekkep);font-weight:500}
+  .damga{position:absolute;right:40px;top:30px;font:600 14px/1 "Source Serif 4",serif;letter-spacing:.16em;color:var(--damga);
+         border:2px double var(--damga);border-radius:3px;padding:4px 7px 3px;transform:rotate(-7deg);opacity:.78}
+
+  .tek li{display:flex;justify-content:space-between}
+  .tek .n{font-size:13px;color:var(--soluk)}
+  .alti{text-decoration:underline;text-decoration-color:var(--sari);text-decoration-thickness:5px;text-underline-offset:-2px;text-decoration-skip-ink:none}
+
+  nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:var(--kagit);border-top:1px solid var(--satir);
+      display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:12px;line-height:1.2;color:var(--soluk);padding-bottom:10px}
+  nav .aktif{color:var(--murekkep);font-weight:500;text-decoration:underline;text-decoration-color:var(--sari);text-decoration-thickness:4px;text-underline-offset:3px}
+  .ekle{justify-self:center;height:40px;padding:0 14px;border:1.5px solid var(--murekkep);border-radius:20px;display:flex;align-items:center;gap:6px;color:var(--murekkep);font-weight:500;background:var(--sari)}
+</style>
+</head>
+<body>
+  <div class="kalan"><b>195</b>gün<br>TYT'ye</div>
+  <div class="sayfa">
+    <header class="ust">
+      <div class="gun">6 Aralık 2026</div>
+      <h1>Pazar</h1>
+    </header>
+
+    <div class="not">Paragrafta süreye takılma, önce soruyu oku. Akşam denemeye birlikte bakarız.
+      <small>koç · dün 22.14</small></div>
+
+    <h2>Plan <span>3 / 6</span></h2>
+    <ul class="cizgili">
+      <li class="blok yapildi"><span class="s">09.00</span><span class="t">Türev — konu</span><span class="d">40</span><span class="k">AYT Matematik</span><span class="damga">BİTTİ</span></li>
+      <li class="blok yapildi"><span class="s">10.10</span><span class="t">Paragraf</span><span class="d">25</span><span class="k">TYT Türkçe</span></li>
+      <li class="blok yapildi"><span class="s">11.20</span><span class="t">Osmanlı kuruluş</span><span class="d">30</span><span class="k">AYT Tarih-1</span></li>
+      <li class="blok simdi"><span class="s">13.30</span><span class="t">Logaritma — soru</span><span class="d">50</span><span class="k">AYT Matematik</span></li>
+      <li class="blok"><span class="s">14.40</span><span class="t">Divan edebiyatı nazım biçimleri</span><span class="d">30</span><span class="k">AYT Edebiyat</span></li>
+      <li class="blok"><span class="s">16.00</span><span class="t">İklim bilgisi</span><span class="d">20</span><span class="k">AYT Coğrafya-1</span></li>
+    </ul>
+
+    <h2>Tekrar <span>4</span></h2>
+    <ul class="cizgili tek">
+      <li><span class="alti">Üslü sayılar</span><span class="n">7. gün</span></li>
+      <li><span>Yanlış · deneme 3, soru 27</span><span class="n">Fonksiyonlar</span></li>
+      <li><span class="alti">Cumhuriyet dönemi edebiyatı</span><span class="n">30. gün</span></li>
+      <li><span>Yanlış · Limit test 4</span><span class="n">Limit</span></li>
+    </ul>
+  </div>
+
+  <nav>
+    <span class="aktif">Bugün</span><span>Konular</span>
+    <span class="ekle">+ Yanlış</span>
+    <span>Denemeler</span><span>Sayaç</span>
+  </nav>
+</body>
+</html>

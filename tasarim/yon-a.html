@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yön A — Kareli defter, kırmızı kalem</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/fraunces/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/fraunces/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/caveat/500.css">
+<style>
+  :root{
+    --kagit:#f4efe4; --kagit2:#ece5d6; --murekkep:#1e2433; --soluk:#6b6a66; --cizgi:#d9d0bd;
+    --kirmizi:#b8312f; --kare:rgba(70,90,120,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--kagit);color:var(--murekkep);font:400 15px/1.45 "IBM Plex Sans",sans-serif;
+       font-variant-numeric:tabular-nums;width:390px;min-height:844px;position:relative;-webkit-font-smoothing:antialiased}
+  .ust{padding:22px 22px 18px;
+       background-image:linear-gradient(var(--kare) 1px,transparent 1px),linear-gradient(90deg,var(--kare) 1px,transparent 1px);
+       background-size:14px 14px;border-bottom:1px solid var(--cizgi)}
+  .tarih{font-size:13px;color:var(--soluk);letter-spacing:.02em}
+  .sayac{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+  .sayac b{font:600 64px/1 "Fraunces",serif;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+  .sayac span{font-size:14px;color:var(--soluk);line-height:1.25}
+  .sayac span em{font-style:normal;color:var(--murekkep)}
+
+  .not{margin:18px 18px 4px 26px;padding:12px 14px 12px 16px;background:#faf3d4;transform:rotate(-1.2deg);
+       font:500 21px/1.2 "Caveat",cursive;color:#2b3550;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .not:before{content:"";position:absolute;top:-7px;left:44%;width:54px;height:16px;background:rgba(220,210,180,.7);transform:rotate(3deg)}
+  .not small{display:block;font:400 11px "IBM Plex Sans";color:var(--soluk);margin-top:4px;letter-spacing:.03em}
+
+  h2{font:600 19px/1.2 "Fraunces",serif;margin:26px 22px 10px;display:flex;justify-content:space-between;align-items:baseline}
+  h2 small{font:400 13px "IBM Plex Sans";color:var(--soluk)}
+
+  .plan{list-style:none;margin:0 22px}
+  .plan li{display:grid;grid-template-columns:50px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--cizgi);align-items:start;position:relative}
+  .plan li:last-child{border-bottom:1px solid var(--cizgi)}
+  .saat{font-size:13px;color:var(--soluk);padding-top:2px}
+  .baslik{font-weight:500}
+  .alt{font-size:13px;color:var(--soluk)}
+  .hedef{font-size:13px;color:var(--soluk);padding-top:2px}
+  .simdi .saat{color:var(--kirmizi);font-weight:500}
+  .simdi:before{content:"";position:absolute;left:-22px;top:12px;bottom:12px;width:3px;background:var(--kirmizi)}
+  .yapildi .baslik,.yapildi .alt{color:#9a978f}
+  .damga{position:absolute;right:78px;top:8px;font:600 15px/1 "Fraunces",serif;letter-spacing:.14em;color:var(--kirmizi);
+         border:2px solid var(--kirmizi);padding:4px 7px 3px;transform:rotate(-8deg);opacity:.82;
+         -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.55) 75%,#000 90%);}
+
+  .tekrar{list-style:none;margin:0 22px}
+  .tekrar li{padding:9px 0;border-top:1px solid var(--cizgi);display:flex;justify-content:space-between;gap:10px}
+  .tekrar li:last-child{border-bottom:1px solid var(--cizgi)}
+  .fos{background:linear-gradient(100deg,transparent 2%,rgba(255,214,64,.55) 4%,rgba(255,214,64,.45) 96%,transparent 98%);padding:0 3px;margin:0 -3px}
+  .tekrar .neden{font-size:13px;color:var(--soluk);white-space:nowrap}
+
+  nav{position:fixed;bottom:0;left:0;right:0;height:72px;border-top:1px solid var(--cizgi);background:var(--kagit);
+      display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:12px;color:var(--soluk);padding-bottom:10px}
+  nav .aktif{color:var(--murekkep);font-weight:500}
+  nav .aktif:after{content:"";display:block;width:18px;height:2px;background:var(--murekkep);margin:4px auto 0}
+  .ekle{justify-self:center;width:52px;height:52px;border-radius:50%;background:var(--kirmizi);color:#fff;display:grid;place-items:center;margin-top:-18px}
+  .ekle svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+  <header class="ust">
+    <div class="tarih">Pazar, 6 Aralık</div>
+    <div class="sayac"><b>195</b><span>gün kaldı<br><em>TYT · 19 Haziran</em></span></div>
+  </header>
+
+  <div class="not">Paragrafta süreye takılma, önce soruyu oku. Akşam denemeye birlikte bakarız.
+    <small>KOÇ · DÜN 22.14</small></div>
+
+  <h2>Bugünün planı <small>3 / 6 blok</small></h2>
+  <ul class="plan">
+    <li class="yapildi"><span class="saat">09.00</span><div><div class="baslik">Türev — konu</div><div class="alt">AYT Matematik</div></div><span class="hedef">40 soru</span><span class="damga">BİTTİ</span></li>
+    <li class="yapildi"><span class="saat">10.10</span><div><div class="baslik">Paragraf</div><div class="alt">TYT Türkçe</div></div><span class="hedef">25 soru</span></li>
+    <li class="yapildi"><span class="saat">11.20</span><div><div class="baslik">Osmanlı kuruluş</div><div class="alt">AYT Tarih-1</div></div><span class="hedef">30 soru</span></li>
+    <li class="simdi"><span class="saat">13.30</span><div><div class="baslik">Logaritma — soru</div><div class="alt">AYT Matematik</div></div><span class="hedef">50 soru</span></li>
+    <li><span class="saat">14.40</span><div><div class="baslik">Divan edebiyatı nazım biçimleri</div><div class="alt">AYT Edebiyat</div></div><span class="hedef">30 soru</span></li>
+    <li><span class="saat">16.00</span><div><div class="baslik">İklim bilgisi</div><div class="alt">AYT Coğrafya-1</div></div><span class="hedef">20 soru</span></li>
+  </ul>
+
+  <h2>Tekrar zamanı <small>4</small></h2>
+  <ul class="tekrar">
+    <li><span class="fos">Üslü sayılar</span><span class="neden">7. gün tekrarı</span></li>
+    <li><span>Yanlış: deneme 3, soru 27</span><span class="neden">Fonksiyonlar</span></li>
+    <li><span class="fos">Cumhuriyet dönemi edebiyatı</span><span class="neden">30. gün</span></li>
+    <li><span>Yanlış: Limit test 4</span><span class="neden">Limit</span></li>
+  </ul>
+
+  <nav>
+    <span class="aktif">Bugün</span><span>Konular</span>
+    <span class="ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span>Denemeler</span><span>Sayaç</span>
+  </nav>
+</body>
+</html>
