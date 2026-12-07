@@ -50,3 +50,12 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 - **Hız:** Bugün dışındaki öğrenci ekranları ayrı parçalarda ve açılıştan sonra arka planda yükleniyor. Ana paket 183 → 171 KB (gzip).
 - **Lighthouse (canlı, telefon, iki ölçüm):** performans **95 ve 98** (önce 82), TBT 20–30 ms (önce 620), LCP 2,0–2,6 sn, erişilebilirlik 100, en iyi uygulamalar 100, SEO 90.
 - Doğrulanamayan: gerçek iPhone/iPad'de dokunmatik uzun basma ve kaydırma, gerçek Apps Script/Drive (kurulum bekliyor).
+
+### Tur 3 (8 Aralık, ~00.00 UTC)
+- **Video izleme yayında:** Videolar ekranı, konu detayında "Konu anlatımı", gece bloğunda oynatıcı, "İzledim" ile çalışma kaydı. Koçun eklediği YouTube linki listenin başında.
+- **Video eşleme betiği** (YouTube'da Türkçe arama, alakasız/kısa/uzun eleme, izlenme × beğeni oranı sıralaması, konu başına 3 video): 131/281 konu bitti, sürüyor. Bitince src/veri/videolar.json'a konacak.
+- **Puanlayıcı kuruldu** (docs/PUANLAMA.md, Opus denetçi). **İlk puan: 74/100** (1: 16, 2: 14, 3: 10, 4: 12, 5: 7, 6: 6, 7: 9). Ayrıntı: docs/PUANLAMA-GECMISI.md
+- Düzeltilen (benim): **haksız ceza hatası** — hafta ortası oluşturulan plan geçmiş günleri içeriyordu, öğrenci görmediği bloklar için ceza alıyordu. Artık: geçmiş günlere plan yazılmıyor; bloklara yayın tarihi eklendi, kendi gününden sonra yayınlanan blok ceza almıyor; ceza puanı yuvarlaması düzeltildi; aktarılan bloklar sığmazsa sonraki güne geçiyor, çakışma yok. İki senaryoyla test edildi (0 haksız ceza, 0 çakışma, ikinci çalıştırmada 0 değişiklik).
+- Verimlilik 1 yapıldı: **yanlış eklerken o anki plan bloğunun konusu seçili geliyor** (test: blok konusu otomatik seçildi).
+- Sonnet ajanına verilen (sürüyor): Bugün'de "Şimdi" satırı ve plansız gün önerileri, dokunma alanları ≥ 44 px, kontrast, fosfor anlam tutarlılığı, damga anındaki takılma.
+- Not: Apps Script şemasına Plan.yayin_tarihi eklendi (kurulumda yeni kod yapıştırılıp kurulum bir kez çalıştırılmalı).
