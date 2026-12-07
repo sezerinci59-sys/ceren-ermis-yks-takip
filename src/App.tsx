@@ -6,9 +6,12 @@ import Giris from './ekranlar/Giris'
 import Bugun from './ekranlar/ogrenci/Bugun'
 import KonuDetay from './ekranlar/ogrenci/KonuDetay'
 import Konular from './ekranlar/ogrenci/Konular'
+import OgrenciAyarlar from './ekranlar/ogrenci/OgrenciAyarlar'
 import Sayac from './ekranlar/ogrenci/Sayac'
+import Tanisma from './ekranlar/ogrenci/Tanisma'
 import YanlisEkle from './ekranlar/ogrenci/YanlisEkle'
 import { useDurum } from './lib/depo'
+import { useAyarlar } from './lib/hesap'
 
 // Koç paneli ve grafikler ayrı dosyada; telefonda ilk açılış hafif kalsın
 const KocKabuk = lazy(() => import('./ekranlar/koc/KocKabuk'))
@@ -34,9 +37,14 @@ function OgrenciKabuk() {
   const konum = useLocation()
   // Konu detayı kendi içinde paylaşılan öğe geçişi kullanır; anahtar ana sekmeye göre
   const anahtar = konum.pathname.split('/')[1] || 'bugun'
+  const d = useDurum()
+  const a = useAyarlar()
+  const kocGorunumu = d.oturum?.rol === 'koc'
+  // Tanışma bitmeden öğrenci başka ekrana geçemez (sunucudan ilk veri gelene kadar bekler)
+  if (!kocGorunumu && !a.tanisma_tamam && d.sonTazeleme > 0 && anahtar !== 'tanisma') return <Navigate to="/tanisma" replace />
   return (
     <div className="ogrenci-kabuk">
-      {useDurum().oturum?.rol === 'koc' && (
+      {kocGorunumu && (
         <button className="koc-don kucuk" onClick={() => { sessionStorage.removeItem('koc-ogrenci-gorunumu'); location.hash = '#/koc' }}>
           Koç paneline dön
         </button>
@@ -56,11 +64,13 @@ function OgrenciKabuk() {
             <Route path="/ekle" element={<YanlisEkle />} />
             <Route path="/denemeler" element={<Suspense fallback={null}><Denemeler /></Suspense>} />
             <Route path="/sayac" element={<Sayac />} />
+            <Route path="/tanisma" element={<Tanisma />} />
+            <Route path="/ayarlar" element={<OgrenciAyarlar />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>
       </AnimatePresence>
-      {anahtar !== 'sayac' && <AltMenu />}
+      {anahtar !== 'sayac' && anahtar !== 'tanisma' && <AltMenu />}
     </div>
   )
 }

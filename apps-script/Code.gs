@@ -28,7 +28,7 @@ var SEMA = {
 // Öğrencinin yazabileceği sekmeler. Koç hepsine yazabilir.
 var OGRENCI_YAZMA = ['Konular', 'Calismalar', 'Yanlislar', 'Denemeler', 'Plan', 'Kaynaklar', 'KocNotlari', 'Cezalar', 'Istekler', 'Ayarlar'];
 // Öğrencinin Ayarlar'da yazabileceği anahtarlar (diğer ayarlar koçta)
-var OGRENCI_AYAR = ['tanisma_tamam', 'ogrenci_profili'];
+var OGRENCI_AYAR = ['tanisma_tamam', 'ogrenci_profili', 'konu_surumu'];
 
 var KLASORLER = ['yanlislar', 'kaynaklar', 'denemeler'];
 

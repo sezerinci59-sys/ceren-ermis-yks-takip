@@ -1,0 +1,66 @@
+/* Tanışma ekranı */
+
+.tanisma { padding-bottom: 40px; overflow-x: clip; }
+.tn-ince { position: sticky; top: 0; z-index: 5; height: 2px; background: var(--cizgi); }
+.tn-ince > span { display: block; height: 100%; background: var(--murekkep); transform-origin: left; will-change: transform; }
+.tn-ust {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 20px) var(--kenar) 14px; border-bottom: 1px solid var(--cizgi);
+}
+.tn-ust h1 { font-weight: 400; }
+.tn-ders-sayac { margin-top: 2px; }
+.tn-sonra { min-height: 44px; padding: 0 2px; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; text-align: right; }
+
+.tn-sayfa { will-change: transform; }
+.tn-icerik { padding: 0 var(--kenar); }
+.tn-not { margin: 14px 0 6px; font-size: 14px; color: var(--soluk); }
+
+/* ---- Kendini anlat ---- */
+.tn-alan { display: block; margin-top: 22px; }
+.tn-etiket { display: block; font: 400 21px/1.2 var(--el); margin-bottom: 4px; }
+.tn-etiket small { font: 400 13px var(--sans); color: var(--soluk); margin-left: 4px; }
+.tn-alan input, .tn-alan textarea { font-size: 16px; }
+.tn-alan textarea { resize: none; border: 1px solid var(--cizgi); padding: 8px 10px; margin-top: 4px; }
+.tn-alan textarea:focus { border-color: var(--murekkep); }
+.tn-alan input[type='time'] { max-width: 160px; }
+.tn-saatler { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; margin-top: 6px; }
+.tn-saat { min-height: 52px; display: flex; align-items: center; justify-content: center; color: var(--silik); position: relative; }
+.tn-saat .el { font-size: 30px; line-height: 1; padding: 2px 4px; border-bottom: 2.5px solid transparent; }
+.tn-saat[aria-pressed='true'] { color: var(--murekkep); }
+.tn-saat[aria-pressed='true'] .el { border-bottom-color: var(--murekkep); }
+.tn-zor { margin-top: 6px; gap: 0 16px; }
+.tn-zor button { min-height: 44px; display: inline-flex; align-items: center; }
+.tn-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tn-iki label { display: block; }
+
+/* ---- Ders sayfası ---- */
+.tn-toplu { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 4px 0 8px; }
+.tn-toplu-dugme { min-height: 44px; padding: 0; font-size: 14px; border-bottom: 1.5px solid var(--cizgi); line-height: 1.6; }
+.tn-liste { margin-top: 4px; }
+.tn-konu { padding: 10px 0 2px; }
+.tn-konu-ad { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-height: 26px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tn-konu-ad > span:first-child { font-weight: 500; line-height: 1.5; }
+.tn-yuzde-ozet { flex: none; }
+.tn-secenek { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tn-uc { display: flex; gap: 18px; }
+.tn-uc button { min-height: 44px; padding: 0 1px; color: var(--soluk); border-bottom: 2px solid transparent; display: inline-flex; align-items: center; font-size: 14px; }
+.tn-uc button[aria-pressed='true'] { color: var(--murekkep); font-weight: 500; }
+.tn-uc button[aria-pressed='true'] > span, .tn-uc button[aria-pressed='true'] { border-bottom-color: var(--murekkep); }
+.tn-yuzde-dugme { min-width: 44px; min-height: 44px; text-align: center; color: var(--silik); font-size: 15px; }
+.tn-yuzde-alan { display: flex; align-items: center; gap: 14px; padding: 0 0 10px; }
+.tn-yuzde-alan .kucuk { flex: 1; }
+.tn-yuzde-alan input { width: 90px; text-align: center; font-size: 18px; }
+
+/* ---- Alt çubuk ---- */
+.tn-alt-bar {
+  position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 18px calc(var(--kenar) * -1) 0; padding: 12px var(--kenar) calc(env(safe-area-inset-bottom) + 12px);
+  background: var(--kagit); border-top: 1px solid var(--cizgi);
+}
+.tn-alt-bar.tek { justify-content: stretch; }
+.tn-alt-bar.tek .dugme { width: 100%; }
+.tn-alt-bar .dugme { padding: 0 16px; }
+.tn-atla { min-height: 44px; padding: 0 4px; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; flex: 1; text-align: center; }
+
+/* ---- Özet ---- */
+.tn-ozet { margin: 26px 0 8px; font-size: 26px; line-height: 1.3; }

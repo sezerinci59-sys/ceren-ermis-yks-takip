@@ -1,2450 +1,2812 @@
 [
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Sözcükte Anlam",
-  "sira": 1,
-  "ortalama_soru": 3.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 40 soru. Paragraf ~25-26 soruyla ağırlığın çoğunu taşır. Dil bilgisi alt başlıkları (Yapı, Sözcük Türleri, Fiil, Öğeler, Cümle Türleri) yalnızca dersmetre'de ayrı; Unikazan hepsini tek 'Dil Bilgisi' satırında verir. Her iki kaynak da aynı upstream (kitapçık sınıflandırması) veriye dayanıyor olabilir. Kaynaklar arası fark: dersmetre 3,7, Unikazan 4,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Cümlede Anlam",
-  "sira": 2,
-  "ortalama_soru": 3.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Paragraf",
-  "sira": 3,
-  "ortalama_soru": 25.6,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 25,3, Unikazan 25,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Ses Bilgisi",
-  "sira": 4,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Sözcükte Yapı (Ekler)",
-  "sira": 5,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak: Unikazan alt başlıkları 'Dil Bilgisi' tek satırda birleştirir."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Sözcük Türleri",
-  "sira": 6,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Fiiller ve Fiilimsiler",
-  "sira": 7,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Cümlenin Ögeleri",
-  "sira": 8,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Cümle Türleri",
-  "sira": 9,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Yazım Kuralları",
-  "sira": 10,
-  "ortalama_soru": 2.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Noktalama İşaretleri",
-  "sira": 11,
-  "ortalama_soru": 1.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Türkçe",
-  "konu": "Anlatım Bozuklukları",
-  "sira": 12,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Temel Kavramlar",
-  "sira": 1,
-  "ortalama_soru": 2.7,
-  "varsayilan_kapali": false,
-  "notlar": "Matematik 30 + Geometri 10 soru. Unikazan ve YKS Koçum konuları kaba gruplar halinde verdiği için alt konular (Temel Kavramlar ... Rasyonel vb.) yalnızca dersmetre'den; ör. 'Temel Kavramlar & Sayılar' grubu Unikazan'da yılda ~6-9 soru. Problemler üç kaynakta (dersmetre, Unikazan, YKS Koçum) yıllık 10-13 aralığında, 1-2 soru farklarla. Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Sayı Basamakları",
-  "sira": 2,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Bölme ve Bölünebilme",
-  "sira": 3,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "EBOB - EKOK",
-  "sira": 4,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Rasyonel Sayılar",
-  "sira": 5,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Basit Eşitsizlikler",
-  "sira": 6,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Mutlak Değer",
-  "sira": 7,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Üslü Sayılar",
-  "sira": 8,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Köklü Sayılar",
-  "sira": 9,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Çarpanlara Ayırma",
-  "sira": 10,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Oran - Orantı",
-  "sira": 11,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Denklem Çözme",
-  "sira": 12,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Problemler",
-  "sira": 13,
-  "ortalama_soru": 11.6,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 11,8, Unikazan 11,7, YKS Koçum 11,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum). Sayı, yaş, işçi, hareket, yüzde-kâr-zarar, karışım problemlerinin hepsi bu başlıkta toplanır; kaynaklar problemleri alt türlere ayırmaz."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Mantık",
-  "sira": 14,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Kümeler ve Kartezyen Çarpım",
-  "sira": 15,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Fonksiyonlar",
-  "sira": 16,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Polinomlar",
-  "sira": 17,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Permütasyon ve Kombinasyon",
-  "sira": 18,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "Veri ve Olasılık",
-  "sira": 19,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Matematik",
-  "konu": "İstatistik",
-  "sira": 20,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Geometri",
-  "konu": "Açılar ve Üçgenler",
-  "sira": 1,
-  "ortalama_soru": 4.5,
-  "varsayilan_kapali": false,
-  "notlar": "Yaklaşık 10 soru (Temel Matematik testinin içinde). Kaynaklar yıllık 9-11 arası toplam veriyor. Kaynaklar arası fark: dersmetre 4,2, Unikazan 4,5, YKS Koçum 4,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Geometri",
-  "konu": "Çokgenler ve Dörtgenler (Yamuk dahil)",
-  "sira": 2,
-  "ortalama_soru": 3.3,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 3,7, Unikazan 2,8, YKS Koçum 3,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Geometri",
-  "konu": "Çember ve Daire",
-  "sira": 3,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan). 2021-2026'da her iki kaynakta da soru çıkmadı (0)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Geometri",
-  "konu": "Analitik Geometri",
-  "sira": 4,
-  "ortalama_soru": 0.4,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Geometri",
-  "konu": "Katı Cisimler",
-  "sira": 5,
-  "ortalama_soru": 1.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Fizik Bilimine Giriş",
-  "sira": 1,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 7 soru. Manyetizma Unikazan tablosunda ayrı satır olarak yok. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Madde ve Özellikleri",
-  "sira": 2,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Hareket ve Kuvvet",
-  "sira": 3,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "İş, Güç ve Enerji",
-  "sira": 4,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Isı, Sıcaklık ve Genleşme",
-  "sira": 5,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Basınç",
-  "sira": 6,
-  "ortalama_soru": 0.4,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Kaldırma Kuvveti",
-  "sira": 7,
-  "ortalama_soru": 0.4,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Elektrostatik, Elektrik Akımı ve Manyetizma",
-  "sira": 8,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Dalgalar",
-  "sira": 9,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Fizik",
-  "konu": "Optik",
-  "sira": 10,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Kimya Bilimi",
-  "sira": 1,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 7 soru. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Atom ve Periyodik Sistem",
-  "sira": 2,
-  "ortalama_soru": 1.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Kimyasal Türler Arası Etkileşimler",
-  "sira": 3,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Maddenin Halleri",
-  "sira": 4,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Kimyanın Temel Kanunları",
-  "sira": 5,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Mol Kavramı ve Kimyasal Hesaplamalar",
-  "sira": 6,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Karışımlar",
-  "sira": 7,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Asitler, Bazlar ve Tuzlar",
-  "sira": 8,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Kimya",
-  "konu": "Kimya Her Yerde",
-  "sira": 9,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Canlıların Ortak Özellikleri",
-  "sira": 1,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 6 soru. 'Canlıların Ortak Özellikleri' dersmetre'de ayrı satırdır (0,3 civarı) ama sadece bir kaynakta eşleşti. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Canlıların Temel Bileşenleri",
-  "sira": 2,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Hücre ve Organeller (Madde Geçişleri dahil)",
-  "sira": 3,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Canlıların Sınıflandırılması",
-  "sira": 4,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Hücre Bölünmeleri",
-  "sira": 5,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Kalıtımın Genel İlkeleri",
-  "sira": 6,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Biyoloji",
-  "konu": "Ekosistem Ekolojisi",
-  "sira": 7,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Tarih ve Zaman - İnsanlığın İlk Dönemleri",
-  "sira": 1,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 5 soru. Unikazan'daki 'Uluslararası İlişkilerde Denge Stratejisi' satırı (2021-2026 ort. ~0,3) dersmetre'de karşılığı net olmadığı için eşleştirilmedi. Unikazan'da Millî Mücadele alt satırları ayrı verilmediği için dersmetre alt başlıkları toplanıp karşılaştırıldı. Ort. 2021-2026 (dersmetre). 2021-2026'da sorulmadı (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "İlk ve Orta Çağlarda Türk Dünyası",
-  "sira": 2,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "İslam Medeniyetinin Doğuşu",
-  "sira": 3,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Türklerin İslamiyet'i Kabulü ve İlk Türk-İslam Devletleri",
-  "sira": 4,
-  "ortalama_soru": 1.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi",
-  "sira": 5,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Beylikten Devlete Osmanlı",
-  "sira": 6,
-  "ortalama_soru": 0.4,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Dünya Gücü Osmanlı",
-  "sira": 7,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Değişim Çağında Avrupa ve Osmanlı",
-  "sira": 8,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Değişen Dünya Dengeleri Karşısında Osmanlı (1600-1774)",
-  "sira": 9,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "XX. Yüzyıl Başlarında Osmanlı Devleti ve I. Dünya Savaşı",
-  "sira": 10,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Millî Mücadele (Hazırlık, İşgaller, Cemiyetler dahil)",
-  "sira": 11,
-  "ortalama_soru": 1.6,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 1,8, Unikazan 1,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Atatürkçülük ve Türk İnkılabı",
-  "sira": 12,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,2, Unikazan 0,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Tarih",
-  "konu": "Çağdaş Türk ve Dünya Tarihi (İki Savaş Arası, II. Dünya Savaşı, Soğuk Savaş, Küreselleşme)",
-  "sira": 13,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "Hiçbir TYT tablosunda satır yok; kapsamda olup olmadığı doğrulanamadı."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "İnsan ve Doğa",
-  "sira": 1,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 5 soru. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Dünya'nın Şekli ve Hareketleri",
-  "sira": 2,
-  "ortalama_soru": 0.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Yer ve Zaman",
-  "sira": 3,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Harita Bilgisi",
-  "sira": 4,
-  "ortalama_soru": 0.4,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,7, Unikazan 0,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Atmosfer, İklim ve Bitki Örtüsü",
-  "sira": 5,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "İç ve Dış Kuvvetler",
-  "sira": 6,
-  "ortalama_soru": 0.6,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Nüfus, Göç ve Yerleşme",
-  "sira": 7,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Ekonomik Faaliyetler",
-  "sira": 8,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Uluslararası Ulaşım Hatları",
-  "sira": 9,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Bölgeler ve Ülkeler",
-  "sira": 10,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Coğrafya",
-  "konu": "Doğal Afetler",
-  "sira": 11,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Felsefenin Konusu (Felsefeye Giriş)",
-  "sira": 1,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 5 soru. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Bilgi Felsefesi",
-  "sira": 2,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Varlık Felsefesi",
-  "sira": 3,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Ahlak Felsefesi",
-  "sira": 4,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Sanat Felsefesi",
-  "sira": 5,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Din Felsefesi",
-  "sira": 6,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Siyaset Felsefesi",
-  "sira": 7,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Felsefe",
-  "konu": "Bilim Felsefesi",
-  "sira": 8,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Din Kültürü",
-  "konu": "İnanç (Bilgi ve İnanç)",
-  "sira": 1,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 5 soru. İki kaynak farklı ünite taksonomisi kullanıyor. Unikazan'da dersmetre'de karşılığı olmayan satırlar (2021-2026 ort.): Ahlak ve Değerler ~0,8, Vahiy ve Akıl ~0,7, Din Kültür ve Medeniyet ~0,3, İslam Düşüncesi ~0,3. Başlık eşleşmesi kesin değil. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Din Kültürü",
-  "konu": "İbadet",
-  "sira": 2,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Din Kültürü",
-  "konu": "Hz. Muhammed (s.a.v.)",
-  "sira": 3,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Din Kültürü",
-  "konu": "Kur'an-ı Kerim'de Bazı Kavramlar",
-  "sira": 4,
-  "ortalama_soru": 1.5,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak; Unikazan bu başlığı kullanmıyor (Ahlak ve Değerler, Vahiy ve Akıl vb. başlıkları var)."
- },
- {
-  "sinav": "TYT",
-  "ders": "Din Kültürü",
-  "konu": "İslam ve Bilim",
-  "sira": 5,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Temel Kavramlar (TYT Konuları)",
-  "sira": 1,
-  "ortalama_soru": 5.3,
-  "varsayilan_kapali": false,
-  "notlar": "Matematik ~30-31 soru + Geometri ~9-10 soru (toplam 40). Matematik soruları AYT'de her yıl 'TYT konuları' (sayılar, problemler vb.) da içerir (~4-9 soru). Kaynaklar arası fark: dersmetre 6,0, Unikazan 4,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan). Unikazan 'Temel Kavramlar', dersmetre 'TYT konuları (AYT'de)' satırıyla eşleştirildi; kapsamları birebir aynı olmayabilir."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Mantık",
-  "sira": 2,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,3, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Kümeler",
-  "sira": 3,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Fonksiyonlar",
-  "sira": 4,
-  "ortalama_soru": 2.3,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 2,0, Unikazan 2,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Polinomlar",
-  "sira": 5,
-  "ortalama_soru": 1.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "İkinci Dereceden Denklemler ve Eşitsizlikler",
-  "sira": 6,
-  "ortalama_soru": 2.0,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 1,7, Unikazan 2,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Parabol",
-  "sira": 7,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Permütasyon, Kombinasyon, Olasılık ve Binom",
-  "sira": 8,
-  "ortalama_soru": 2.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Trigonometri",
-  "sira": 9,
-  "ortalama_soru": 4.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Logaritma (Üstel ve Logaritmik Fonksiyonlar)",
-  "sira": 10,
-  "ortalama_soru": 1.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Diziler ve Seriler",
-  "sira": 11,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Limit ve Süreklilik",
-  "sira": 12,
-  "ortalama_soru": 1.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "Türev",
-  "sira": 13,
-  "ortalama_soru": 2.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Matematik",
-  "konu": "İntegral",
-  "sira": 14,
-  "ortalama_soru": 3.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Üçgenler",
-  "sira": 1,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Yaklaşık 9-10 soru (AYT Matematik testi içinde). Yıllık toplam kaynaklara göre 8-11 arası değişiyor. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Çokgenler ve Dörtgenler",
-  "sira": 2,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Çember ve Daire",
-  "sira": 3,
-  "ortalama_soru": 2.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Analitik Geometri (Doğru, Dik Koordinat)",
-  "sira": 4,
-  "ortalama_soru": 3.3,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 2,7, Unikazan 3,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Çemberin Analitik İncelenmesi",
-  "sira": 5,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak; Unikazan çemberin analitiğini muhtemelen Analitik Geometri satırına katıyor."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Dönüşüm Geometrisi",
-  "sira": 6,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Geometri",
-  "konu": "Katı Cisimler",
-  "sira": 7,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Anlam Bilgisi ve Paragraf",
-  "sira": 1,
-  "ortalama_soru": 6.2,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 24 soru. Unikazan ayrıca Geleneksel Türk Tiyatrosu (~0,5) ve Masal/Fabl/Destan/Halk Hikâyesi (~1,0) satırları veriyor; dersmetre'de bunlar ayrı satır değil, ilgili dönem başlıklarının içinde olabilir. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Metinlerin Sınıflandırılması ve Öğretici Metinler",
-  "sira": 2,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,8, Unikazan 1,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan). İki kaynak başlığı eşleştirildi; kapsam birebir aynı olmayabilir."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Şiir Bilgisi",
-  "sira": 3,
-  "ortalama_soru": 2.6,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 3,3, Unikazan 1,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Edebî Sanatlar",
-  "sira": 4,
-  "ortalama_soru": 1.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Edebî Akımlar",
-  "sira": 5,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "İslamiyet Öncesi ve Geçiş Dönemi Türk Edebiyatı",
-  "sira": 6,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 1,2, Unikazan 0,7; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Halk Edebiyatı",
-  "sira": 7,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Divan Edebiyatı",
-  "sira": 8,
-  "ortalama_soru": 4.2,
-  "varsayilan_kapali": false,
-  "notlar": "Kaynaklar arası fark: dersmetre 4,5, Unikazan 3,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Tanzimat Dönemi Edebiyatı",
-  "sira": 9,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Servet-i Fünun ve Fecr-i Ati Edebiyatı",
-  "sira": 10,
-  "ortalama_soru": 1.1,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Millî Edebiyat",
-  "sira": 11,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Türk Dili ve Edebiyatı",
-  "konu": "Cumhuriyet Dönemi Edebiyatı",
-  "sira": 12,
-  "ortalama_soru": 2.4,
-  "varsayilan_kapali": false,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Tarih Bilimi",
-  "sira": 1,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 10 soru. Kaynak tabloları Tarih-1 ve Tarih-2 sorularını (10+11=21) birleşik veriyor; konu başlıkları bu birleşik tablodan alındı, Tarih-1'e ayrılmış sayı elde edilemedi. Tarih-1/Tarih-2 konu kapsamının ayrımı doğrulanamadı. ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Uygarlığın Doğuşu ve İlk Uygarlıklar",
-  "sira": 2,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "İlk Türk Devletleri",
-  "sira": 3,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "İslam Tarihi ve Uygarlığı",
-  "sira": 4,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "İlk Türk-İslam Devletleri",
-  "sira": 5,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Orta Çağ’da Avrupa",
-  "sira": 6,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Beylikten Devlete (1300-1453)",
-  "sira": 7,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Dünya Gücü Osmanlı Devleti (1453-1600)",
-  "sira": 8,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Osmanlı Kültür ve Medeniyeti",
-  "sira": 9,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Yeni Çağ’da Avrupa (1453-1789)",
-  "sira": 10,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Arayış Yılları (17. YY)",
-  "sira": 11,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "18. YY Değişim ve Diploması",
-  "sira": 12,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "En Uzun Yüzyıl (1800-1922)",
-  "sira": 13,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "I. Dünya Savaşı",
-  "sira": 14,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Kurtuluş Savaşı’na Hazırlık",
-  "sira": 15,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Mondros-İşgaller ve Cemiyetler",
-  "sira": 16,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Milli Mücadele",
-  "sira": 17,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Atatürkçülük ve Türk İnkılabı",
-  "sira": 18,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-1",
-  "konu": "Çağdaş Türk ve Dünya Tarihi",
-  "sira": 19,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Coğrafi Konum ve Harita Bilgisi",
-  "sira": 1,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "Ders toplamı 6 soru. Kaynak tablosu Coğrafya-1 ve Coğrafya-2 sorularını (6+11=17; 2024'te tablo 13 gösteriyor) birleşik veriyor; Coğrafya-1'e ayrılmış sayı elde edilemedi. ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "İç Kuvvetler",
-  "sira": 2,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Doğal Sistemler",
-  "sira": 3,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Beşeri Sistemler",
-  "sira": 4,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Ekosistem",
-  "sira": 5,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Nüfus Politikaları",
-  "sira": 6,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Göç ve Şehirleşme",
-  "sira": 7,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Türkiye’de Nüfus ve Yerleşme",
-  "sira": 8,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Ekonomik Faaliyetler",
-  "sira": 9,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "İlk Medeniyet ve Şehirler",
-  "sira": 10,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Mekansal Bir Sentez: Türkiye",
-  "sira": 11,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Küresel Ortam: Bölgeler ve Ülkeler",
-  "sira": 12,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Ülkeler ve Uluslararası Örgütler",
-  "sira": 13,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-1",
-  "konu": "Çevre ve Toplum",
-  "sira": 14,
-  "ortalama_soru": null,
-  "varsayilan_kapali": false,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Vektörler",
-  "sira": 1,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı 14 soru. Unikazan 'Kuvvet ve Hareket' (vektör, hareket, Newton, enerji, momentum, tork) ve 'Elektrik ve Manyetizma' gruplarını toplu verir; alt konular yalnızca dersmetre'den. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Kuvvet, Tork ve Denge",
-  "sira": 2,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Kütle Merkezi",
-  "sira": 3,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Basit Makineler",
-  "sira": 4,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Bir ve İki Boyutta Hareket",
-  "sira": 5,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Newton'un Hareket Yasaları",
-  "sira": 6,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Atışlar",
-  "sira": 7,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "İş, Güç ve Enerji",
-  "sira": 8,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "İtme ve Momentum",
-  "sira": 9,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Elektrik Alan, Potansiyel ve Elektriksel Kuvvet",
-  "sira": 10,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Paralel Levhalar ve Sığa",
-  "sira": 11,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Manyetik Alan ve Manyetik Kuvvet",
-  "sira": 12,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "İndüksiyon, Alternatif Akım ve Transformatörler",
-  "sira": 13,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Çembersel Hareket",
-  "sira": 14,
-  "ortalama_soru": 1.8,
-  "varsayilan_kapali": true,
-  "notlar": "Kaynaklar arası fark: dersmetre 1,3, Unikazan 2,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Kütle Çekim ve Kepler Yasaları",
-  "sira": 15,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Basit Harmonik Hareket",
-  "sira": 16,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Dalga Mekaniği ve Elektromanyetik Dalgalar",
-  "sira": 17,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Atom Modelleri, Büyük Patlama ve Radyoaktivite",
-  "sira": 18,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Modern Fizik",
-  "sira": 19,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Fizik",
-  "konu": "Modern Fiziğin Teknolojideki Uygulamaları",
-  "sira": 20,
-  "ortalama_soru": 0.6,
-  "varsayilan_kapali": true,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,3, Unikazan 0,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Modern Atom Teorisi",
-  "sira": 1,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı 13 soru. Unikazan sütunları 2022-2026. Dersmetre 'Denge', 'Asit-Baz', 'Çözünürlük' ayrı satır; burada Unikazan ile karşılaştırmak için birleştirildi. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Gazlar",
-  "sira": 2,
-  "ortalama_soru": 1.4,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Sıvı Çözeltiler ve Çözünürlük",
-  "sira": 3,
-  "ortalama_soru": 1.6,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Kimyasal Tepkimelerde Enerji",
-  "sira": 4,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Kimyasal Tepkimelerde Hız",
-  "sira": 5,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Kimyasal Tepkimelerde Denge, Asit-Baz ve Çözünürlük Dengesi",
-  "sira": 6,
-  "ortalama_soru": 2.1,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan). Unikazan verisi 2022-2026 (5 sınav)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Kimya ve Elektrik",
-  "sira": 7,
-  "ortalama_soru": 2.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Kimya",
-  "konu": "Organik Kimya (Karbon Kimyasına Giriş dahil)",
-  "sira": 8,
-  "ortalama_soru": 2.9,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Sinir Sistemi",
-  "sira": 1,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı 13 soru. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Endokrin Sistem",
-  "sira": 2,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Duyu Organları",
-  "sira": 3,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Destek ve Hareket Sistemi",
-  "sira": 4,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Sindirim Sistemi",
-  "sira": 5,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Dolaşım ve Bağışıklık Sistemi",
-  "sira": 6,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Solunum Sistemi",
-  "sira": 7,
-  "ortalama_soru": 0.6,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Boşaltım (Üriner) Sistemi",
-  "sira": 8,
-  "ortalama_soru": 0.6,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Üreme Sistemi ve Embriyonik Gelişim",
-  "sira": 9,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Komünite ve Popülasyon Ekolojisi",
-  "sira": 10,
-  "ortalama_soru": 1.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Nükleik Asitler",
-  "sira": 11,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Kaynaklar arası fark: dersmetre 0,5, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Genetik Şifre ve Protein Sentezi",
-  "sira": 12,
-  "ortalama_soru": 1.3,
-  "varsayilan_kapali": true,
-  "notlar": "Kaynaklar arası fark: dersmetre 1,5, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Canlılık ve Enerji",
-  "sira": 13,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Fotosentez ve Kemosentez",
-  "sira": 14,
-  "ortalama_soru": 0.9,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Hücresel Solunum",
-  "sira": 15,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Bitki Biyolojisi",
-  "sira": 16,
-  "ortalama_soru": 1.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "AYT Biyoloji",
-  "konu": "Canlılar ve Çevre",
-  "sira": 17,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre + Unikazan)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Tarih Bilimi",
-  "sira": 1,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı ~11 soru (Unikazan ÖSYM kılavuzuna dayanıyor). Konu listesi dersmetre'nin Tarih-1+Tarih-2 birleşik tablosundan; -1/-2 ayrımı doğrulanamadı. İsteğe bağlı ders. ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Uygarlığın Doğuşu ve İlk Uygarlıklar",
-  "sira": 2,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "İlk Türk Devletleri",
-  "sira": 3,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "İslam Tarihi ve Uygarlığı",
-  "sira": 4,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "İlk Türk-İslam Devletleri",
-  "sira": 5,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Orta Çağ’da Avrupa",
-  "sira": 6,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Beylikten Devlete (1300-1453)",
-  "sira": 7,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Dünya Gücü Osmanlı Devleti (1453-1600)",
-  "sira": 8,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Osmanlı Kültür ve Medeniyeti",
-  "sira": 9,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Yeni Çağ’da Avrupa (1453-1789)",
-  "sira": 10,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Arayış Yılları (17. YY)",
-  "sira": 11,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "18. YY Değişim ve Diploması",
-  "sira": 12,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "En Uzun Yüzyıl (1800-1922)",
-  "sira": 13,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "I. Dünya Savaşı",
-  "sira": 14,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Kurtuluş Savaşı’na Hazırlık",
-  "sira": 15,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Mondros-İşgaller ve Cemiyetler",
-  "sira": 16,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Milli Mücadele",
-  "sira": 17,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,5 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Atatürkçülük ve Türk İnkılabı",
-  "sira": 18,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Tarih-2",
-  "konu": "Çağdaş Türk ve Dünya Tarihi",
-  "sira": 19,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Coğrafi Konum ve Harita Bilgisi",
-  "sira": 1,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı ~11 soru. Konu listesi dersmetre'nin Coğrafya-1+Coğrafya-2 birleşik tablosundan; -1/-2 ayrımı doğrulanamadı. İsteğe bağlı ders. ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,0 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "İç Kuvvetler",
-  "sira": 2,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Doğal Sistemler",
-  "sira": 3,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Beşeri Sistemler",
-  "sira": 4,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Ekosistem",
-  "sira": 5,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Nüfus Politikaları",
-  "sira": 6,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Göç ve Şehirleşme",
-  "sira": 7,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Türkiye’de Nüfus ve Yerleşme",
-  "sira": 8,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Ekonomik Faaliyetler",
-  "sira": 9,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "İlk Medeniyet ve Şehirler",
-  "sira": 10,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,7 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Mekansal Bir Sentez: Türkiye",
-  "sira": 11,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Küresel Ortam: Bölgeler ve Ülkeler",
-  "sira": 12,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Ülkeler ve Uluslararası Örgütler",
-  "sira": 13,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Coğrafya-2",
-  "konu": "Çevre ve Toplum",
-  "sira": 14,
-  "ortalama_soru": null,
-  "varsayilan_kapali": true,
-  "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,3 soru veriyor, -1/-2 ayrımı yapılamadı."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Felsefenin Alanı",
-  "sira": 1,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı 12 soru (Felsefe, Psikoloji, Mantık, Sosyoloji). Unikazan konu bazlı tablo vermiyor. İsteğe bağlı ders. Not: 2020-2026 arasında Psikoloji ve Sosyoloji başlıkları dersmetre'de ayrı satırlarla verilmiş; sıra MEB ünite sırasına yakındır ama doğrulanmadı. Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Bilgi Felsefesi",
-  "sira": 2,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Bilim Felsefesi",
-  "sira": 3,
-  "ortalama_soru": 0.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Varlık Felsefesi",
-  "sira": 4,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Ahlak Felsefesi",
-  "sira": 5,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Siyaset Felsefesi",
-  "sira": 6,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Sanat Felsefesi",
-  "sira": 7,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Din Felsefesi",
-  "sira": 8,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Psikolojiye Giriş",
-  "sira": 9,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Psikolojinin Temel Süreçleri",
-  "sira": 10,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Öğrenme, Bellek, Düşünme",
-  "sira": 11,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Ruh Sağlığı ve Savunma Mekanizmaları",
-  "sira": 12,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Mantığa Giriş",
-  "sira": 13,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Klasik Mantık",
-  "sira": 14,
-  "ortalama_soru": 1.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Sembolik Mantık",
-  "sira": 15,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Sosyolojiye Giriş",
-  "sira": 16,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Birey ve Toplum",
-  "sira": 17,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Toplumsal Yapı",
-  "sira": 18,
-  "ortalama_soru": 0.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Toplumsal Değişme ve Gelişme",
-  "sira": 19,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Toplum ve Kültür",
-  "sira": 20,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Felsefe Grubu",
-  "konu": "Toplumsal Kurumlar",
-  "sira": 21,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "İnanç",
-  "sira": 1,
-  "ortalama_soru": 0.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ders toplamı 6 soru. Unikazan konu bazlı tablo vermiyor. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "Vahiy ve Akıl",
-  "sira": 2,
-  "ortalama_soru": 0.7,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "Hz. Muhammed (s.a.v.)",
-  "sira": 3,
-  "ortalama_soru": 0.8,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "Kur'an-ı Kerim'de Bazı Kavramlar",
-  "sira": 4,
-  "ortalama_soru": 1.5,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "İslam Düşüncesinde Tasavvufi Yorumlar",
-  "sira": 5,
-  "ortalama_soru": 1.0,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "İslam ve Bilim",
-  "sira": 6,
-  "ortalama_soru": 1.2,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- },
- {
-  "sinav": "AYT",
-  "ders": "Din Kültürü",
-  "konu": "Diğer Dinler",
-  "sira": 7,
-  "ortalama_soru": 0.3,
-  "varsayilan_kapali": true,
-  "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre)."
- }
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Sözcükte Anlam",
+    "sira": 1,
+    "ortalama_soru": 3.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 40 soru. Paragraf ~25-26 soruyla ağırlığın çoğunu taşır. Dil bilgisi alt başlıkları (Yapı, Sözcük Türleri, Fiil, Öğeler, Cümle Türleri) yalnızca dersmetre'de ayrı; Unikazan hepsini tek 'Dil Bilgisi' satırında verir. Her iki kaynak da aynı upstream (kitapçık sınıflandırması) veriye dayanıyor olabilir. Kaynaklar arası fark: dersmetre 3,7, Unikazan 4,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k001"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Cümlede Anlam",
+    "sira": 2,
+    "ortalama_soru": 3.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k002"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Paragraf",
+    "sira": 3,
+    "ortalama_soru": 25.6,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 25,3, Unikazan 25,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k003"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Ses Bilgisi",
+    "sira": 4,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k004"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Sözcükte Yapı (Ekler)",
+    "sira": 5,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak: Unikazan alt başlıkları 'Dil Bilgisi' tek satırda birleştirir.",
+    "id": "k005"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Sözcük Türleri",
+    "sira": 6,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik).",
+    "id": "k006"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Fiiller ve Fiilimsiler",
+    "sira": 7,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik).",
+    "id": "k007"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Cümlenin Ögeleri",
+    "sira": 8,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik).",
+    "id": "k008"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Cümle Türleri",
+    "sira": 9,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (Unikazan Dil Bilgisi birleşik).",
+    "id": "k009"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Yazım Kuralları",
+    "sira": 10,
+    "ortalama_soru": 2.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k010"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Noktalama İşaretleri",
+    "sira": 11,
+    "ortalama_soru": 1.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k011"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Türkçe",
+    "konu": "Anlatım Bozuklukları",
+    "sira": 12,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k012"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Temel Kavramlar",
+    "sira": 1,
+    "ortalama_soru": 2.7,
+    "varsayilan_kapali": false,
+    "notlar": "Matematik 30 + Geometri 10 soru. Unikazan ve YKS Koçum konuları kaba gruplar halinde verdiği için alt konular (Temel Kavramlar ... Rasyonel vb.) yalnızca dersmetre'den; ör. 'Temel Kavramlar & Sayılar' grubu Unikazan'da yılda ~6-9 soru. Problemler üç kaynakta (dersmetre, Unikazan, YKS Koçum) yıllık 10-13 aralığında, 1-2 soru farklarla. Ort. 2021-2026 (dersmetre).",
+    "id": "k013"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Sayı Basamakları",
+    "sira": 2,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k014"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Bölme ve Bölünebilme",
+    "sira": 3,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k015"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "EBOB - EKOK",
+    "sira": 4,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k016"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Rasyonel Sayılar",
+    "sira": 5,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k017"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Basit Eşitsizlikler",
+    "sira": 6,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k018"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Mutlak Değer",
+    "sira": 7,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k019"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Üslü Sayılar",
+    "sira": 8,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k020"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Köklü Sayılar",
+    "sira": 9,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k021"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Çarpanlara Ayırma",
+    "sira": 10,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k022"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Oran - Orantı",
+    "sira": 11,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k023"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Denklem Çözme",
+    "sira": 12,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k024"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Sayı ve Kesir Problemleri",
+    "sira": 13,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k025"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Yaş Problemleri",
+    "sira": 14,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k273"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Hareket (Hız) Problemleri",
+    "sira": 15,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k274"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "İşçi-Havuz Problemleri",
+    "sira": 16,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k275"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Yüzde, Kâr-Zarar ve Faiz Problemleri",
+    "sira": 17,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k276"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Karışım Problemleri",
+    "sira": 18,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k277"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Grafik, Tablo ve Rutin Olmayan Problemler",
+    "sira": 19,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "'Problemler' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+    "id": "k278"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Mantık",
+    "sira": 20,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k026"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Kümeler ve Kartezyen Çarpım",
+    "sira": 21,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k027"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Fonksiyonlar",
+    "sira": 22,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum).",
+    "id": "k028"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Polinomlar",
+    "sira": 23,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k029"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Permütasyon ve Kombinasyon",
+    "sira": 24,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k030"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "Veri ve Olasılık",
+    "sira": 25,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k031"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Matematik",
+    "konu": "İstatistik",
+    "sira": 26,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k032"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Geometri",
+    "konu": "Açılar ve Üçgenler",
+    "sira": 1,
+    "ortalama_soru": 4.5,
+    "varsayilan_kapali": false,
+    "notlar": "Yaklaşık 10 soru (Temel Matematik testinin içinde). Kaynaklar yıllık 9-11 arası toplam veriyor. Kaynaklar arası fark: dersmetre 4,2, Unikazan 4,5, YKS Koçum 4,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum).",
+    "id": "k033"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Geometri",
+    "konu": "Çokgenler ve Dörtgenler (Yamuk dahil)",
+    "sira": 2,
+    "ortalama_soru": 3.3,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 3,7, Unikazan 2,8, YKS Koçum 3,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum).",
+    "id": "k034"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Geometri",
+    "konu": "Çember ve Daire",
+    "sira": 3,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan). 2021-2026'da her iki kaynakta da soru çıkmadı (0).",
+    "id": "k035"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Geometri",
+    "konu": "Analitik Geometri",
+    "sira": 4,
+    "ortalama_soru": 0.4,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k036"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Geometri",
+    "konu": "Katı Cisimler",
+    "sira": 5,
+    "ortalama_soru": 1.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan + YKS Koçum).",
+    "id": "k037"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Fizik Bilimine Giriş",
+    "sira": 1,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 7 soru. Manyetizma Unikazan tablosunda ayrı satır olarak yok. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k038"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Madde ve Özellikleri",
+    "sira": 2,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k039"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Hareket ve Kuvvet",
+    "sira": 3,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k040"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "İş, Güç ve Enerji",
+    "sira": 4,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k041"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Isı, Sıcaklık ve Genleşme",
+    "sira": 5,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k042"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Basınç",
+    "sira": 6,
+    "ortalama_soru": 0.4,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k043"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Kaldırma Kuvveti",
+    "sira": 7,
+    "ortalama_soru": 0.4,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k044"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Elektrostatik",
+    "sira": 8,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "'Elektrostatik, Elektrik Akımı ve Manyetizma' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://dersmetre.com/soru-dagilimlari/tyt",
+    "id": "k045"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Elektrik Akımı ve Manyetizma",
+    "sira": 9,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "'Elektrostatik, Elektrik Akımı ve Manyetizma' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://dersmetre.com/soru-dagilimlari/tyt",
+    "id": "k279"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Dalgalar",
+    "sira": 10,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k046"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Fizik",
+    "konu": "Optik",
+    "sira": 11,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k047"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Kimya Bilimi",
+    "sira": 1,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 7 soru. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k048"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Atom ve Periyodik Sistem",
+    "sira": 2,
+    "ortalama_soru": 1.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k049"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Kimyasal Türler Arası Etkileşimler",
+    "sira": 3,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k050"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Maddenin Halleri",
+    "sira": 4,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k051"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Kimyanın Temel Kanunları",
+    "sira": 5,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k052"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Mol Kavramı ve Kimyasal Hesaplamalar",
+    "sira": 6,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k053"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Karışımlar",
+    "sira": 7,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k054"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Asitler, Bazlar ve Tuzlar",
+    "sira": 8,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k055"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Kimya",
+    "konu": "Kimya Her Yerde",
+    "sira": 9,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k056"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Canlıların Ortak Özellikleri",
+    "sira": 1,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 6 soru. 'Canlıların Ortak Özellikleri' dersmetre'de ayrı satırdır (0,3 civarı) ama sadece bir kaynakta eşleşti. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k057"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Canlıların Temel Bileşenleri",
+    "sira": 2,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k058"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Hücre ve Organeller (Madde Geçişleri dahil)",
+    "sira": 3,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k059"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Canlıların Sınıflandırılması",
+    "sira": 4,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k060"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Hücre Bölünmeleri",
+    "sira": 5,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k061"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Kalıtımın Genel İlkeleri",
+    "sira": 6,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k062"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Biyoloji",
+    "konu": "Ekosistem Ekolojisi",
+    "sira": 7,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k063"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Tarih ve Zaman - İnsanlığın İlk Dönemleri",
+    "sira": 1,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 5 soru. Unikazan'daki 'Uluslararası İlişkilerde Denge Stratejisi' satırı (2021-2026 ort. ~0,3) dersmetre'de karşılığı net olmadığı için eşleştirilmedi. Unikazan'da Millî Mücadele alt satırları ayrı verilmediği için dersmetre alt başlıkları toplanıp karşılaştırıldı. Ort. 2021-2026 (dersmetre). 2021-2026'da sorulmadı (dersmetre).",
+    "id": "k064"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "İlk ve Orta Çağlarda Türk Dünyası",
+    "sira": 2,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k065"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "İslam Medeniyetinin Doğuşu",
+    "sira": 3,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k066"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Türklerin İslamiyet'i Kabulü ve İlk Türk-İslam Devletleri",
+    "sira": 4,
+    "ortalama_soru": 1.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k067"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi",
+    "sira": 5,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k068"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Beylikten Devlete Osmanlı",
+    "sira": 6,
+    "ortalama_soru": 0.4,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k069"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Dünya Gücü Osmanlı",
+    "sira": 7,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k070"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Değişim Çağında Avrupa ve Osmanlı",
+    "sira": 8,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k071"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Değişen Dünya Dengeleri Karşısında Osmanlı (1600-1774)",
+    "sira": 9,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k072"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "XX. Yüzyıl Başlarında Osmanlı Devleti ve I. Dünya Savaşı",
+    "sira": 10,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k073"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Millî Mücadele (Hazırlık, İşgaller, Cemiyetler dahil)",
+    "sira": 11,
+    "ortalama_soru": 1.6,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 1,8, Unikazan 1,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k074"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Atatürkçülük ve Türk İnkılabı",
+    "sira": 12,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,2, Unikazan 0,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k075"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Tarih",
+    "konu": "Çağdaş Türk ve Dünya Tarihi (İki Savaş Arası, II. Dünya Savaşı, Soğuk Savaş, Küreselleşme)",
+    "sira": 13,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "Hiçbir TYT tablosunda satır yok; kapsamda olup olmadığı doğrulanamadı.",
+    "id": "k076"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "İnsan ve Doğa",
+    "sira": 1,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 5 soru. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k077"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Dünya'nın Şekli ve Hareketleri",
+    "sira": 2,
+    "ortalama_soru": 0.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k078"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Yer ve Zaman",
+    "sira": 3,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k079"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Harita Bilgisi",
+    "sira": 4,
+    "ortalama_soru": 0.4,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,7, Unikazan 0,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k080"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Atmosfer, İklim ve Bitki Örtüsü",
+    "sira": 5,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k081"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "İç ve Dış Kuvvetler",
+    "sira": 6,
+    "ortalama_soru": 0.6,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k082"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Nüfus, Göç ve Yerleşme",
+    "sira": 7,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k083"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Ekonomik Faaliyetler",
+    "sira": 8,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k084"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Uluslararası Ulaşım Hatları",
+    "sira": 9,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k085"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Bölgeler ve Ülkeler",
+    "sira": 10,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k086"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Coğrafya",
+    "konu": "Doğal Afetler",
+    "sira": 11,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k087"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Felsefenin Konusu (Felsefeye Giriş)",
+    "sira": 1,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 5 soru. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k088"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Bilgi Felsefesi",
+    "sira": 2,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k089"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Varlık Felsefesi",
+    "sira": 3,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k090"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Ahlak Felsefesi",
+    "sira": 4,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k091"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Sanat Felsefesi",
+    "sira": 5,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k092"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Din Felsefesi",
+    "sira": 6,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k093"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Siyaset Felsefesi",
+    "sira": 7,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k094"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Felsefe",
+    "konu": "Bilim Felsefesi",
+    "sira": 8,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k095"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Din Kültürü",
+    "konu": "İnanç (Bilgi ve İnanç)",
+    "sira": 1,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 5 soru. İki kaynak farklı ünite taksonomisi kullanıyor. Unikazan'da dersmetre'de karşılığı olmayan satırlar (2021-2026 ort.): Ahlak ve Değerler ~0,8, Vahiy ve Akıl ~0,7, Din Kültür ve Medeniyet ~0,3, İslam Düşüncesi ~0,3. Başlık eşleşmesi kesin değil. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k096"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Din Kültürü",
+    "konu": "İbadet",
+    "sira": 2,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k097"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Din Kültürü",
+    "konu": "Hz. Muhammed (s.a.v.)",
+    "sira": 3,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k098"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Din Kültürü",
+    "konu": "Kur'an-ı Kerim'de Bazı Kavramlar",
+    "sira": 4,
+    "ortalama_soru": 1.5,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak; Unikazan bu başlığı kullanmıyor (Ahlak ve Değerler, Vahiy ve Akıl vb. başlıkları var).",
+    "id": "k099"
+  },
+  {
+    "sinav": "TYT",
+    "ders": "Din Kültürü",
+    "konu": "İslam ve Bilim",
+    "sira": 5,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak.",
+    "id": "k100"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Temel Kavramlar (TYT Konuları)",
+    "sira": 1,
+    "ortalama_soru": 5.3,
+    "varsayilan_kapali": false,
+    "notlar": "Matematik ~30-31 soru + Geometri ~9-10 soru (toplam 40). Matematik soruları AYT'de her yıl 'TYT konuları' (sayılar, problemler vb.) da içerir (~4-9 soru). Kaynaklar arası fark: dersmetre 6,0, Unikazan 4,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan). Unikazan 'Temel Kavramlar', dersmetre 'TYT konuları (AYT'de)' satırıyla eşleştirildi; kapsamları birebir aynı olmayabilir.",
+    "id": "k101"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Mantık",
+    "sira": 2,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,3, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k102"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Kümeler",
+    "sira": 3,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k103"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Fonksiyonlar",
+    "sira": 4,
+    "ortalama_soru": 2.3,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 2,0, Unikazan 2,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k104"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Polinomlar",
+    "sira": 5,
+    "ortalama_soru": 1.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k105"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "İkinci Dereceden Denklemler ve Eşitsizlikler",
+    "sira": 6,
+    "ortalama_soru": 2.0,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 1,7, Unikazan 2,3; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k106"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Parabol",
+    "sira": 7,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k107"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Permütasyon, Kombinasyon, Olasılık ve Binom",
+    "sira": 8,
+    "ortalama_soru": 2.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k108"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Trigonometri",
+    "sira": 9,
+    "ortalama_soru": 4.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k109"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Logaritma (Üstel ve Logaritmik Fonksiyonlar)",
+    "sira": 10,
+    "ortalama_soru": 1.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k110"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Diziler ve Seriler",
+    "sira": 11,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k111"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Limit ve Süreklilik",
+    "sira": 12,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k112"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "Türev",
+    "sira": 13,
+    "ortalama_soru": 2.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k113"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Matematik",
+    "konu": "İntegral",
+    "sira": 14,
+    "ortalama_soru": 3.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k114"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Üçgenler",
+    "sira": 1,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Yaklaşık 9-10 soru (AYT Matematik testi içinde). Yıllık toplam kaynaklara göre 8-11 arası değişiyor. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k115"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Çokgenler ve Dörtgenler",
+    "sira": 2,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k116"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Çember ve Daire",
+    "sira": 3,
+    "ortalama_soru": 2.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k117"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Analitik Geometri (Doğru, Dik Koordinat)",
+    "sira": 4,
+    "ortalama_soru": 3.3,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 2,7, Unikazan 3,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k118"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Çemberin Analitik İncelenmesi",
+    "sira": 5,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak; Unikazan çemberin analitiğini muhtemelen Analitik Geometri satırına katıyor.",
+    "id": "k119"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Dönüşüm Geometrisi",
+    "sira": 6,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k120"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Geometri",
+    "konu": "Katı Cisimler",
+    "sira": 7,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k121"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Anlam Bilgisi ve Paragraf",
+    "sira": 1,
+    "ortalama_soru": 6.2,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 24 soru. Unikazan ayrıca Geleneksel Türk Tiyatrosu (~0,5) ve Masal/Fabl/Destan/Halk Hikâyesi (~1,0) satırları veriyor; dersmetre'de bunlar ayrı satır değil, ilgili dönem başlıklarının içinde olabilir. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k122"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Metinlerin Sınıflandırılması ve Öğretici Metinler",
+    "sira": 2,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,8, Unikazan 1,5; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan). İki kaynak başlığı eşleştirildi; kapsam birebir aynı olmayabilir.",
+    "id": "k123"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Şiir Bilgisi",
+    "sira": 3,
+    "ortalama_soru": 2.6,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 3,3, Unikazan 1,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k124"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Edebî Sanatlar",
+    "sira": 4,
+    "ortalama_soru": 1.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k125"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Edebî Akımlar",
+    "sira": 5,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k126"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "İslamiyet Öncesi ve Geçiş Dönemi Türk Edebiyatı",
+    "sira": 6,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 1,2, Unikazan 0,7; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k127"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Halk Edebiyatı",
+    "sira": 7,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k128"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Divan Edebiyatı",
+    "sira": 8,
+    "ortalama_soru": 4.2,
+    "varsayilan_kapali": false,
+    "notlar": "Kaynaklar arası fark: dersmetre 4,5, Unikazan 3,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k129"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Tanzimat Dönemi Edebiyatı",
+    "sira": 9,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k130"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Servet-i Fünun ve Fecr-i Ati Edebiyatı",
+    "sira": 10,
+    "ortalama_soru": 1.1,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k131"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Millî Edebiyat",
+    "sira": 11,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k132"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Türk Dili ve Edebiyatı",
+    "konu": "Cumhuriyet Dönemi Edebiyatı",
+    "sira": 12,
+    "ortalama_soru": 2.4,
+    "varsayilan_kapali": false,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k133"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Tarih Bilimi",
+    "sira": 1,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 10 soru. Kaynak tabloları Tarih-1 ve Tarih-2 sorularını (10+11=21) birleşik veriyor; konu başlıkları bu birleşik tablodan alındı, Tarih-1'e ayrılmış sayı elde edilemedi. Tarih-1/Tarih-2 konu kapsamının ayrımı doğrulanamadı. ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k134"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Uygarlığın Doğuşu ve İlk Uygarlıklar",
+    "sira": 2,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k135"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "İlk Türk Devletleri",
+    "sira": 3,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k136"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "İslam Tarihi ve Uygarlığı",
+    "sira": 4,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k137"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "İlk Türk-İslam Devletleri",
+    "sira": 5,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k138"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Orta Çağ’da Avrupa",
+    "sira": 6,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k139"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Beylikten Devlete (1300-1453)",
+    "sira": 7,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k140"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Dünya Gücü Osmanlı Devleti (1453-1600)",
+    "sira": 8,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k141"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Osmanlı Kültür ve Medeniyeti",
+    "sira": 9,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k142"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Yeni Çağ’da Avrupa (1453-1789)",
+    "sira": 10,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k143"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Arayış Yılları (17. YY)",
+    "sira": 11,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k144"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "18. YY Değişim ve Diploması",
+    "sira": 12,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k145"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "En Uzun Yüzyıl (1800-1922)",
+    "sira": 13,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k146"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "I. Dünya Savaşı",
+    "sira": 14,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k147"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Kurtuluş Savaşı’na Hazırlık",
+    "sira": 15,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k148"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Mondros-İşgaller ve Cemiyetler",
+    "sira": 16,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k149"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Milli Mücadele",
+    "sira": 17,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k150"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Atatürkçülük ve Türk İnkılabı",
+    "sira": 18,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k151"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-1",
+    "konu": "Çağdaş Türk ve Dünya Tarihi",
+    "sira": 19,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k152"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Coğrafi Konum ve Harita Bilgisi",
+    "sira": 1,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "Ders toplamı 6 soru. Kaynak tablosu Coğrafya-1 ve Coğrafya-2 sorularını (6+11=17; 2024'te tablo 13 gösteriyor) birleşik veriyor; Coğrafya-1'e ayrılmış sayı elde edilemedi. ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k153"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "İç Kuvvetler",
+    "sira": 2,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k154"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Doğal Sistemler",
+    "sira": 3,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k155"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Beşeri Sistemler",
+    "sira": 4,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k156"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Ekosistem",
+    "sira": 5,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k157"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Nüfus Politikaları",
+    "sira": 6,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k158"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Göç ve Şehirleşme",
+    "sira": 7,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k159"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Türkiye’de Nüfus ve Yerleşme",
+    "sira": 8,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k160"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Ekonomik Faaliyetler",
+    "sira": 9,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k161"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "İlk Medeniyet ve Şehirler",
+    "sira": 10,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k162"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Mekansal Bir Sentez: Türkiye",
+    "sira": 11,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k163"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Küresel Ortam: Bölgeler ve Ülkeler",
+    "sira": 12,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k164"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Ülkeler ve Uluslararası Örgütler",
+    "sira": 13,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k165"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-1",
+    "konu": "Çevre ve Toplum",
+    "sira": 14,
+    "ortalama_soru": null,
+    "varsayilan_kapali": false,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k166"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Vektörler",
+    "sira": 1,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı 14 soru. Unikazan 'Kuvvet ve Hareket' (vektör, hareket, Newton, enerji, momentum, tork) ve 'Elektrik ve Manyetizma' gruplarını toplu verir; alt konular yalnızca dersmetre'den. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre).",
+    "id": "k167"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Kuvvet, Tork ve Denge",
+    "sira": 2,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k168"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Kütle Merkezi",
+    "sira": 3,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k169"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Basit Makineler",
+    "sira": 4,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k170"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Bir ve İki Boyutta Hareket",
+    "sira": 5,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k171"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Newton'un Hareket Yasaları",
+    "sira": 6,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k172"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Atışlar",
+    "sira": 7,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k173"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "İş, Güç ve Enerji",
+    "sira": 8,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k174"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "İtme ve Momentum",
+    "sira": 9,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k175"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Elektrik Alan, Potansiyel ve Elektriksel Kuvvet",
+    "sira": 10,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k176"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Paralel Levhalar ve Sığa",
+    "sira": 11,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k177"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Manyetik Alan ve Manyetik Kuvvet",
+    "sira": 12,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k178"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "İndüksiyon, Alternatif Akım ve Transformatörler",
+    "sira": 13,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k179"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Çembersel Hareket",
+    "sira": 14,
+    "ortalama_soru": 1.8,
+    "varsayilan_kapali": true,
+    "notlar": "Kaynaklar arası fark: dersmetre 1,3, Unikazan 2,2; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k180"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Kütle Çekim ve Kepler Yasaları",
+    "sira": 15,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre).",
+    "id": "k181"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Basit Harmonik Hareket",
+    "sira": 16,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k182"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Dalga Mekaniği ve Elektromanyetik Dalgalar",
+    "sira": 17,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k183"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Atom Modelleri, Büyük Patlama ve Radyoaktivite",
+    "sira": 18,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k184"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Modern Fizik",
+    "sira": 19,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k185"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Fizik",
+    "konu": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "sira": 20,
+    "ortalama_soru": 0.6,
+    "varsayilan_kapali": true,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,3, Unikazan 0,8; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k186"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Modern Atom Teorisi",
+    "sira": 1,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı 13 soru. Unikazan sütunları 2022-2026. Dersmetre 'Denge', 'Asit-Baz', 'Çözünürlük' ayrı satır; burada Unikazan ile karşılaştırmak için birleştirildi. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k187"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Gazlar",
+    "sira": 2,
+    "ortalama_soru": 1.4,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k188"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Sıvı Çözeltiler ve Çözünürlük",
+    "sira": 3,
+    "ortalama_soru": 1.6,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k189"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Kimyasal Tepkimelerde Enerji",
+    "sira": 4,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k190"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Kimyasal Tepkimelerde Hız",
+    "sira": 5,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k191"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Kimyasal Tepkimelerde Denge",
+    "sira": 6,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "'Kimyasal Tepkimelerde Denge, Asit-Baz ve Çözünürlük Dengesi' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://dersmetre.com/soru-dagilimlari/ayt-sayisal",
+    "id": "k192"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Asit-Baz Dengesi",
+    "sira": 7,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "'Kimyasal Tepkimelerde Denge, Asit-Baz ve Çözünürlük Dengesi' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://dersmetre.com/soru-dagilimlari/ayt-sayisal",
+    "id": "k280"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Çözünürlük Dengesi",
+    "sira": 8,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "'Kimyasal Tepkimelerde Denge, Asit-Baz ve Çözünürlük Dengesi' başlığından ayrıldı; ortalama soru eşit bölündü (tahmin). Kaynak: https://dersmetre.com/soru-dagilimlari/ayt-sayisal",
+    "id": "k281"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Kimya ve Elektrik",
+    "sira": 9,
+    "ortalama_soru": 2.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k193"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Kimya",
+    "konu": "Organik Kimya (Karbon Kimyasına Giriş dahil)",
+    "sira": 10,
+    "ortalama_soru": 2.9,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k194"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Sinir Sistemi",
+    "sira": 1,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı 13 soru. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k195"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Endokrin Sistem",
+    "sira": 2,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k196"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Duyu Organları",
+    "sira": 3,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k197"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Destek ve Hareket Sistemi",
+    "sira": 4,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k198"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Sindirim Sistemi",
+    "sira": 5,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k199"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Dolaşım ve Bağışıklık Sistemi",
+    "sira": 6,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k200"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Solunum Sistemi",
+    "sira": 7,
+    "ortalama_soru": 0.6,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k201"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Boşaltım (Üriner) Sistemi",
+    "sira": 8,
+    "ortalama_soru": 0.6,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k202"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Üreme Sistemi ve Embriyonik Gelişim",
+    "sira": 9,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k203"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Komünite ve Popülasyon Ekolojisi",
+    "sira": 10,
+    "ortalama_soru": 1.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k204"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Nükleik Asitler",
+    "sira": 11,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Kaynaklar arası fark: dersmetre 0,5, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k205"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Genetik Şifre ve Protein Sentezi",
+    "sira": 12,
+    "ortalama_soru": 1.3,
+    "varsayilan_kapali": true,
+    "notlar": "Kaynaklar arası fark: dersmetre 1,5, Unikazan 1,0; ortalaması yazıldı. Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k206"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Canlılık ve Enerji",
+    "sira": 13,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k207"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Fotosentez ve Kemosentez",
+    "sira": 14,
+    "ortalama_soru": 0.9,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k208"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Hücresel Solunum",
+    "sira": 15,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k209"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Bitki Biyolojisi",
+    "sira": 16,
+    "ortalama_soru": 1.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k210"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "AYT Biyoloji",
+    "konu": "Canlılar ve Çevre",
+    "sira": 17,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre + Unikazan).",
+    "id": "k211"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Tarih Bilimi",
+    "sira": 1,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı ~11 soru (Unikazan ÖSYM kılavuzuna dayanıyor). Konu listesi dersmetre'nin Tarih-1+Tarih-2 birleşik tablosundan; -1/-2 ayrımı doğrulanamadı. İsteğe bağlı ders. ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k212"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Uygarlığın Doğuşu ve İlk Uygarlıklar",
+    "sira": 2,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k213"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "İlk Türk Devletleri",
+    "sira": 3,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k214"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "İslam Tarihi ve Uygarlığı",
+    "sira": 4,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k215"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "İlk Türk-İslam Devletleri",
+    "sira": 5,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k216"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Orta Çağ’da Avrupa",
+    "sira": 6,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k217"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Beylikten Devlete (1300-1453)",
+    "sira": 7,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k218"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Dünya Gücü Osmanlı Devleti (1453-1600)",
+    "sira": 8,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k219"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Osmanlı Kültür ve Medeniyeti",
+    "sira": 9,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k220"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Yeni Çağ’da Avrupa (1453-1789)",
+    "sira": 10,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k221"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Arayış Yılları (17. YY)",
+    "sira": 11,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k222"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "18. YY Değişim ve Diploması",
+    "sira": 12,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k223"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "En Uzun Yüzyıl (1800-1922)",
+    "sira": 13,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k224"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "I. Dünya Savaşı",
+    "sira": 14,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k225"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Kurtuluş Savaşı’na Hazırlık",
+    "sira": 15,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k226"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Mondros-İşgaller ve Cemiyetler",
+    "sira": 16,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k227"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Milli Mücadele",
+    "sira": 17,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,5 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k228"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Atatürkçülük ve Türk İnkılabı",
+    "sira": 18,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k229"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Tarih-2",
+    "konu": "Çağdaş Türk ve Dünya Tarihi",
+    "sira": 19,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Tarih birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,8 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k230"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Coğrafi Konum ve Harita Bilgisi",
+    "sira": 1,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı ~11 soru. Konu listesi dersmetre'nin Coğrafya-1+Coğrafya-2 birleşik tablosundan; -1/-2 ayrımı doğrulanamadı. İsteğe bağlı ders. ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,0 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k231"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "İç Kuvvetler",
+    "sira": 2,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k232"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Doğal Sistemler",
+    "sira": 3,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k233"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Beşeri Sistemler",
+    "sira": 4,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k234"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Ekosistem",
+    "sira": 5,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k235"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Nüfus Politikaları",
+    "sira": 6,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k236"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Göç ve Şehirleşme",
+    "sira": 7,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k237"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Türkiye’de Nüfus ve Yerleşme",
+    "sira": 8,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k238"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Ekonomik Faaliyetler",
+    "sira": 9,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k239"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "İlk Medeniyet ve Şehirler",
+    "sira": 10,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,7 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k240"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Mekansal Bir Sentez: Türkiye",
+    "sira": 11,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k241"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Küresel Ortam: Bölgeler ve Ülkeler",
+    "sira": 12,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 1,2 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k242"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Ülkeler ve Uluslararası Örgütler",
+    "sira": 13,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 0,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k243"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Coğrafya-2",
+    "konu": "Çevre ve Toplum",
+    "sira": 14,
+    "ortalama_soru": null,
+    "varsayilan_kapali": true,
+    "notlar": "ortalama_soru boş: dersmetre tablosu AYT Coğrafya birleşik toplam (Tarih-1+Tarih-2 / Coğrafya-1+Coğrafya-2) için 2021-2026 ort. 2,3 soru veriyor, -1/-2 ayrımı yapılamadı.",
+    "id": "k244"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Felsefenin Alanı",
+    "sira": 1,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı 12 soru (Felsefe, Psikoloji, Mantık, Sosyoloji). Unikazan konu bazlı tablo vermiyor. İsteğe bağlı ders. Not: 2020-2026 arasında Psikoloji ve Sosyoloji başlıkları dersmetre'de ayrı satırlarla verilmiş; sıra MEB ünite sırasına yakındır ama doğrulanmadı. Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k245"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Bilgi Felsefesi",
+    "sira": 2,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k246"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Bilim Felsefesi",
+    "sira": 3,
+    "ortalama_soru": 0.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k247"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Varlık Felsefesi",
+    "sira": 4,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k248"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Ahlak Felsefesi",
+    "sira": 5,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k249"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Siyaset Felsefesi",
+    "sira": 6,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k250"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Sanat Felsefesi",
+    "sira": 7,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k251"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Din Felsefesi",
+    "sira": 8,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k252"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Psikolojiye Giriş",
+    "sira": 9,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k253"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Psikolojinin Temel Süreçleri",
+    "sira": 10,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k254"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Öğrenme, Bellek, Düşünme",
+    "sira": 11,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k255"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Ruh Sağlığı ve Savunma Mekanizmaları",
+    "sira": 12,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k256"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Mantığa Giriş",
+    "sira": 13,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k257"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Klasik Mantık",
+    "sira": 14,
+    "ortalama_soru": 1.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k258"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Sembolik Mantık",
+    "sira": 15,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k259"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Sosyolojiye Giriş",
+    "sira": 16,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k260"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Birey ve Toplum",
+    "sira": 17,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k261"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Toplumsal Yapı",
+    "sira": 18,
+    "ortalama_soru": 0.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k262"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Toplumsal Değişme ve Gelişme",
+    "sira": 19,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k263"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Toplum ve Kültür",
+    "sira": 20,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k264"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Felsefe Grubu",
+    "konu": "Toplumsal Kurumlar",
+    "sira": 21,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k265"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "İnanç",
+    "sira": 1,
+    "ortalama_soru": 0.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ders toplamı 6 soru. Unikazan konu bazlı tablo vermiyor. İsteğe bağlı ders. Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k266"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "Vahiy ve Akıl",
+    "sira": 2,
+    "ortalama_soru": 0.7,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k267"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "Hz. Muhammed (s.a.v.)",
+    "sira": 3,
+    "ortalama_soru": 0.8,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k268"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "Kur'an-ı Kerim'de Bazı Kavramlar",
+    "sira": 4,
+    "ortalama_soru": 1.5,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k269"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "İslam Düşüncesinde Tasavvufi Yorumlar",
+    "sira": 5,
+    "ortalama_soru": 1.0,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k270"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "İslam ve Bilim",
+    "sira": 6,
+    "ortalama_soru": 1.2,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k271"
+  },
+  {
+    "sinav": "AYT",
+    "ders": "Din Kültürü",
+    "konu": "Diğer Dinler",
+    "sira": 7,
+    "ortalama_soru": 0.3,
+    "varsayilan_kapali": true,
+    "notlar": "Ort. 2021-2026 (dersmetre). Tek kaynak (dersmetre).",
+    "id": "k272"
+  }
 ]

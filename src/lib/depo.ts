@@ -145,7 +145,7 @@ export function tazele(): Promise<void> {
       // Henüz sunucuya ulaşmamış değişiklikleri sunucu verisinin üzerine tekrar uygula
       for (const d of durum.kuyruk) veri = uygula(veri, d)
       ayarla({ veri, sonTazeleme: Date.now() })
-      if (veri.Konular.length === 0) konulariTohumla()
+      konulariTohumla()
       for (const kural of tazelemeKurallari) {
         const d = kural(durum.veri)
         if (d.length) coklu(d)
@@ -169,21 +169,45 @@ function oturumHatasiMi(e: unknown): boolean {
 }
 
 /** İlk açılışta konu listesini tabloya yazar. Kimlikler sabittir; iki cihaz aynı anda yazsa bile çift kayıt olmaz. */
+/** Konu listesi sürümü: konular.json değişince artır; cihazlardaki listeler kendiliğinden güncellenir */
+export const KONU_SURUMU = 2
+
 let tohumlaniyor = false
+/**
+ * Konu listesini tabloya yazar ya da günceller.
+ * - Tablo boşsa: hepsini ekler.
+ * - Sürüm eskiyse: eksik konuları ekler; var olanlarda sadece ad, sıra ve ortalama soruyu günceller
+ *   (öğrencinin durumuna, tekrarlarına, tanışma cevabına dokunmaz).
+ * Kimlikler konular.json'daki sabit 'id' alanından gelir; iki cihaz aynı anda yazsa da çift kayıt olmaz.
+ */
 async function konulariTohumla() {
   if (tohumlaniyor) return
+  const surumSatiri = durum.veri.Ayarlar.find((r) => r.anahtar === 'konu_surumu')
+  const mevcutSurum = surumSatiri ? Number(surumSatiri.deger) || 0 : 0
+  if (durum.veri.Konular.length > 0 && mevcutSurum >= KONU_SURUMU) return
   tohumlaniyor = true
-  // Konu listesi sadece ilk kurulumda gerekir; ana pakete girmesin diye ayrı yüklenir
-  const konuListesi = (await import('../veri/konular.json')).default
-  type HamKonu = { sinav: string; ders: string; konu: string; sira: number; ortalama_soru: number | null; varsayilan_kapali: boolean }
-  const satirlar = (konuListesi as HamKonu[]).map((k, i) => ({
-    id: `k${String(i + 1).padStart(3, '0')}`,
-    sinav: k.sinav, ders: k.ders, konu: k.konu, sira: k.sira,
-    ortalama_soru: k.ortalama_soru, durum: 'baslanmadi', baslama_tarihi: '', bitis_tarihi: '',
-    oncelik_puani: 0, koc_agirlik_carpani: 1, varsayilan_kapali: k.varsayilan_kapali,
-    tekrar_asamasi: 0, sonraki_tekrar: '', seviye: -1, baslangic_basari: null,
-  }))
-  coklu(satirlar.map((satir) => ({ tip: 'kaydet', sekme: 'Konular', satir })))
+  try {
+    // Konu listesi ana pakete girmesin diye ayrı yüklenir
+    const konuListesi = (await import('../veri/konular.json')).default
+    type HamKonu = { id: string; sinav: string; ders: string; konu: string; sira: number; ortalama_soru: number | null; varsayilan_kapali: boolean }
+    const varOlan = new Set(durum.veri.Konular.map((k) => k.id))
+    const degisiklikler: Degisiklik[] = (konuListesi as HamKonu[]).map((k) => ({
+      tip: 'kaydet',
+      sekme: 'Konular',
+      satir: varOlan.has(k.id)
+        ? { id: k.id, konu: k.konu, sira: k.sira, ortalama_soru: k.ortalama_soru }
+        : {
+            id: k.id, sinav: k.sinav, ders: k.ders, konu: k.konu, sira: k.sira,
+            ortalama_soru: k.ortalama_soru, durum: 'baslanmadi', baslama_tarihi: '', bitis_tarihi: '',
+            oncelik_puani: 0, koc_agirlik_carpani: 1, varsayilan_kapali: k.varsayilan_kapali,
+            tekrar_asamasi: 0, sonraki_tekrar: '', seviye: -1, baslangic_basari: null,
+          },
+    }))
+    degisiklikler.push({ tip: 'kaydet', sekme: 'Ayarlar', satir: { anahtar: 'konu_surumu', deger: String(KONU_SURUMU) } })
+    coklu(degisiklikler)
+  } finally {
+    tohumlaniyor = false
+  }
 }
 
 /* ---------- Değişiklikler (iyimser) ---------- */

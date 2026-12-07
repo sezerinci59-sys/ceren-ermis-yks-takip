@@ -8,13 +8,13 @@ import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
 import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
-import { bugun, goreceli, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
+import { bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import '../../stiller/bugun.css'
 
 /* ---------- Yardımcılar ---------- */
 
-const TIP_ADI: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', serbest: '' }
+const TIP_ADI: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', serbest: '', video: 'video' }
 
 function blokBaslik(b: PlanBlok, konu?: Konu): string {
   const ad = konu?.konu || b.serbest_gorev || (b.tip === 'deneme' ? 'Deneme' : b.tip === 'analiz' ? 'Analiz' : 'Serbest çalışma')
@@ -22,9 +22,14 @@ function blokBaslik(b: PlanBlok, konu?: Konu): string {
   return konu && tip ? `${ad}, ${tip}` : ad
 }
 
+const dkSure = (b: PlanBlok) => {
+  const m = (x: string) => { const [h, d] = x.split(':').map(Number); return h * 60 + (d || 0) }
+  return b.bitis_saati ? Math.max(0, m(b.bitis_saati) - m(b.baslangic_saati)) : 0
+}
+
 const dersAdi = (k?: Konu) => (k ? dersEtiket(k) : "")
 
-const calismaTipi = (t: string): CalismaTip => (t === 'konu' || t === 'soru' || t === 'tekrar' || t === 'deneme' ? t : 'soru')
+const calismaTipi = (t: string, gorev = ''): CalismaTip => (t === 'video' ? (kucuk(gorev).includes('tekrar') ? 'tekrar' : 'konu') : t === 'konu' || t === 'soru' || t === 'tekrar' || t === 'deneme' ? t : 'soru')
 
 function calismaSatiri(o: Partial<Calisma>): Record<string, unknown> {
   return { id: yeniId('c'), tarih: bugun(), konu_id: '', plan_id: '', tip: 'soru', sure_dk: 0, cozulen: 0, dogru: 0, yanlis: 0, bos: 0, not: '', ...o }
@@ -41,6 +46,7 @@ type Panel = { tur: 'blok' | 'konu' | 'yanlis' | 'kaynak'; id: string }
 /* ---------- Ekran ---------- */
 
 export default function Bugun() {
+  const git = useNavigate()
   const v = useVeri()
   const a = useAyarlar()
   const [simdi, setSimdi] = useState(() => new Date())
@@ -81,12 +87,20 @@ export default function Bugun() {
   const plan = useMemo(
     () =>
       v.Plan
-        .filter((b) => b.tarih === bugunStr && b.yayinlandi)
+        .filter((b) => b.tarih === bugunStr && b.yayinlandi && b.durum !== 'atlandi')
         .sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati) || x.sira - y.sira),
     [v.Plan, bugunStr],
   )
   const planToplam = plan.filter((b) => b.durum !== 'kaydirildi').length
   const planYapilan = plan.filter((b) => b.durum === 'yapildi').length
+
+  /* Dünün cezası */
+  const dunCeza = useMemo(() => {
+    const dun = v.Cezalar.filter((c) => c.tarih === gunEkle(bugunStr, -1))
+    return { dk: dun.reduce((t, c) => t + c.dk, 0), puan: dun.reduce((t, c) => t + c.puan, 0), n: dun.length }
+  }, [v.Cezalar, bugunStr])
+  const devirVar = plan.some((b) => b.id.endsWith('-d'))
+  const saatMetni = (dk: number) => (dk >= 60 ? `${(dk / 60).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} saat` : `${dk} dk`)
 
   /* Tekrar */
   const tekrarKonular = useMemo(
@@ -123,6 +137,7 @@ export default function Bugun() {
   return (
     <div className="sayfa bugun">
       <header className="ust kareli">
+        <Bas className="ayar-link" onClick={() => git('/ayarlar')}>ayarlar</Bas>
         <div className="tarih">{uzunGun(bugunStr)}</div>
         <div className="geri-sayim">
           <b className="el" aria-label={`${kalanGun} gün kaldı`}>{kalanGun}</b>
@@ -140,6 +155,11 @@ export default function Bugun() {
         <h2>Bugünün planı</h2>
         {planToplam > 0 && <small>{planYapilan} / {planToplam} blok</small>}
       </div>
+      {dunCeza.n > 0 && (
+        <p className="dun-ceza">
+          Dün {saatMetni(dunCeza.dk)} yapılmadı, {dunCeza.puan.toLocaleString('tr-TR')} ceza puanı.{devirVar ? ' Kalanlar bugünün sonuna eklendi.' : ''}
+        </p>
+      )}
       {plan.length === 0 ? (
         <p className="bos-cumle">Bugün için plan yok. Koçun yayınlayınca burada görünecek.</p>
       ) : (
@@ -158,10 +178,13 @@ export default function Bugun() {
                     <span className="plan-baslik">
                       {yapildi ? <FosIz animasyonlu={!ilk}>{blokBaslik(b, konu)}</FosIz> : blokBaslik(b, konu)}
                     </span>
-                    {(dersAdi(konu) || (!konu && b.serbest_gorev && b.tip !== 'serbest')) && <span className="plan-alt">{dersAdi(konu) || b.serbest_gorev}</span>}
+                    {(b.tip === 'video' ? (b.serbest_gorev || dersAdi(konu)) : (dersAdi(konu) || (!konu && b.serbest_gorev && b.tip !== 'serbest' && b.serbest_gorev))) && (
+                      <span className="plan-alt">{b.tip === 'video' ? b.serbest_gorev || dersAdi(konu) : dersAdi(konu) || b.serbest_gorev}</span>
+                    )}
+                    {b.id.endsWith('-d') && <span className="devir"><span className="fos kirmizi">dünden kaldı</span></span>}
                   </span>
                   <span className="hedef">
-                    {b.durum === 'kaydirildi' ? 'kaydırıldı' : b.durum === 'atlandi' ? 'atlandı' : b.hedef_soru > 0 ? `${b.hedef_soru} soru` : ''}
+                    {b.durum === 'kaydirildi' ? 'kaydırıldı' : b.durum === 'atlandi' ? 'atlandı' : b.tip === 'video' ? (dkSure(b) > 0 ? `${dkSure(b)} dk` : '') : b.hedef_soru > 0 ? `${b.hedef_soru} soru` : ''}
                   </span>
                 </Bas>
               </motion.li>
@@ -303,14 +326,15 @@ function SayiAlanlari({ d, set, sure }: { d: { cozulen: number; dogru: number; y
 function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: () => void }) {
   const git = useNavigate()
   const [mod, setMod] = useState<'menu' | 'yaptim'>('menu')
-  const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0, sure: 0 })
+  const video = blok.tip === 'video'
+  const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0, sure: video ? dkSure(blok) : 0 })
   const [not, setNot] = useState('')
-  const bilgi = [`${saatYaz(blok.baslangic_saati)}${blok.bitis_saati ? ` - ${saatYaz(blok.bitis_saati)}` : ''}`, dersAdi(konu), blok.hedef_soru > 0 ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
+  const bilgi = [`${saatYaz(blok.baslangic_saati)}${blok.bitis_saati ? ` - ${saatYaz(blok.bitis_saati)}` : ''}`, dersAdi(konu), video ? (dkSure(blok) > 0 ? `${dkSure(blok)} dk` : '') : blok.hedef_soru > 0 ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
 
   const yaptim = () => {
     const cozulen = Math.max(d.cozulen, d.dogru + d.yanlis)
     const degisiklikler: Parameters<typeof coklu>[0] = [
-      { tip: 'kaydet', sekme: 'Calismalar', satir: calismaSatiri({ konu_id: blok.konu_id, plan_id: blok.id, tip: calismaTipi(blok.tip), sure_dk: d.sure, cozulen, dogru: d.dogru, yanlis: d.yanlis, bos: bosHesap(cozulen, d.dogru, d.yanlis), not: not.trim() }) },
+      { tip: 'kaydet', sekme: 'Calismalar', satir: calismaSatiri({ konu_id: blok.konu_id, plan_id: blok.id, tip: calismaTipi(blok.tip, blok.serbest_gorev), sure_dk: d.sure, cozulen: video ? 0 : cozulen, dogru: video ? 0 : d.dogru, yanlis: video ? 0 : d.yanlis, bos: video ? 0 : bosHesap(cozulen, d.dogru, d.yanlis), not: not.trim() }) },
       { tip: 'kaydet', sekme: 'Plan', satir: { id: blok.id, durum: 'yapildi' } },
     ]
     if (konu && konu.durum === 'baslanmadi') degisiklikler.push({ tip: 'kaydet', sekme: 'Konular', satir: { id: konu.id, durum: 'calisiliyor', baslama_tarihi: bugun() } })
@@ -331,8 +355,10 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
   if (mod === 'yaptim') {
     return (
       <div className="yaptim">
-        <SayiAlanlari d={d} set={(p) => setD((x) => ({ ...x, ...p }))} sure />
-        <input className="not-giris" placeholder="Not (isteğe bağlı)" value={not} onChange={(e) => setNot(e.target.value)} aria-label="Not" />
+        {video
+          ? <SayiGir etiket="Süre (dk)" deger={d.sure} degis={(n) => setD((x) => ({ ...x, sure: n }))} ad="sure" />
+          : <SayiAlanlari d={d} set={(p) => setD((x) => ({ ...x, ...p }))} sure />}
+        <input className="not-giris" placeholder={video ? 'İzlediğim video / not' : 'Not (isteğe bağlı)'} value={not} onChange={(e) => setNot(e.target.value)} aria-label="Not" />
         <div className="panel-dugmeler">
           <Bas className="dugme sade" onClick={() => setMod('menu')}>Vazgeç</Bas>
           <Bas className="dugme dolu" onClick={yaptim}>Kaydet</Bas>
@@ -346,7 +372,7 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
       <p className="kucuk panel-bilgi">{bilgi}</p>
       <ul className="cizgili islemler">
         <li><Bas className="islem" onClick={() => { kapat(); git(`/sayac?plan=${blok.id}`) }}><span className="el">Başla</span><span className="kucuk">sayaçla çalış</span></Bas></li>
-        <li><Bas className="islem" onClick={() => setMod('yaptim')}><span className="el">Yaptım</span><span className="kucuk">soru sayılarını gir</span></Bas></li>
+        <li><Bas className="islem" onClick={() => setMod('yaptim')}><span className="el">Yaptım</span><span className="kucuk">{video ? 'süreyi gir' : 'soru sayılarını gir'}</span></Bas></li>
         {blok.durum !== 'kaydirildi' && <li><Bas className="islem" onClick={kaydir}><span className="el">Kaydır</span><span className="kucuk">yarına al</span></Bas></li>}
       </ul>
     </>
