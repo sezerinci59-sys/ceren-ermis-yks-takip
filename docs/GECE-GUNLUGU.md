@@ -29,3 +29,10 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 6. **Yanlış tekrarında foto büyük gelsin:** tekrar zamanı gelen yanlışta önce soru, cevap gizli; "çözebildim/çözemedim" tek dokunuş.
 
 ## Tur kayıtları
+
+### Tur 1 (7 Aralık, 23.10 UTC)
+- Limit yüzünden duran üç alt ajan (konu kontrolü, öğrenci ekranları, koç ekranları) kaldığı yerden devam ettirildi.
+- KULLANIM.md yazıldı (Ceren için tek sayfa).
+- Lighthouse, canlı site, telefon profili: **performans 82, erişilebilirlik 100, en iyi uygulamalar 100, SEO 90**. FCP 1,9 sn, LCP 2,1 sn, TBT 620 ms, CLS 0. Ölçüm bu sunucunun ağ katmanı üzerinden yapıldı; gerçek telefonda farklı çıkabilir.
+- Konu listesi (63 KB) ana paketten ayrıldı, sadece ilk kurulumda yükleniyor. Ana paket 187 → 183 KB (gzip).
+- Sıradaki: öğrenci ekranlarını tembel yükleme (App.tsx ajan bitince), sonra Lighthouse tekrar.
