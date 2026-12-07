@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { Bas, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { kaydet, useVeri } from '../../lib/depo'
-import { acikKonu, netYaz, useAyarlar, useOncelik } from '../../lib/hesap'
+import { SEVIYE_ADI, acikKonu, netYaz, tanismaDogrulugu, useAyarlar, useOncelik } from '../../lib/hesap'
 import { noktali } from '../../lib/tarih'
 import type { Konu, Sinav } from '../../lib/tipler'
 import '../../stiller/koc-sayfalar.css'
@@ -78,6 +78,8 @@ export default function KonuHaritasi() {
         <h1>Konu haritası</h1>
         <span className="kucuk">Her hücre bir konu. Koyu tarama ve kalın kenar, öncelik arttıkça artar. Bir konuya tıkla, ayrıntısı sağda açılır.</span>
       </div>
+
+      <p className="kucuk ks-tanisma">Tanışma: {[2, 1, 0].map((sv) => `${acik.filter((k) => k.seviye === sv).length} ${sv === 2 ? 'iyi' : SEVIYE_ADI[sv]}`).join(', ')}, {acik.filter((k) => !(k.seviye >= 0)).length} belirtilmedi</p>
 
       <div className="ks-ilerleme">
         <Ilerleme sinav="TYT" konular={acik.filter((k) => k.sinav === 'TYT')} />
@@ -153,6 +155,7 @@ function Ayrinti({ konu, kademe, kapat }: { konu: Konu; kademe: number; kapat: (
   const oncelik = useOncelik()
   const d = oncelik.get(konu.id)
   const [elle, setElle] = useState('')
+  const tanisma = tanismaDogrulugu(konu)
 
   const calismalar = useMemo(
     () => v.Calismalar.filter((c) => c.konu_id === konu.id).sort((a, b) => (a.tarih < b.tarih ? 1 : -1)).slice(0, 5),
@@ -183,8 +186,9 @@ function Ayrinti({ konu, kademe, kapat }: { konu: Konu; kademe: number; kapat: (
       </div>
 
       <ul className="cizgili ks-liste">
+        <li><span>Öğrencinin kendi değerlendirmesi</span><b>{konu.seviye >= 0 && konu.seviye <= 2 ? `${SEVIYE_ADI[konu.seviye]}${konu.baslangic_basari != null && konu.baslangic_basari >= 0 ? `, %${konu.baslangic_basari}` : ''}` : 'belirtmedi'}</b></li>
         <li><span>Ortalama soru</span><b>{d ? (konu.ortalama_soru === null ? `bilinmiyor, ${netYaz(ayarlar.oncelik.varsayilan_soru)} sayıldı` : netYaz(d.soru)) : '-'}</b></li>
-        <li><span>Doğruluk, son 30 gün</span><b>{d?.dogruluk == null ? `veri yok, %${Math.round(ayarlar.oncelik.varsayilan_dogruluk * 100)} sayıldı` : `%${Math.round(d.dogruluk * 100)}`}</b></li>
+        <li><span>Doğruluk, son 30 gün</span><b>{d?.dogruluk != null ? `%${Math.round(d.dogruluk * 100)}` : tanisma != null ? `tanışmadan tahmin %${Math.round(tanisma * 100)}` : `veri yok, %${Math.round(ayarlar.oncelik.varsayilan_dogruluk * 100)} sayıldı`}</b></li>
         <li><span>Tazelik</span><b>{d ? carpanYaz(d.tazelik) : '-'}</b></li>
         <li><span>Deneme çarpanı</span><b>{d ? carpanYaz(d.deneme) : '-'}</b></li>
         <li><span>Koç çarpanı</span><b>{carpanYaz(carpan)}</b></li>

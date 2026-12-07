@@ -1,0 +1,171 @@
+[
+ {
+  "islem": "ekle",
+  "sinav": "TYT",
+  "ders": "Türkçe",
+  "konu": "Sözcük Grupları (Tamlamalar)",
+  "sonra_gelecegi_konu": "Fiiller ve Fiilimsiler",
+  "kaynak": "https://unikazan.com/blog/tyt-turkce-konulari-2027/",
+  "emin": false,
+  "not": "Tek kaynakta ayrı başlık (isim/sıfat/zarf tamlaması). dersmetre bu başlığı ayrı vermiyor; soru sayısı çok düşük."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "TYT",
+  "ders": "Türkçe",
+  "konu": "Paragraf",
+  "yeni_adlar": [
+   "Paragrafta Konu ve Ana Düşünce",
+   "Paragrafta Yardımcı Düşünce ve Yapı",
+   "Paragrafta Anlatım Teknikleri ve Düşünceyi Geliştirme Yolları"
+  ],
+  "kaynak": "https://unikazan.com/blog/tyt-turkce-konulari-2027/",
+  "emin": false,
+  "not": "İsteğe bağlı. Paragraf 25-26 soruyla dersin %65'i; tek satır takip için kaba. Alt başlık adları Unikazan listesinden, sınıflandırma ÖSYM'den değil."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "TYT",
+  "ders": "Matematik",
+  "konu": "Problemler",
+  "yeni_adlar": [
+   "Sayı ve Kesir Problemleri",
+   "Yaş Problemleri",
+   "Hareket (Hız) Problemleri",
+   "İşçi-Havuz Problemleri",
+   "Yüzde, Kâr-Zarar ve Faiz Problemleri",
+   "Karışım Problemleri",
+   "Grafik, Tablo ve Rutin Olmayan Problemler"
+  ],
+  "kaynak": "https://ykskocum.com/tyt-matematik-konulari-ve-soru-dagilimi/",
+  "emin": true,
+  "not": "İki kaynak aynı alt başlıkları sayıyor (YKS Koçum, Unikazan). Problemler ortalama 11,6 soru; tek satır çok kaba."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "TYT",
+  "ders": "Fizik",
+  "konu": "Elektrostatik, Elektrik Akımı ve Manyetizma",
+  "yeni_adlar": [
+   "Elektrostatik",
+   "Elektrik Akımı ve Manyetizma"
+  ],
+  "kaynak": "https://dersmetre.com/soru-dagilimlari/tyt",
+  "emin": true,
+  "not": "dersmetre Elektrostatik ile Elektrik ve Manyetizma'yı ayrı satır veriyor; Unikazan Elektrostatik, Elektrik Akımı ve Devreler, Manyetizma diye üç başlık yazıyor."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "TYT",
+  "ders": "Geometri",
+  "konu": "Açılar ve Üçgenler",
+  "yeni_adlar": [
+   "Açılar",
+   "Üçgenler"
+  ],
+  "kaynak": "https://unikazan.com/blog/tyt-matematik-2027-konulari/",
+  "emin": false,
+  "not": "İsteğe bağlı. dersmetre birleşik veriyor; Unikazan ve YKS Koçum ayrı yazıyor. Ayrılırsa ortalama 4,5 sorunun paylaştırılması gerekir."
+ },
+ {
+  "islem": "ekle",
+  "sinav": "TYT",
+  "ders": "Tarih",
+  "konu": "Uluslararası İlişkilerde Denge Stratejisi (1774-1914)",
+  "sonra_gelecegi_konu": "Değişen Dünya Dengeleri Karşısında Osmanlı (1600-1774)",
+  "kaynak": "https://unikazan.com/blog/tyt-tarih-konulari-2027/",
+  "emin": false,
+  "not": "11. sınıf Tarih ünitesi. Unikazan TYT sayfası 'Denge Stratejisi'ni TYT'de dönüşümlü gelen Osmanlı ünitelerinden sayıyor; dersmetre TYT tablosunda satır yok (muhtemelen Değişim Çağında satırına yazılmış)."
+ },
+ {
+  "islem": "sil",
+  "sinav": "TYT",
+  "ders": "Tarih",
+  "konu": "Çağdaş Türk ve Dünya Tarihi (İki Savaş Arası, II. Dünya Savaşı, Soğuk Savaş, Küreselleşme)",
+  "kaynak": "https://dersmetre.com/soru-dagilimlari/tyt",
+  "emin": false,
+  "not": "dersmetre TYT Tarih tablosu Atatürkçülük ve Türk İnkılabı ile bitiyor; ortalama null. Bu ünite AYT Tarih-1'de zaten var (2022, 2024-2026'da soru çıktı). Silmek yerine varsayilan_kapali yapmak da olur."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "AYT",
+  "ders": "Türk Dili ve Edebiyatı",
+  "konu": "Cumhuriyet Dönemi Edebiyatı",
+  "yeni_adlar": [
+   "Cumhuriyet Dönemi Şiiri",
+   "Cumhuriyet Dönemi Hikâye ve Roman",
+   "Cumhuriyet Dönemi Tiyatro ve Diğer Türler"
+  ],
+  "kaynak": "https://unikazan.com/blog/ayt-edebiyat-konulari-2027/",
+  "emin": false,
+  "not": "Unikazan listesi 'Cumhuriyet dönemi şiiri ve romanı' diyor. Önerilen üç ad MEB 12. sınıf yapısından çıkarım, MEB programı bu turda okunamadı; ad ve sayı emin değilim. Ortalama 2,4 soru."
+ },
+ {
+  "islem": "ekle",
+  "sinav": "AYT",
+  "ders": "Türk Dili ve Edebiyatı",
+  "konu": "Geleneksel Türk Tiyatrosu",
+  "sonra_gelecegi_konu": "Halk Edebiyatı",
+  "kaynak": "https://unikazan.com/blog/ayt-edebiyat-konulari-2027/",
+  "emin": false,
+  "not": "Unikazan/Bilgenç tablosunda ayrı satır (2019, 2021, 2022, 2025'te 1 soru). dersmetre ayrı vermiyor."
+ },
+ {
+  "islem": "ekle",
+  "sinav": "AYT",
+  "ders": "Türk Dili ve Edebiyatı",
+  "konu": "Masal, Fabl, Destan ve Halk Hikâyesi",
+  "sonra_gelecegi_konu": "Geleneksel Türk Tiyatrosu",
+  "kaynak": "https://unikazan.com/blog/ayt-edebiyat-konulari-2027/",
+  "emin": false,
+  "not": "Unikazan/Bilgenç tablosunda ayrı satır, 2026'da 2 soru. dersmetre bu soruları Halk Edebiyatı, İslamiyet Öncesi ve Metin Sınıflandırma satırlarına dağıtıyor olabilir."
+ },
+ {
+  "islem": "ekle",
+  "sinav": "AYT",
+  "ders": "AYT Matematik",
+  "konu": "Karmaşık Sayılar",
+  "sonra_gelecegi_konu": "Polinomlar",
+  "kaynak": "https://unikazan.com/blog/ayt-matematik-konulari-2027/",
+  "emin": false,
+  "not": "Çok şüpheli. Unikazan ve YKS Koçum listeliyor ama Unikazan tablosunda yalnızca 2018'de 1 ve 2020'de 2 soru var, 2021-2026'da 0; dersmetre 2020-2026 tablosunda satır yok. 2018 MEB programında konunun olup olmadığını doğrulayamadım. Eklenecekse varsayilan_kapali önerilir."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "AYT",
+  "ders": "AYT Matematik",
+  "konu": "Permütasyon, Kombinasyon, Olasılık ve Binom",
+  "yeni_adlar": [
+   "Permütasyon ve Kombinasyon",
+   "Olasılık",
+   "Binom"
+  ],
+  "kaynak": "https://unikazan.com/blog/ayt-matematik-konulari-2027/",
+  "emin": false,
+  "not": "İsteğe bağlı. Unikazan/Bilgenç üç satır veriyor (her biri yılda yaklaşık 1); dersmetre birleşik veriyor."
+ },
+ {
+  "islem": "ekle",
+  "sinav": "TYT",
+  "ders": "Din Kültürü",
+  "konu": "Ahlak ve Değerler",
+  "sonra_gelecegi_konu": "İbadet",
+  "kaynak": "https://unikazan.com/blog/tyt-din-kulturu-konulari-2027/",
+  "emin": false,
+  "not": "Unikazan 2018-2026'da 8 soru yazıyor, 'Vahiy ve Akıl' de ayrı. dersmetre TYT Din tablosunda bu başlıklar yok (5 satır). İki kaynak farklı sınıflandırma kullanıyor; hangisinin ÖSYM'ye yakın olduğunu bilmiyorum."
+ },
+ {
+  "islem": "ayir",
+  "sinav": "AYT",
+  "ders": "AYT Kimya",
+  "konu": "Kimyasal Tepkimelerde Denge, Asit-Baz ve Çözünürlük Dengesi",
+  "yeni_adlar": [
+   "Kimyasal Tepkimelerde Denge",
+   "Asit-Baz Dengesi",
+   "Çözünürlük Dengesi"
+  ],
+  "kaynak": "https://dersmetre.com/soru-dagilimlari/ayt-sayisal",
+  "emin": true,
+  "not": "Ders kapalı (varsayilan_kapali); düşük öncelik. dersmetre üç ayrı satır veriyor."
+ }
+]

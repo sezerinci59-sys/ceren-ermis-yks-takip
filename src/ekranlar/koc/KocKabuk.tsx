@@ -6,6 +6,7 @@ import { YAY } from '../../bilesenler/ortak'
 import { cikisYap, useDurum } from '../../lib/depo'
 import { denemeModu } from '../../lib/api'
 import DenemeHedef from './DenemeHedef'
+import Istekler from './Istekler'
 import Kaynaklar from './Kaynaklar'
 import KonuHaritasi from './KonuHaritasi'
 import Notlar from './Notlar'
@@ -24,12 +25,14 @@ const MENU = [
   { yol: 'denemeler', ad: 'Denemeler ve hedef' },
   { yol: 'notlar', ad: 'Notlar' },
   { yol: 'kaynaklar', ad: 'Kaynaklar' },
+  { yol: 'istekler', ad: 'İstekler' },
   { yol: 'ayarlar', ad: 'Ayarlar' },
 ]
 
 export default function KocKabuk() {
   const d = useDurum()
   const okunmamisYanlis = d.veri.Yanlislar.filter((y) => !y.cozuldu && !y.koc_yorumu).length
+  const yeniIstek = d.veri.Istekler.filter((i) => i.durum === 'yeni').length
   return (
     <div className="koc">
       <aside className="koc-menu">
@@ -45,6 +48,7 @@ export default function KocKabuk() {
                   {isActive && <motion.span layoutId="koc-menu-isaret" className="koc-menu-isaret" transition={YAY} />}
                   <span>{m.ad}</span>
                   {m.yol === 'yanlislar' && okunmamisYanlis > 0 && <span className="koc-menu-sayi">{okunmamisYanlis}</span>}
+                  {m.yol === 'istekler' && yeniIstek > 0 && <span className="koc-menu-sayi">{yeniIstek}</span>}
                 </>
               )}
             </NavLink>
@@ -65,6 +69,7 @@ export default function KocKabuk() {
           <Route path="denemeler" element={<DenemeHedef />} />
           <Route path="notlar" element={<Notlar />} />
           <Route path="kaynaklar" element={<Kaynaklar />} />
+          <Route path="istekler" element={<Istekler />} />
           <Route path="ayarlar" element={<Ayarlar />} />
           <Route path="*" element={<Navigate to="/koc" replace />} />
         </Routes>

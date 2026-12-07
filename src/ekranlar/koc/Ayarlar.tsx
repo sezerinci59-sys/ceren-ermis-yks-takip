@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import { kaydet } from '../../lib/depo'
-import { ayarSatiri, useAyarlar, type Ayarlar as AyarTipi, type GunSaati } from '../../lib/hesap'
+import { ayarSatiri, netYaz, useAyarlar, type Ayarlar as AyarTipi, type GunSaati } from '../../lib/hesap'
 import '../../stiller/koc-sayfalar.css'
 
 const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
@@ -205,6 +205,58 @@ export default function Ayarlar() {
           </div>
         </li>
       </ul>
+
+      <div className="bolum"><h2>Gece bloğu</h2></div>
+      <ul className="cizgili ks-form">
+        <li>
+          <div className="ks-et">Gece bloğu<small>Her gece yatmadan önce video ile konu öğrenme ya da tekrar. Soru çözme değil. Haftayı oluştururken eklenir.</small></div>
+          <AcikKapali etiket="Gece bloğu" deger={a.gece_blok.acik} degis={(b) => yaz('gece_blok', { ...a.gece_blok, acik: b })} />
+        </li>
+        <li>
+          <div className="ks-et">Saatler</div>
+          <div className="ks-yanyana">
+            <label><span className="kucuk">Başlangıç </span>
+              <input type="time" value={a.gece_blok.baslangic} disabled={!a.gece_blok.acik} aria-label="Gece bloğu başlangıç" onChange={(e) => e.target.value && yaz('gece_blok', { ...a.gece_blok, baslangic: e.target.value })} />
+            </label>
+            <label><span className="kucuk">Bitiş </span>
+              <input type="time" value={a.gece_blok.bitis} disabled={!a.gece_blok.acik} aria-label="Gece bloğu bitiş" onChange={(e) => e.target.value && yaz('gece_blok', { ...a.gece_blok, bitis: e.target.value })} />
+            </label>
+          </div>
+        </li>
+      </ul>
+
+      <div className="bolum"><h2>Ceza ve aktarma</h2></div>
+      <ul className="cizgili ks-form">
+        <li>
+          <div className="ks-et">Yapılmayan her saat<small>Ceza puanı, 0 ile 5 arası.</small></div>
+          <div className="ks-yanyana">
+            <input type="number" min={0} max={5} step={0.5} value={a.ceza_puan_saat} aria-label="Yapılmayan her saat için ceza puanı"
+              onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0 && n <= 5) yaz('ceza_puan_saat', Math.round(n * 2) / 2) }} />
+            <span className="kucuk">puan, şu an {netYaz(a.ceza_puan_saat)}</span>
+          </div>
+        </li>
+        <li>
+          <div className="ks-et">Yapılmayan blokları ertesi güne aktar</div>
+          <AcikKapali etiket="Yapılmayan blokları aktar" deger={a.devir_acik} degis={(b) => yaz('devir_acik', b)} />
+        </li>
+      </ul>
+
+      <div className="bolum"><h2>Öğrenci profili</h2><small>tanışma ekranından, değiştirilemez</small></div>
+      {a.ogrenci_profili ? (() => {
+        const p = a.ogrenci_profili
+        const asiyor = a.gece_blok.acik && !!p.uyku_saati && a.gece_blok.bitis > p.uyku_saati && p.uyku_saati > '12:00'
+        return (
+          <ul className="cizgili ks-form ks-profil">
+            <li><div className="ks-et">Hedef</div><div>{p.hedef || '-'}</div></li>
+            <li><div className="ks-et">Günlük çalışma</div><div>{p.gunluk_saat} saat</div></li>
+            <li><div className="ks-et">Uyku saati</div>
+              <div>{p.uyku_saati || '-'}{asiyor && <div className="ks-hata" role="alert">Gece bloğu uyku saatini aşıyor</div>}</div></li>
+            <li><div className="ks-et">Zor dersler</div><div>{p.zor_dersler.length ? p.zor_dersler.join(', ') : '-'}</div></li>
+            <li><div className="ks-et">Son netler</div><div>TYT {p.son_tyt_net ?? '-'}, AYT {p.son_ayt_net ?? '-'}</div></li>
+            <li><div className="ks-et">Not</div><div style={{ whiteSpace: 'pre-wrap' }}>{p.not || '-'}</div></li>
+          </ul>
+        )
+      })() : <p className="ks-bos">Öğrenci henüz tanışma ekranını doldurmadı.</p>}
 
       <div className="bolum"><h2>PIN değiştirme</h2></div>
       <p className="ks-pin">

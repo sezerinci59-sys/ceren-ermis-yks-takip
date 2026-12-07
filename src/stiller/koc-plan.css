@@ -136,3 +136,11 @@
 @media (max-width: 760px) {
   .pz-panel { width: 100vw; }
 }
+
+/* ---- Video bloğu, yapılmayan ve aktarılan bloklar, ceza ---- */
+.pz-blok-ic.tip-video::before { width: 9px; background: radial-gradient(circle, var(--murekkep) 1.4px, transparent 1.6px) 0 0 / 4.5px 5px; border-right: 1px solid var(--murekkep); }
+.pz-blok-ic.tip-video { padding-left: 15px; }
+.pz-blok-ic.tip-video .pz-tip { font-style: italic; }
+.pz-ustu-cizili { text-decoration: line-through; text-decoration-thickness: 1px; }
+.pz-aktarildi { font-style: normal; margin-right: 5px; padding: 0 3px; border: 1px solid var(--soluk); font-size: 9.5px; }
+.pz-ceza { font-size: 11px; margin-left: auto; white-space: nowrap; }

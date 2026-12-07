@@ -68,7 +68,7 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil }: Props)
         <h2 className="baslik-el">{taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}</h2>
         <Bas className="kucuk" onClick={kapat} aria-label="Paneli kapat">Kapat</Bas>
       </div>
-      <p className="kucuk">{b.tarih ? uzunGun(b.tarih) : ''}, {b.yayinlandi ? 'yayında' : 'taslak'}{b.durum !== 'bekliyor' ? `, ${b.durum === 'yapildi' ? 'yapıldı' : b.durum === 'atlandi' ? 'atlandı' : 'kaydırıldı'}` : ''}</p>
+      <p className="kucuk">{b.tarih ? uzunGun(b.tarih) : ''}, {b.yayinlandi ? 'yayında' : 'taslak'}{b.durum !== 'bekliyor' ? `, ${b.durum === 'yapildi' ? 'yapıldı' : b.durum === 'atlandi' ? 'yapılmadı' : 'kaydırıldı'}` : ''}</p>
 
       <div className="pz-alan">
         <div className="secim" role="group" aria-label="Görev türü">

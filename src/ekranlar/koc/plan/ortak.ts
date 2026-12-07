@@ -19,8 +19,8 @@ export const gunNo = (s: string) => (gunden(s).getDay() + 6) % 7
 export const gunAyKisa = (s: string) => { const d = gunden(s); return `${d.getDate()}.${d.getMonth() + 1}` }
 export const ayYil = (s: string) => { const d = gunden(s); return `${AYLAR[d.getMonth()]} ${d.getFullYear()}` }
 
-export const TIPLER = ['konu', 'soru', 'tekrar', 'deneme', 'analiz', 'serbest'] as const
-export const TIP_ETIKET: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', serbest: 'serbest' }
+export const TIPLER = ['konu', 'soru', 'tekrar', 'deneme', 'analiz', 'video', 'serbest'] as const
+export const TIP_ETIKET: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', video: 'video', serbest: 'serbest' }
 
 export interface Yer { kol: number; say: number }
 

@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type PointerEvent as RPointerEvent } from 'react'
 import { useState } from 'react'
 import { YAY } from '../../../bilesenler/ortak'
+import { netYaz } from '../../../lib/hesap'
 import { gunden, saatYaz } from '../../../lib/tarih'
 import type { Konu, PlanBlok } from '../../../lib/tipler'
 import { ADIM, BAS_DK, KISA_GUN, PX, SON_DK, TIP_ETIKET, ZAMAN_YUKSEKLIK, dk, gunAyKisa, gunNo, saat, tut, yerlesim, type Yer } from './ortak'
@@ -29,8 +30,9 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
   const yuk = Math.max((bit - Math.max(bas, BAS_DK)) * PX, 14)
   const baslik = konu?.konu || blok.serbest_gorev || (blok.tip === 'deneme' ? 'Deneme' : blok.tip === 'analiz' ? 'Analiz' : 'Serbest çalışma')
   const silik = blok.durum === 'atlandi' || blok.durum === 'kaydirildi'
+  const aktarildi = blok.id.endsWith('-d')
   const alt = [dersAdi(konu), blok.hedef_soru ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
-  const durumYazi = blok.durum === 'atlandi' ? 'atlandı' : blok.durum === 'kaydirildi' ? 'kaydırıldı' : ''
+  const durumYazi = blok.durum === 'atlandi' ? 'yapılmadı' : blok.durum === 'kaydirildi' ? 'kaydırıldı' : ''
   return (
     <div
       ref={kap}
@@ -44,7 +46,7 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
         transition={{ ...YAY, delay: gecikme === undefined ? 0 : Math.min(gecikme, 40) * 0.035 }}
         role="button"
         tabIndex={0}
-        aria-label={`${saatYaz(blok.baslangic_saati)} ${saatYaz(blok.bitis_saati)}, ${baslik}, ${TIP_ETIKET[blok.tip]}, ${blok.yayinlandi ? 'yayında' : 'taslak'}`}
+        aria-label={`${saatYaz(blok.baslangic_saati)} ${saatYaz(blok.bitis_saati)}, ${baslik}, ${TIP_ETIKET[blok.tip]}, ${blok.yayinlandi ? 'yayında' : 'taslak'}${durumYazi ? `, ${durumYazi}` : ''}${aktarildi ? ', aktarıldı' : ''}`}
         onPointerDown={(e) => kontrol.basla(e, blok, 'tasi')}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kontrol.ac(blok) } }}
       >
@@ -52,8 +54,8 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
           <span className="pz-saat">{saatYaz(blok.baslangic_saati)}-{saatYaz(blok.bitis_saati)}</span>
           <span className="pz-tip">{TIP_ETIKET[blok.tip]}</span>
         </span>
-        <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : ''}`}>{baslik}</span>
-        {(alt || durumYazi) && <span className="pz-alt">{durumYazi || alt}</span>}
+        <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : ''} ${blok.durum === 'atlandi' ? 'pz-ustu-cizili' : ''}`}>{baslik}</span>
+        {(alt || durumYazi || aktarildi) && <span className="pz-alt">{aktarildi && <em className="pz-aktarildi">aktarıldı</em>}{durumYazi || alt}</span>}
         <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />
       </motion.div>
     </div>
@@ -130,9 +132,10 @@ export interface ZamanProps {
   ac(blok: PlanBlok): void
   yeni(tarih: string, dakika: number): void
   tasi(id: string, tarih: string, bas: number, bit: number): void
+  ceza?: Map<string, number>
 }
 
-function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi }: ZamanProps) {
+function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: ZamanProps) {
   const sutunlarRef = useRef<HTMLDivElement>(null)
   const golgeAyar = useRef<(g: Golge | null) => void>(() => {})
   const kaydol = useCallback((f: (g: Golge | null) => void) => { golgeAyar.current = f }, [])
@@ -221,6 +224,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi }: ZamanP
             <div key={g} className={`pz-gun-baslik ${g === bugun ? 'bugun' : ''}`}>
               <span className="el pz-gun-ad">{genis ? gunden(g).toLocaleDateString('tr-TR', { weekday: 'long' }) : KISA_GUN[gunNo(g)]}</span>
               <span className="pz-gun-tarih">{gunAyKisa(g)}</span>
+              {(ceza?.get(g) ?? 0) > 0 && <span className="pz-ceza fos kirmizi" title="Yapılmayan saatlerin ceza puanı">{netYaz(ceza!.get(g)!)} ceza</span>}
             </div>
           ))}
         </div>

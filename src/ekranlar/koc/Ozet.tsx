@@ -5,7 +5,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
-import { AYLAR, bugun, goreceli, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
+import { netYaz } from '../../lib/hesap'
+import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
 import type { Calisma, PlanBlok } from '../../lib/tipler'
 import '../../stiller/koc-ozet.css'
 
@@ -114,6 +115,23 @@ export default function Ozet() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
   }, [o.cs, o.ys])
 
+  /* Yapılmayan saatler ve ceza */
+  const ceza = useMemo(() => {
+    const planlar = new Map(v.Plan.map((p) => [p.id, p]))
+    const bu = v.Cezalar.filter((c) => aralikta(c.tarih, hafta, bit))
+    const once = v.Cezalar.filter((c) => aralikta(c.tarih, oncekiBas, oncekiBit))
+    const toplam = bu.reduce((t, c) => t + c.puan, 0)
+    const toplamOnce = once.reduce((t, c) => t + c.puan, 0)
+    const gunler = Array.from({ length: 7 }, (_, i) => {
+      const g = gunEkle(hafta, i)
+      const l = bu.filter((c) => c.tarih === g)
+      return { g, dk: l.reduce((t, c) => t + c.dk, 0), puan: l.reduce((t, c) => t + c.puan, 0) }
+    })
+    const liste = bu.slice().sort((a, b) => (a.tarih === b.tarih ? (planlar.get(a.plan_id)?.baslangic_saati || '').localeCompare(planlar.get(b.plan_id)?.baslangic_saati || '') : a.tarih.localeCompare(b.tarih)))
+      .map((c) => ({ c, p: planlar.get(c.plan_id) }))
+    return { toplam, toplamOnce, once: once.length > 0, gunler, liste }
+  }, [v.Cezalar, v.Plan, hafta, bit, oncekiBas, oncekiBit])
+
   /* Sebep dağılımı */
   const sebepSayi = useMemo(() => {
     const m: Record<SebepAd, number> = { 'bilgi eksiği': 0, dikkatsizlik: 0, süre: 0, 'yanlış okuma': 0, belirtilmemiş: 0 }
@@ -196,6 +214,49 @@ export default function Ozet() {
         <span className="oz-ayrac" aria-hidden />
         <span>{sonKayit ? <>Öğrencinin son kaydı: <b>{sonKayitYaz(sonKayit)}</b></> : 'Henüz kayıt yok'}</span>
       </p>
+
+      <section aria-labelledby="oz-ceza-b">
+        <div className="oz-bolum"><h2 id="oz-ceza-b">Yapılmayan saatler ve ceza</h2><small>{haftaEtiketi(hafta)}</small></div>
+        {ceza.liste.length === 0 ? (
+          <p className="oz-bos"><span className="fos yesil">Bu hafta yapılmayan saat yok.</span></p>
+        ) : (
+          <div className="oz-ceza">
+            <div className="oz-ceza-toplam">
+              <div className="oz-sayi-rakam el">{netYaz(ceza.toplam)}</div>
+              <div className="oz-sayi-etiket kucuk">ceza puanı</div>
+              {(() => {
+                const cf = fark(ceza.toplam, ceza.once ? ceza.toplamOnce : (ceza.toplam > 0 ? 0 : null), (n) => netYaz(n))
+                // Ceza için azalmak iyi: oku ters yorumla
+                const yon = cf.yon === 'yukari' ? 'asagi' : cf.yon === 'asagi' ? 'yukari' : cf.yon
+                return <div className={`oz-fark oz-fark-${yon}`}>{cf.metin}{cf.yon === 'yukari' || cf.yon === 'asagi' ? ' geçen haftaya göre' : ''}</div>
+              })()}
+            </div>
+            <div>
+              <ul className="cizgili oz-ceza-gunler">
+                {ceza.gunler.map((x) => (
+                  <li key={x.g} className={x.puan > 0 ? '' : 'silik'}>
+                    <span>{gunAdi(x.g)}</span>
+                    <span>{x.dk > 0 ? sureMetin(x.dk) : '-'}</span>
+                    <span>{x.puan > 0 ? <>{netYaz(x.puan)} puan <span className="fos kirmizi oz-ceza-isaret">ceza</span></> : ''}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="cizgili oz-ceza-liste">
+                {ceza.liste.map(({ c, p }) => {
+                  const k = p ? konular.get(p.konu_id) : undefined
+                  return (
+                    <li key={c.id}>
+                      <span className="oz-ceza-konu">{k?.konu || p?.serbest_gorev || 'Blok'}</span>
+                      <span className="kucuk">{gunAdi(c.tarih)}{p ? `, ${saatYaz(p.baslangic_saati)}-${saatYaz(p.bitis_saati)}` : ''}</span>
+                      <span className="kucuk">{c.aciklama || 'yapılmadı'}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="oz-iki">
         <section aria-labelledby="oz-konu-b">

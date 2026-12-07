@@ -50,6 +50,11 @@ export default function PlanDuzenleyici() {
   const hb = haftaBasi(tarih)
   const hSon = gunEkle(hb, 6)
   const haftaGunleri = useMemo(() => Array.from({ length: 7 }, (_, i) => gunEkle(hb, i)), [hb])
+  const cezaGun = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const c of v.Cezalar) m.set(c.tarih, (m.get(c.tarih) || 0) + c.puan)
+    return m
+  }, [v.Cezalar])
   const haftaBloklari = useMemo(() => v.Plan.filter((b) => b.tarih >= hb && b.tarih <= hSon), [v.Plan, hb, hSon])
   const taslaklar = useMemo(() => haftaBloklari.filter((b) => !b.yayinlandi), [haftaBloklari])
 
@@ -172,7 +177,7 @@ export default function PlanDuzenleyici() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={gorunum} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
           {gorunum === 'hafta' && (
-            <Zaman gunler={haftaGunleri} bloklar={haftaBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
+            <Zaman gunler={haftaGunleri} ceza={cezaGun} bloklar={haftaBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
           )}
           {gorunum === 'gun' && (
             <div className="pz-gun-duzen">

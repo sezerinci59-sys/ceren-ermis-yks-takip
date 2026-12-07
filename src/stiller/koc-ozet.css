@@ -80,3 +80,14 @@
   .oz-hafta-ad { min-width: 10em; font-size: 20px; }
 }
 
+
+/* Yapılmayan saatler ve ceza */
+.oz-ceza { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 40px; align-items: start; max-width: 980px; }
+.oz-ceza-toplam .oz-sayi-rakam { font-size: 64px; color: var(--kirmizi); }
+.oz-ceza-gunler li { display: grid; grid-template-columns: 120px 110px 1fr; align-items: center; min-height: 40px; gap: 12px; }
+.oz-ceza-gunler li.silik { color: var(--silik); }
+.oz-ceza-isaret { font-size: 12px; margin-left: 6px; }
+.oz-ceza-liste { margin-top: 22px; }
+.oz-ceza-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 90px; gap: 12px; align-items: center; min-height: 40px; }
+.oz-ceza-konu { font-weight: 500; }
+@media (max-width: 1100px) { .oz-ceza { grid-template-columns: 1fr; gap: 14px; } }

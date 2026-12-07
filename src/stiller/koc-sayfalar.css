@@ -178,3 +178,4 @@
   .ks-form > li { grid-template-columns: 1fr; }
   .ks-saat-satir { grid-template-columns: 90px 140px 1fr 1fr; gap: 0 10px; }
 }
+.ks-tanisma { margin: 4px 0 14px; }
