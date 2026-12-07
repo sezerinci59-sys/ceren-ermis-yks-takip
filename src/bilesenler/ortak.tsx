@@ -53,7 +53,7 @@ export function Damga({ goster, yazi = 'BİTTİ', animasyonlu = true, className 
           className={`damga ${className}`}
           aria-label={yazi}
           initial={anim ? { scale: 2.4, opacity: 0, rotate: -2 } : false}
-          animate={{ scale: 1, opacity: 0.85, rotate: -8 }}
+          animate={{ scale: 1, opacity: 0.97, rotate: -8 }}
           exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.15 } }}
           transition={{ type: 'spring', stiffness: 700, damping: 26, mass: 0.6 }}
         >

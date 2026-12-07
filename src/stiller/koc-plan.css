@@ -31,7 +31,7 @@
 
 .pz-govde { position: relative; display: grid; grid-template-columns: var(--ruler) 1fr; }
 .pz-ruler { position: relative; }
-.pz-ruler span { position: absolute; right: 8px; transform: translateY(-7px); font-size: 11px; color: var(--silik); }
+.pz-ruler span { position: absolute; right: 8px; transform: translateY(-7px); font-size: 11px; color: var(--soluk); }
 .pz-ruler span:first-child { transform: translateY(1px); }
 .pz-sutunlar { position: relative; display: grid; }
 .pz-sutun {

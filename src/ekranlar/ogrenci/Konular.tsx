@@ -1,6 +1,6 @@
 // Konular: ders ders gruplu liste. İmza anı: konuyu kaydırarak ya da uzun basarak bitirmek.
 
-import { motion, useAnimationControls, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { animate, motion, useAnimationControls, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -22,10 +22,10 @@ export const DURUM_YAZI: Record<KonuDurum, string> = {
 export const bittiMi = (k: Konu) => k.durum === 'bitti' || k.durum === 'tekrarda'
 
 /** Konuyu bitirir: titreşim, kayıt, bildirim ve "Geri al". Liste ve detay ortak kullanır. */
-export function konuyuBitir(k: Konu, ayarlar: Ayarlar) {
+export function konuyuBitir(k: Konu, ayarlar: Ayarlar, titresim = true) {
   const g = konuBittiGuncelleme(ayarlar)
   const eski = { durum: k.durum, bitis_tarihi: k.bitis_tarihi, tekrar_asamasi: k.tekrar_asamasi, sonraki_tekrar: k.sonraki_tekrar }
-  titret(18)
+  if (titresim) titret(18)
   kaydet('Konular', { id: k.id, ...g })
   toast(`${k.konu} bitti. İlk tekrar ${noktali(g.sonraki_tekrar || '')}`, {
     action: { label: 'Geri al', onClick: () => kaydet('Konular', { id: k.id, ...eski }) },
@@ -50,6 +50,9 @@ const FILTRELER: { id: Filtre; ad: string }[] = [
 ]
 
 const BITIR_ESIK = -90
+const KAYDIR_SINIR = 140
+// Damga animasyonu oturana kadar kayıt ve bildirim bekler (ağır iş damgayı kekelemesin)
+const KAYIT_GECIKME_MS = 380
 const UZUN_BASMA_MS = 450
 
 /* ---------- Konu satırı ---------- */
@@ -63,7 +66,13 @@ interface SatirProps {
 }
 
 const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }: SatirProps) {
-  const bitti = bittiMi(k)
+  const kayitli = bittiMi(k)
+  // Damga hemen basılır; veri kaydı animasyondan sonra gelir
+  const [gecici, setGecici] = useState(false)
+  const bekliyor = useRef(false)
+  // Ortak başlık geçişi (listeden detaya) sadece dokunulan satırda açılır: 280 satırın hepsi her güncellemede ölçülmesin
+  const [ortak, setOrtak] = useState(false)
+  const bitti = kayitli || gecici
   const tekrar = tekrarZamaniGeldi(k.sonraki_tekrar)
   const azHareket = useReducedMotion()
   const x = useMotionValue(0)
@@ -82,16 +91,27 @@ const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }
 
   const tetikle = useCallback(() => {
     yutulan.current = true
+    if (bekliyor.current || kayitli) return
+    bekliyor.current = true
     setTaze(true)
-    onBitir(k)
+    setGecici(true)
+    titret(18)
+    window.setTimeout(() => {
+      onBitir(k)
+      setGecici(false)
+      bekliyor.current = false
+    }, azHareket ? 0 : KAYIT_GECIKME_MS)
     if (!azHareket) {
       // Damga basılırken satır 1-2px aşağı "çarpar"
       window.setTimeout(() => { void kontrol.start({ y: [0, 2.5, -1, 0], transition: { duration: 0.3, ease: 'easeOut' } }) }, 90)
     }
-  }, [k, onBitir, azHareket, kontrol])
+  }, [k, kayitli, onBitir, azHareket, kontrol])
 
+  // Sola kaydırma elle izlenir: 280 satıra framer-motion `drag` takınca her güncellemede hepsi yeniden ölçülüyordu
+  const yon = useRef<'x' | 'y' | null>(null)
   const basinca = (e: ReactPointerEvent) => {
     yutulan.current = false
+    yon.current = null
     if (bitti) return
     baslangic.current = { x: e.clientX, y: e.clientY }
     setBasiliyor(true)
@@ -100,8 +120,35 @@ const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }
   }
 
   const hareketEdince = (e: ReactPointerEvent) => {
-    if (!basiliyor) return
-    if (Math.abs(e.clientX - baslangic.current.x) > 8 || Math.abs(e.clientY - baslangic.current.y) > 8) iptal()
+    if (bitti || yutulan.current && yon.current !== 'x') return
+    const dx = e.clientX - baslangic.current.x
+    const dy = e.clientY - baslangic.current.y
+    if (yon.current === null) {
+      if (Math.abs(dx) <= 8 && Math.abs(dy) <= 8) return
+      yon.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+      iptal()
+      if (yon.current === 'x') {
+        yutulan.current = true
+        try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* yok */ }
+      }
+    }
+    if (yon.current === 'x') x.set(dx >= 0 ? 0 : dx > -KAYDIR_SINIR ? dx : -KAYDIR_SINIR + (dx + KAYDIR_SINIR) * 0.1)
+  }
+
+  const birakinca = (e: ReactPointerEvent) => {
+    iptal()
+    if (yon.current === 'x') {
+      const dx = e.clientX - baslangic.current.x
+      yon.current = null
+      void animate(x, 0, { type: 'spring', stiffness: 600, damping: 30 })
+      if (!bitti && dx < BITIR_ESIK) tetikle()
+    }
+  }
+
+  const vazgec = () => {
+    iptal()
+    if (yon.current === 'x') void animate(x, 0, { type: 'spring', stiffness: 600, damping: 30 })
+    yon.current = null
   }
 
   return (
@@ -116,23 +163,20 @@ const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }
         role="link"
         tabIndex={0}
         style={{ x }}
-        drag={bitti ? false : 'x'}
-        dragDirectionLock
-        dragConstraints={{ left: -140, right: 0 }}
-        dragElastic={{ left: 0.1, right: 0 }}
-        dragSnapToOrigin
-        dragTransition={{ bounceStiffness: 600, bounceDamping: 30 }}
         animate={{ scale: basiliyor && !azHareket ? 0.975 : 1 }}
         transition={YAY}
         onPointerDown={basinca}
         onPointerMove={hareketEdince}
-        onPointerUp={iptal}
-        onPointerCancel={iptal}
-        onPointerLeave={iptal}
+        onPointerUp={birakinca}
+        onPointerCancel={vazgec}
+        onPointerLeave={() => { if (yon.current !== 'x') iptal() }}
         onContextMenu={(e) => e.preventDefault()}
-        onDragStart={() => { yutulan.current = true; iptal() }}
-        onDragEnd={(_, bilgi) => { if (!bitti && bilgi.offset.x < BITIR_ESIK) tetikle() }}
-        onTap={() => { if (!yutulan.current) onAc(k.id) }}
+        onClick={() => {
+          if (yutulan.current) return
+          if (azHareket) { onAc(k.id); return }
+          setOrtak(true)
+          requestAnimationFrame(() => requestAnimationFrame(() => onAc(k.id)))
+        }}
         onKeyDown={(e) => { if (e.key === 'Enter') onAc(k.id) }}
       >
         <motion.div className="konu-ic" animate={kontrol}>
@@ -149,7 +193,7 @@ const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }
                   <span className="fos yesil">{k.konu}</span>
                 </motion.span>
               )}
-              <motion.span layoutId={`konu-${k.id}`} className="konu-ad-metin">{k.konu}</motion.span>
+              <motion.span layoutId={ortak ? `konu-${k.id}` : undefined} className="konu-ad-metin">{k.konu}</motion.span>
             </span>
             <span className="konu-cizgi" aria-hidden>
               <span style={{ transform: `scaleX(${ilerleme})` }} />
@@ -176,6 +220,65 @@ const KonuSatir = memo(function KonuSatir({ k, ilerleme, yanlis, onBitir, onAc }
   )
 })
 
+/* ---------- Liste (bellekli: senkron durumu gibi ilgisiz güncellemelerde yeniden çizilmez) ---------- */
+
+interface ListeProps {
+  gorunen: Grup[]
+  suzuluyor: boolean
+  sinav: Sinav
+  calismaGrup: Map<string, Calisma[]>
+  yanlisSayi: Map<string, number>
+  onBitir: (k: Konu) => void
+  onAc: (id: string) => void
+  onKatla: (ders: string) => void
+  katlaSurum: number
+  duzenAnim: boolean
+  ilkCizim: { current: boolean }
+}
+
+const KonuListe = memo(function KonuListe({ gorunen, suzuluyor, sinav, calismaGrup, yanlisSayi, onBitir, onAc, onKatla, duzenAnim, ilkCizim }: ListeProps) {
+  const azHareket = useReducedMotion()
+  return (
+    <>
+      {gorunen.map((g) => {
+        const kapali = !suzuluyor && kapaliGruplar.has(`${sinav}|${g.ders}`)
+        return (
+          <motion.section key={g.ders} className="konu-grup" layout={azHareket || !duzenAnim ? false : 'position'} transition={YAY}>
+            <Bas className="konu-grup-baslik" aria-expanded={!kapali} onClick={() => onKatla(g.ders)}>
+              <h2 className="el">{g.ders}</h2>
+              <span className="konu-grup-sayi">
+                {g.biten} / {g.toplam}
+                <svg className="konu-ok" data-acik={!kapali} width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M3 4.5l3 3 3-3" />
+                </svg>
+              </span>
+            </Bas>
+            {!kapali && (
+              <motion.ul
+                className="cizgili konu-liste"
+                initial={ilkCizim.current ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={YAY_YUMUSAK}
+              >
+                {g.konular.map((k) => (
+                  <KonuSatir
+                    key={k.id}
+                    k={k}
+                    ilerleme={konuIlerleme(k, calismaGrup.get(k.id) || [])}
+                    yanlis={yanlisSayi.get(k.id) || 0}
+                    onBitir={onBitir}
+                    onAc={onAc}
+                  />
+                ))}
+              </motion.ul>
+            )}
+          </motion.section>
+        )
+      })}
+    </>
+  )
+})
+
 /* ---------- Ekran ---------- */
 
 interface Grup { ders: string; konular: Konu[]; toplam: number; biten: number }
@@ -184,11 +287,18 @@ export default function Konular() {
   const v = useVeri()
   const ayarlar = useAyarlar()
   const git = useNavigate()
-  const azHareket = useReducedMotion()
   const [sinav, setSinav] = useState<Sinav>(sinavOku)
   const [ara, setAra] = useState('')
   const [filtre, setFiltre] = useState<Filtre>('hepsi')
-  const [, yenile] = useState(0)
+  const [katlaSurum, yenile] = useState(0)
+  // Bölümlerin yer değiştirme animasyonu yalnızca aç/kapa ve süzme anında; yoksa her güncelleme tüm bölümleri ölçer
+  const [duzenAnim, setDuzenAnim] = useState(false)
+  const duzenZaman = useRef<number | undefined>(undefined)
+  const duzenAc = useCallback(() => {
+    setDuzenAnim(true)
+    window.clearTimeout(duzenZaman.current)
+    duzenZaman.current = window.setTimeout(() => setDuzenAnim(false), 800)
+  }, [])
   const ilkCizim = useRef(true)
 
   useLayoutEffect(() => {
@@ -255,17 +365,18 @@ export default function Konular() {
       .filter((g) => g.konular.length > 0)
   }, [gruplar, filtre, arama])
 
-  const bitir = useCallback((k: Konu) => konuyuBitir(k, ayarlar), [ayarlar])
+  const bitir = useCallback((k: Konu) => konuyuBitir(k, ayarlar, false), [ayarlar])
   const ac = useCallback((id: string) => {
     sonKaydirma = window.scrollY
     git(`/konular/${id}`)
   }, [git])
 
-  const katla = (ders: string) => {
+  const katla = useCallback((ders: string) => {
     const anahtar = `${sinav}|${ders}`
+    duzenAc()
     if (kapaliGruplar.has(anahtar)) kapaliGruplar.delete(anahtar); else kapaliGruplar.add(anahtar)
     yenile((n) => n + 1)
-  }
+  }, [sinav, duzenAc])
 
   return (
     <div className="sayfa konu-sayfa">
@@ -300,11 +411,11 @@ export default function Konular() {
           placeholder="Konu ara"
           aria-label="Konu ara"
           value={ara}
-          onChange={(e) => setAra(e.target.value)}
+          onChange={(e) => { duzenAc(); setAra(e.target.value) }}
         />
         <div className="secim" role="group" aria-label="Filtre">
           {FILTRELER.map((f) => (
-            <button key={f.id} aria-pressed={filtre === f.id} onClick={() => setFiltre(f.id)}>{f.ad}</button>
+            <button key={f.id} aria-pressed={filtre === f.id} onClick={() => { duzenAc(); setFiltre(f.id) }}>{f.ad}</button>
           ))}
         </div>
       </div>
@@ -315,41 +426,19 @@ export default function Konular() {
         </p>
       )}
 
-      {gorunen.map((g) => {
-        const kapali = !suzuluyor && kapaliGruplar.has(`${sinav}|${g.ders}`)
-        return (
-          <motion.section key={g.ders} className="konu-grup" layout={azHareket ? false : 'position'} transition={YAY}>
-            <Bas className="konu-grup-baslik" aria-expanded={!kapali} onClick={() => katla(g.ders)}>
-              <h2 className="el">{g.ders}</h2>
-              <span className="konu-grup-sayi">
-                {g.biten} / {g.toplam}
-                <svg className="konu-ok" data-acik={!kapali} width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M3 4.5l3 3 3-3" />
-                </svg>
-              </span>
-            </Bas>
-            {!kapali && (
-              <motion.ul
-                className="cizgili konu-liste"
-                initial={ilkCizim.current ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={YAY_YUMUSAK}
-              >
-                {g.konular.map((k) => (
-                  <KonuSatir
-                    key={k.id}
-                    k={k}
-                    ilerleme={konuIlerleme(k, calismaGrup.get(k.id) || [])}
-                    yanlis={yanlisSayi.get(k.id) || 0}
-                    onBitir={bitir}
-                    onAc={ac}
-                  />
-                ))}
-              </motion.ul>
-            )}
-          </motion.section>
-        )
-      })}
+      <KonuListe
+        gorunen={gorunen}
+        suzuluyor={suzuluyor}
+        sinav={sinav}
+        calismaGrup={calismaGrup}
+        yanlisSayi={yanlisSayi}
+        onBitir={bitir}
+        onAc={ac}
+        onKatla={katla}
+        katlaSurum={katlaSurum}
+        duzenAnim={duzenAnim}
+        ilkCizim={ilkCizim}
+      />
     </div>
   )
 }

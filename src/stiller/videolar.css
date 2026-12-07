@@ -40,7 +40,7 @@
 .vd-konu-sayi svg { transition: transform 0.2s var(--yay); }
 .vd-konu-bas[aria-expanded='true'] svg { transform: rotate(180deg); }
 .vd-konu-icerik { padding-bottom: 6px; }
-.vd-yok { margin: 0 var(--kenar) 14px; font-size: 14px; color: var(--silik); }
+.vd-yok { margin: 0 var(--kenar) 14px; font-size: 14px; color: var(--soluk); }
 .vd-ders { margin-top: 22px; }
 .vd-liste > li:last-child { border-bottom: 1px solid var(--cizgi); }
 .vd-konu-icerik .vd-satir + .vd-satir { border-top: 1px dotted var(--cizgi); }

@@ -1,6 +1,6 @@
 /* Koç paneli: yanlışlar galerisi */
 
-.yg-sayac { font: 400 22px/1 var(--el); }
+.yg-sayac { font: 400 24px/1 var(--el); }
 
 /* Süzgeç satırı */
 .yg-suzgec { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; padding: 6px 0 18px; border-bottom: 1px solid var(--murekkep); }

@@ -1,6 +1,6 @@
 /* Öğrenci ayarları */
 .o-ayar .ust { position: relative; padding: calc(env(safe-area-inset-top) + 16px) var(--kenar) 16px; border-bottom: 1px solid var(--cizgi); }
-.o-geri { min-height: 44px; font-size: 13px; color: var(--soluk); display: block; text-decoration: underline; text-underline-offset: 3px; }
+.o-geri { min-height: 44px; min-width: 44px; font-size: 13px; color: var(--soluk); display: block; text-decoration: underline; text-underline-offset: 3px; }
 .o-istek-form { margin: 0 var(--kenar); display: flex; flex-direction: column; gap: 10px; }
 .o-istek-form textarea { font-size: 16px; resize: none; border: 1px solid var(--cizgi); padding: 8px 10px; }
 .o-istek-form textarea:focus { border-color: var(--murekkep); }

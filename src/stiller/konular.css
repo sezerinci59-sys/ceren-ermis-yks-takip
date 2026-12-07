@@ -4,14 +4,14 @@
 .konu-ust {
   position: relative;
   display: flex; justify-content: space-between; align-items: flex-end;
-  padding: calc(env(safe-area-inset-top) + 28px) var(--kenar) 10px;
+  padding: calc(env(safe-area-inset-top) + 44px) var(--kenar) 10px;
   border-bottom: 1px solid var(--cizgi);
 }
 .konu-baslik { font-size: 38px; line-height: 1; }
 .konu-sinav { display: flex; gap: 26px; }
 .konu-sinav-dugme {
-  position: relative; min-height: 44px; padding: 0 2px; display: flex; align-items: flex-end; padding-bottom: 6px;
-  font: 400 26px/1 var(--el); color: var(--silik);
+  position: relative; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 2px; display: flex; align-items: flex-end; padding-bottom: 6px;
+  font: 400 26px/1 var(--el); color: var(--soluk);
 }
 .konu-sinav-dugme[aria-pressed='true'] { color: var(--murekkep); }
 .konu-sinav-cizgi { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; border-radius: 2px; background: var(--murekkep); }
@@ -26,7 +26,7 @@
 .konu-ara { margin: 14px var(--kenar) 0; display: flex; flex-direction: column; gap: 10px; }
 .konu-ara input[type='search'] { -webkit-appearance: none; appearance: none; font-size: 16px; }
 .konu-ara input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.konu-ara .secim button { min-height: 32px; font-size: 14px; }
+.konu-ara .secim button { font-size: 14px; }
 .konu-bos { margin: 28px var(--kenar); }
 
 /* ---- Ders grubu ---- */
@@ -35,7 +35,7 @@
   width: 100%; display: flex; justify-content: space-between; align-items: baseline;
   min-height: 44px; padding: 8px var(--kenar) 6px;
 }
-.konu-grup-baslik h2 { font: 400 23px/1.2 var(--el); }
+.konu-grup-baslik h2 { font: 400 24px/1.2 var(--el); }
 .konu-grup-sayi { font-size: 13px; color: var(--soluk); display: inline-flex; align-items: center; gap: 8px; }
 .konu-ok { transition: transform 0.25s var(--yay); transform: rotate(-90deg); }
 .konu-ok[data-acik='true'] { transform: rotate(0deg); }
@@ -69,7 +69,7 @@
 
 /* Kaydırınca arkada görünen ipucu */
 .konu-ipucu { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
-.konu-ipucu span { font: 400 24px/1 var(--el); color: var(--kirmizi); border-bottom: 2px solid var(--kirmizi); padding: 0 2px 2px; }
+.konu-ipucu span { font: 400 24px/1 var(--el); color: #2f7a3a; border-bottom: 2px solid #56ba62; padding: 0 2px 2px; }
 
 /* ---- Konu detayı ---- */
 .kd-ust { padding: calc(env(safe-area-inset-top) + 10px) var(--kenar) 16px; border-bottom: 1px solid var(--cizgi); position: relative; }

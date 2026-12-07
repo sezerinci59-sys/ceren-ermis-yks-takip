@@ -58,7 +58,9 @@ const abone = (f: () => void) => { dinleyiciler.add(f); return () => { dinleyici
 export function useDurum(): Durum {
   return useSyncExternalStore(abone, durumAl, durumAl)
 }
-export const useVeri = () => useDurum().veri
+/** Sadece veriyi dinler: senkron durumu, kuyruk gibi değişimler ekranı yeniden çizdirmez */
+const veriAl = () => durum.veri
+export const useVeri = () => useSyncExternalStore(abone, veriAl, veriAl)
 
 /* ---------- IndexedDB ---------- */
 

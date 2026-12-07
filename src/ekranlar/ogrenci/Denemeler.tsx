@@ -147,7 +147,7 @@ function Grafik({ tur, denemeler, hedefler }: { tur: Sinav; denemeler: Deneme[];
       <div className="dn-dersler" role="group" aria-label="Grafikte gösterilecek dersler">
         {['Toplam', ...dersler].map((ad) => {
           const acik = secili.includes(ad)
-          const renk = !acik ? '#9a978f' : ad === 'Toplam' ? MUREKKEP : renkDers(ad)
+          const renk = !acik ? '#6b6a66' : ad === 'Toplam' ? MUREKKEP : renkDers(ad)
           return (
             <Bas key={ad} className="dn-ders-dugme" aria-pressed={acik} onClick={() => degistir(ad)}>
               <span className="dn-ders-cizgi" style={{ background: acik ? renk : 'transparent', borderColor: renk }} aria-hidden />

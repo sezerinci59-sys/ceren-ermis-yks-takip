@@ -3,7 +3,7 @@
 .oz-hafta { display: flex; align-items: center; gap: 4px; }
 .oz-ok { width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; line-height: 1; color: var(--murekkep); }
 .oz-ok[disabled] { opacity: 0.25; pointer-events: none; }
-.oz-hafta-ad { font: 400 22px/1 var(--el); min-width: 11.5em; text-align: center; }
+.oz-hafta-ad { font: 400 24px/1 var(--el); min-width: 11.5em; text-align: center; }
 .oz-bu-hafta { min-height: 44px; padding: 0 8px; border-bottom: 1px solid var(--cizgi); margin-left: 6px; }
 
 /* Dört büyük sayı */
@@ -15,7 +15,7 @@
 .oz-sayi-etiket { margin-top: 2px; }
 .oz-fark { margin-top: 10px; font-size: 13px; color: var(--murekkep); }
 .oz-fark-asagi { color: var(--kirmizi); }
-.oz-fark-ayni, .oz-fark-yok { color: var(--silik); }
+.oz-fark-ayni, .oz-fark-yok { color: var(--soluk); }
 
 .oz-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; padding: 12px 0 0; }
 .oz-satir b { font-weight: 500; color: var(--murekkep); }
@@ -85,7 +85,7 @@
 .oz-ceza { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 40px; align-items: start; max-width: 980px; }
 .oz-ceza-toplam .oz-sayi-rakam { font-size: 64px; color: var(--kirmizi); }
 .oz-ceza-gunler li { display: grid; grid-template-columns: 120px 110px 1fr; align-items: center; min-height: 40px; gap: 12px; }
-.oz-ceza-gunler li.silik { color: var(--silik); }
+.oz-ceza-gunler li.silik { color: var(--soluk); }
 .oz-ceza-isaret { font-size: 12px; margin-left: 6px; }
 .oz-ceza-liste { margin-top: 22px; }
 .oz-ceza-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 90px; gap: 12px; align-items: center; min-height: 40px; }

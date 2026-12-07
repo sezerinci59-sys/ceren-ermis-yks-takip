@@ -18,7 +18,7 @@
 .dn-ipucu-ust { color: var(--soluk); font-size: 12px; margin-bottom: 3px; }
 .dn-ipucu-satir { display: flex; justify-content: space-between; gap: 14px; }
 .dn-dersler { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 6px 0 0 8px; }
-.dn-ders-dugme { min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--silik); }
+.dn-ders-dugme { min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soluk); }
 .dn-ders-dugme[aria-pressed='true'] { color: var(--murekkep); font-weight: 500; }
 .dn-ders-cizgi { width: 14px; height: 0; border-top: 2px solid; border-radius: 1px; background: transparent !important; }
 .dn-ders-dugme[aria-pressed='false'] .dn-ders-cizgi { border-top-style: dotted; }
@@ -63,7 +63,7 @@
 .dn-dy-ders { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .dn-dy-ders small { font-size: 11px; }
 .dn-dy-satir input { text-align: center; padding: 8px 0; font-size: 17px; font-weight: 500; }
-.dn-dy-satir input.otomatik { color: var(--silik); font-weight: 400; }
+.dn-dy-satir input.otomatik { color: var(--soluk); font-weight: 400; }
 .dn-dy-net { text-align: right; font-weight: 500; font-size: 15px; }
 .dn-dy-satir.asim .dn-dy-net { color: var(--kirmizi); }
 .dn-asim { grid-column: 1 / -1; font-size: 13px; padding-bottom: 6px; }

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { lazy, Suspense } from 'react'
+import { lazy, memo, Suspense } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
 import Giris from './ekranlar/Giris'
@@ -69,34 +69,42 @@ function OgrenciKabuk() {
           Koç paneline dön
         </button>
       )}
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.main
-          key={anahtar}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ ...YAY, opacity: { duration: 0.15 } }}
-        >
-          <Suspense fallback={null}>
-          <Routes location={konum}>
-            <Route path="/" element={<Bugun />} />
-            <Route path="/konular" element={<Konular />} />
-            <Route path="/konular/:id" element={<KonuDetay />} />
-            <Route path="/ekle" element={<YanlisEkle />} />
-            <Route path="/denemeler" element={<Suspense fallback={null}><Denemeler /></Suspense>} />
-            <Route path="/sayac" element={<Sayac />} />
-            <Route path="/tanisma" element={<Tanisma />} />
-            <Route path="/videolar" element={<Videolar />} />
-            <Route path="/ayarlar" element={<OgrenciAyarlar />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-          </Suspense>
-        </motion.main>
-      </AnimatePresence>
+      <SayfaAlani konum={konum} anahtar={anahtar} />
       {anahtar !== 'sayac' && anahtar !== 'tanisma' && <AltMenu />}
     </div>
   )
 }
+
+/** Sayfa alanı bellekli: durum (senkron vb.) her değiştiğinde kabuk yeniden çizilse de sayfa ağacı yeniden çizilmez.
+ *  Yoksa AnimatePresence her seferinde yeni bir varlık bağlamı üretip içindeki bütün motion öğelerini (konu satırları dahil) yeniden çizdiriyor. */
+const SayfaAlani = memo(function SayfaAlani({ konum, anahtar }: { konum: ReturnType<typeof useLocation>; anahtar: string }) {
+  return (
+    <AnimatePresence mode="popLayout" initial={false}>
+      <motion.main
+        key={anahtar}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ ...YAY, opacity: { duration: 0.15 } }}
+      >
+        <Suspense fallback={null}>
+        <Routes location={konum}>
+          <Route path="/" element={<Bugun />} />
+          <Route path="/konular" element={<Konular />} />
+          <Route path="/konular/:id" element={<KonuDetay />} />
+          <Route path="/ekle" element={<YanlisEkle />} />
+          <Route path="/denemeler" element={<Suspense fallback={null}><Denemeler /></Suspense>} />
+          <Route path="/sayac" element={<Sayac />} />
+          <Route path="/tanisma" element={<Tanisma />} />
+          <Route path="/videolar" element={<Videolar />} />
+          <Route path="/ayarlar" element={<OgrenciAyarlar />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        </Suspense>
+      </motion.main>
+    </AnimatePresence>
+  )
+})
 
 const SEKMELER = [
   { yol: '/', ad: 'Bugün' },

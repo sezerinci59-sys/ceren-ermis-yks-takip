@@ -67,7 +67,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .el { font-family: var(--el); font-weight: 400; }
 .baslik-el { font: 400 25px/1.2 var(--el); }
 .kucuk { font-size: 13px; color: var(--soluk); }
-.silik { color: var(--silik); }
+.silik { color: var(--soluk); }
 .rakam { font-variant-numeric: tabular-nums; }
 
 /* ---- Fosfor ---- */
@@ -119,9 +119,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .dugme[disabled] { opacity: 0.45; }
 
 /* Seçim çipleri: kutu yerine alt çizgi */
-.secim { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.secim button { padding: 6px 0; border-bottom: 2px solid transparent; color: var(--soluk); }
-.secim button[aria-pressed='true'] { color: var(--murekkep); border-bottom-color: var(--murekkep); font-weight: 500; }
+.secim { display: flex; flex-wrap: wrap; gap: 0 10px; margin-left: -4px; }
+.secim button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 4px; color: var(--soluk);
+  text-decoration: underline 2px transparent; text-underline-offset: 7px;
+}
+.secim button[aria-pressed='true'] { color: var(--murekkep); text-decoration-color: var(--murekkep); font-weight: 500; }
 
 /* ---- Sayfa ---- */
 .sayfa { min-height: 100dvh; padding-bottom: calc(var(--menu-h) + env(safe-area-inset-bottom) + 24px); }

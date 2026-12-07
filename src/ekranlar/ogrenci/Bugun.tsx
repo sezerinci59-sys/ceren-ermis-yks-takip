@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
-import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
+import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
 import { bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
@@ -17,6 +17,8 @@ import '../../stiller/bugun.css'
 /* ---------- Yardımcılar ---------- */
 
 const TIP_ADI: Record<string, string> = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme', analiz: 'analiz', serbest: '', video: 'video' }
+/** Şimdi satırının alt yazısı için daha açık adlar */
+const TIP_UZUN: Record<string, string> = { konu: 'konu çalışması', soru: 'soru çözümü', tekrar: 'tekrar', deneme: 'deneme', analiz: 'deneme analizi', serbest: '', video: 'video ile konu' }
 
 function blokBaslik(b: PlanBlok, konu?: Konu): string {
   const ad = konu?.konu || b.serbest_gorev || (b.tip === 'deneme' ? 'Deneme' : b.tip === 'analiz' ? 'Analiz' : 'Serbest çalışma')
@@ -35,6 +37,12 @@ const calismaTipi = (t: string, gorev = ''): CalismaTip => (t === 'video' ? (kuc
 
 function calismaSatiri(o: Partial<Calisma>): Record<string, unknown> {
   return { id: yeniId('c'), tarih: bugun(), konu_id: '', plan_id: '', tip: 'soru', sure_dk: 0, cozulen: 0, dogru: 0, yanlis: 0, bos: 0, not: '', ...o }
+}
+
+function sureMetni(dk: number): string {
+  const sa = Math.floor(dk / 60)
+  const d = Math.round(dk % 60)
+  return [sa > 0 ? `${sa} sa` : '', d > 0 || sa === 0 ? `${d} dk` : ''].filter(Boolean).join(' ')
 }
 
 const bosHesap = (c: number, d: number, y: number) => Math.max(0, c - d - y)
@@ -115,6 +123,35 @@ export default function Bugun() {
   )
   const tekrarSayi = tekrarKonular.length + tekrarYanlislar.length
 
+  /* Şimdi: süren blok, yoksa sıradaki bekleyen blok */
+  const simdiBlok = useMemo(() => {
+    const bekleyen = plan.filter((b) => b.durum === 'bekliyor')
+    const suren = bekleyen.find((b) => !!b.bitis_saati && b.baslangic_saati <= saatStr && saatStr < b.bitis_saati)
+    if (suren) return { blok: suren, suren: true }
+    const sirada = bekleyen.find((b) => b.baslangic_saati > saatStr) || bekleyen[0]
+    return sirada ? { blok: sirada, suren: false } : null
+  }, [plan, saatStr])
+
+  /* Plan yokken öneri: tekrar zamanı gelenler yoksa öncelik puanı en yüksek 3 bitmemiş konu */
+  const oncelik = useOncelik()
+  const oneriler = useMemo(() => {
+    if (plan.length > 0 || tekrarSayi > 0) return []
+    return v.Konular
+      .filter((k) => acikKonu(k, a) && k.durum !== 'bitti' && k.durum !== 'tekrarda')
+      .map((k) => ({ k, puan: oncelik.get(k.id)?.puan ?? 0 }))
+      .sort((x, y) => y.puan - x.puan)
+      .slice(0, 3)
+      .map((x) => x.k)
+  }, [plan.length, tekrarSayi, v.Konular, a, oncelik])
+
+  /* Bugün yapılanlar */
+  const bugunOzet = useMemo(() => {
+    const l = v.Calismalar.filter((c) => c.tarih === bugunStr)
+    const t = l.reduce((o, c) => ({ dk: o.dk + (c.sure_dk || 0), soru: o.soru + (c.cozulen || 0), dogru: o.dogru + (c.dogru || 0), yanlis: o.yanlis + (c.yanlis || 0) }), { dk: 0, soru: 0, dogru: 0, yanlis: 0 })
+    const parca = [t.dk > 0 ? sureMetni(t.dk) : '', t.soru > 0 ? `${t.soru} soru` : '', t.dogru > 0 ? `${t.dogru} doğru` : '', t.yanlis > 0 ? `${t.yanlis} yanlış` : ''].filter(Boolean)
+    return parca.length ? `Bugün ${parca.join(', ')}` : ''
+  }, [v.Calismalar, bugunStr])
+
   /* Koçun eklediği kaynaklar (son 7 gün) */
   const kaynaklar = useMemo(
     () => v.Kaynaklar.filter((k) => k.ekleyen === 'koc' && k.tarih.slice(0, 10) >= gunEkle(bugunStr, -7)).sort((x, y) => (x.tarih < y.tarih ? 1 : -1)),
@@ -154,6 +191,21 @@ export default function Bugun() {
 
       <NotAlani notlar={notlar} />
 
+      {simdiBlok && (
+        <section className="simdi-satir" aria-label="Şimdi">
+          <div className="simdi-metin">
+            <span className={`simdi-etiket ${simdiBlok.suren ? 'suren' : ''}`}>
+              {simdiBlok.suren ? `Şimdi, ${saatYaz(simdiBlok.blok.baslangic_saati)}${simdiBlok.blok.bitis_saati ? ` - ${saatYaz(simdiBlok.blok.bitis_saati)}` : ''}` : `Sıradaki ${saatYaz(simdiBlok.blok.baslangic_saati)}`}
+            </span>
+            <span className="simdi-baslik">{konular.get(simdiBlok.blok.konu_id)?.konu || blokBaslik(simdiBlok.blok)}</span>
+            <span className="simdi-alt">{[konular.get(simdiBlok.blok.konu_id) ? TIP_UZUN[simdiBlok.blok.tip] : '', simdiBlok.blok.tip === 'video' ? (dkSure(simdiBlok.blok) > 0 ? `${dkSure(simdiBlok.blok)} dk` : '') : simdiBlok.blok.hedef_soru > 0 ? `${simdiBlok.blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')}</span>
+          </div>
+          {simdiBlok.blok.tip === 'video'
+            ? <Bas className="dugme dolu simdi-dugme" onClick={() => ac({ tur: 'blok', id: simdiBlok.blok.id })}>İzle</Bas>
+            : <Bas className="dugme dolu simdi-dugme" onClick={() => git(`/sayac?plan=${simdiBlok.blok.id}`)}>Başla</Bas>}
+        </section>
+      )}
+
       <div className="bolum">
         <h2>Bugünün planı</h2>
         {planToplam > 0 && <small>{planYapilan} / {planToplam} blok</small>}
@@ -164,7 +216,29 @@ export default function Bugun() {
         </p>
       )}
       {plan.length === 0 ? (
-        <p className="bos-cumle">Bugün için plan yok. Koçun yayınlayınca burada görünecek.</p>
+        <>
+          <p className="bos-cumle">Bugün için plan yok. Koçun yayınlayınca burada görünecek.</p>
+          {tekrarSayi > 0 && <p className="oneri-cumle">Tekrar zamanı gelenler aşağıda, onlarla başlayabilirsin.</p>}
+          {oneriler.length > 0 && (
+            <>
+              <p className="oneri-cumle">Şunlardan biriyle başlayabilirsin</p>
+              <ul className="cizgili oneri">
+                {oneriler.map((k) => (
+                  <li key={k.id}>
+                    <Bas className="tekrar-satir" onClick={() => git(`/konular/${k.id}`)}>
+                      <span>{k.konu}</span>
+                      <span className="neden">{dersAdi(k)}</span>
+                    </Bas>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p className="kisa-baglanti">
+            <Bas className="baglanti" onClick={() => git('/ekle')}>Yanlış ekle</Bas>
+            <Bas className="baglanti" onClick={() => git('/sayac')}>Odak sayacı</Bas>
+          </p>
+        </>
       ) : (
         <ul className="cizgili plan">
           {plan.map((b, i) => {
@@ -184,7 +258,7 @@ export default function Bugun() {
                     {(b.tip === 'video' ? (b.serbest_gorev || dersAdi(konu)) : (dersAdi(konu) || (!konu && b.serbest_gorev && b.tip !== 'serbest' && b.serbest_gorev))) && (
                       <span className="plan-alt">{b.tip === 'video' ? b.serbest_gorev || dersAdi(konu) : dersAdi(konu) || b.serbest_gorev}</span>
                     )}
-                    {b.id.endsWith('-d') && <span className="devir"><span className="fos kirmizi">dünden kaldı</span></span>}
+                    {b.id.endsWith('-d') && <span className="devir">dünden kaldı</span>}
                   </span>
                   <span className="hedef">
                     {b.durum === 'kaydirildi' ? 'kaydırıldı' : b.durum === 'atlandi' ? 'atlandı' : b.tip === 'video' ? (dkSure(b) > 0 ? `${dkSure(b)} dk` : '') : b.hedef_soru > 0 ? `${b.hedef_soru} soru` : ''}
@@ -195,6 +269,8 @@ export default function Bugun() {
           })}
         </ul>
       )}
+
+      {bugunOzet && <p className="bugun-ozet">{bugunOzet}</p>}
 
       {tekrarSayi > 0 && (
         <>
@@ -364,7 +440,7 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
   const kaydir = () => {
     coklu([
       { tip: 'kaydet', sekme: 'Plan', satir: { id: blok.id, durum: 'kaydirildi' } },
-      { tip: 'kaydet', sekme: 'Plan', satir: { ...blok, id: yeniId('p'), tarih: gunEkle(blok.tarih, 1), durum: 'bekliyor', yayinlandi: true } },
+      { tip: 'kaydet', sekme: 'Plan', satir: { ...blok, id: yeniId('p'), tarih: gunEkle(blok.tarih, 1), durum: 'bekliyor', yayinlandi: true, yayin_tarihi: bugun() } },
     ])
     kapat()
     toast('Yarına kaydırıldı')

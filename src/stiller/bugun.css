@@ -86,5 +86,22 @@
 /* ---- Ayarlar bağlantısı, devir, ceza ---- */
 .bugun .ust { position: relative; }
 .ayar-link { position: absolute; top: calc(env(safe-area-inset-top) + 8px); right: 12px; min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; text-align: right; }
-.devir { font-size: 12px; margin-top: 2px; }
+.devir { font-size: 12px; margin-top: 2px; color: var(--kirmizi); }
 .dun-ceza { margin: 0 var(--kenar) 10px; font-size: 14px; color: var(--soluk); }
+
+/* ---- Şimdi satırı ---- */
+.simdi-satir { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 20px var(--kenar) 0; padding: 12px 0 14px; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
+.simdi-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.simdi-etiket { font-size: 13px; color: var(--soluk); }
+.simdi-etiket.suren { color: var(--kirmizi); font-weight: 500; }
+.simdi-baslik { font: 400 26px/1.15 var(--el); overflow-wrap: anywhere; }
+.simdi-alt { font-size: 13px; color: var(--soluk); }
+.simdi-alt:empty { display: none; }
+.simdi-dugme { flex: none; min-width: 88px; }
+
+/* ---- Plan yokken öneriler, bugünün özeti ---- */
+.oneri-cumle { margin: 14px var(--kenar) 6px; font-size: 14px; color: var(--soluk); }
+.oneri { margin: 0 var(--kenar); }
+.kisa-baglanti { display: flex; gap: 22px; margin: 6px var(--kenar) 0; }
+.baglanti { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.bugun-ozet { margin: 14px var(--kenar) 0; font-size: 14px; color: var(--soluk); }

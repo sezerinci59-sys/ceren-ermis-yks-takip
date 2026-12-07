@@ -7,7 +7,7 @@
 .ye-baslik-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .ye-baslik-satir h1 { font-size: 30px; }
 .ye-mod { flex-wrap: nowrap; gap: 0 16px; }
-.ye-mod button { min-height: 44px; padding: 6px 0; }
+.ye-mod button { padding: 0 4px; }
 
 .ye-bolum { padding: 18px var(--kenar) 0; }
 .ye-etiket { font-size: 13px; color: var(--soluk); margin: 22px 0 6px; }

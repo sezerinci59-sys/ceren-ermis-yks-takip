@@ -59,7 +59,7 @@
   display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center;
   font-size: 12px; color: var(--soluk);
 }
-.alt-menu a { text-decoration: none; padding: 10px 0; position: relative; }
+.alt-menu a { text-decoration: none; padding: 10px 0; position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .alt-menu a.aktif { color: var(--murekkep); font-weight: 500; }
 .alt-menu-cizgi { position: absolute; left: 50%; bottom: 4px; width: 18px; height: 2px; margin-left: -9px; background: var(--murekkep); }
 .alt-menu-ekle {
