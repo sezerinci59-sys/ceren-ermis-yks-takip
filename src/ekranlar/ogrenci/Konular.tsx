@@ -10,6 +10,7 @@ import { acikKonu, konuBittiGuncelleme, konuIlerleme, tekrarZamaniGeldi, useAyar
 import { aramaMetni, bugun, gunEkle, noktali } from '../../lib/tarih'
 import type { Calisma, Konu, KonuDurum, Sinav } from '../../lib/tipler'
 import '../../stiller/konular.css'
+import '../../stiller/videolar.css'
 
 export const DURUM_YAZI: Record<KonuDurum, string> = {
   baslanmadi: 'başlanmadı',
@@ -269,6 +270,7 @@ export default function Konular() {
   return (
     <div className="sayfa konu-sayfa">
       <header className="kareli konu-ust">
+        <Bas className="video-link" onClick={() => git('/videolar')}>videolar</Bas>
         <h1 className="baslik-el konu-baslik">Konular</h1>
         <div className="konu-sinav" role="group" aria-label="Sınav">
           {(['TYT', 'AYT'] as Sinav[]).map((s) => (

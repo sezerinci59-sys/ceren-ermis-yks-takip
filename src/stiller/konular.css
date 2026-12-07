@@ -2,6 +2,7 @@
 
 /* ---- Üst başlık ---- */
 .konu-ust {
+  position: relative;
   display: flex; justify-content: space-between; align-items: flex-end;
   padding: calc(env(safe-area-inset-top) + 28px) var(--kenar) 10px;
   border-bottom: 1px solid var(--cizgi);

@@ -11,7 +11,10 @@ import { acikKonu, useAyarlar } from '../../lib/hesap'
 import { bugun, goreceli, noktali } from '../../lib/tarih'
 import type { Ek, Kaynak, Konu, Yanlis } from '../../lib/tipler'
 import { bittiMi, DURUM_YAZI, konuyuBitir } from './Konular'
+import { VideoOynatici, VideoSatir } from '../../bilesenler/VideoOynatici'
+import { useVideoVeri, type VideoOge } from '../../lib/videolar'
 import '../../stiller/konular.css'
+import '../../stiller/videolar.css'
 
 const TIP_YAZI = { konu: 'konu', soru: 'soru', tekrar: 'tekrar', deneme: 'deneme' } as const
 
@@ -27,6 +30,7 @@ type Panel =
   | { t: 'yanlis'; y: Yanlis }
   | { t: 'kaynak'; ek: Ek }
   | { t: 'link' }
+  | { t: 'video'; video: VideoOge }
 
 function kaynaktanEk(r: Kaynak): Ek {
   const yerel = r.dosya_id.startsWith('yerel:')
@@ -75,7 +79,10 @@ export default function KonuDetay() {
   )
   const fotosuzlar = useMemo(() => yanlislar.filter((y) => !yanlisEkleri(y).some((e) => e.tip === 'foto')), [yanlislar])
 
-  const kaynaklar = useMemo(() => v.Kaynaklar.filter((r) => r.konu_id === id), [v.Kaynaklar, id])
+  // Koçun YouTube kaynakları "Konu anlatımı" bölümünde üstte görünür; burada tekrar gösterilmez
+  const kaynaklar = useMemo(() => v.Kaynaklar.filter((r) => r.konu_id === id && !(r.tip === 'youtube' && r.ekleyen === 'koc')), [v.Kaynaklar, id])
+  const { konu: videosu, yuklendi: videoYuklendi } = useVideoVeri()
+  const videolar = useMemo(() => videosu(id), [videosu, id])
   const notlar = useMemo(
     () => v.KocNotlari.filter((n) => n.hedef_tip === 'konu' && n.hedef === id).sort((a, b) => (a.tarih < b.tarih ? 1 : -1)),
     [v.KocNotlari, id],
@@ -156,6 +163,17 @@ export default function KonuDetay() {
         <div><b>{ozet.oran === null ? '-' : `%${ozet.oran}`}</b><small>doğruluk</small></div>
         <div><b className="kd-kucuk-sayi">{sureYaz(ozet.sure)}</b><small>süre</small></div>
       </div>
+
+      <div className="bolum"><h2>Konu anlatımı</h2><small>{videolar.length ? `${videolar.length} video` : ''}</small></div>
+      {videolar.length > 0 ? (
+        <ul className="cizgili vd-detay-liste kd-video-liste">
+          {videolar.map((x) => (
+            <li key={x.id}><VideoSatir video={x} onAc={() => setPanel({ t: 'video', video: x })} /></li>
+          ))}
+        </ul>
+      ) : videoYuklendi && (
+        <p className="kucuk" style={{ margin: '0 var(--kenar)' }}>Bu konu için video bulunamadı. Koçun ekleyebilir.</p>
+      )}
 
       <div className="bolum"><h2>Çalışma geçmişi</h2><small>{calismalar.length ? `${calismalar.length} kayıt` : ''}</small></div>
       {calismalar.length === 0 ? (
@@ -271,6 +289,10 @@ export default function KonuDetay() {
             </div>
           </div>
         )}
+      </AltPanel>
+
+      <AltPanel acik={panel?.t === 'video'} kapat={() => setPanel(null)} baslik={konu.konu}>
+        {gosterilen?.t === 'video' && <VideoOynatici video={gosterilen.video} konuId={konu.id} />}
       </AltPanel>
 
       <AltPanel acik={panel?.t === 'kaynak'} kapat={() => setPanel(null)} baslik={gosterilen?.t === 'kaynak' ? gosterilen.ek.ad || 'Kaynak' : 'Kaynak'}>

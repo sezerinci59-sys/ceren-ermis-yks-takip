@@ -21,6 +21,7 @@ const yukleyiciler = {
   Tanisma: () => import('./ekranlar/ogrenci/Tanisma'),
   OgrenciAyarlar: () => import('./ekranlar/ogrenci/OgrenciAyarlar'),
   Denemeler: () => import('./ekranlar/ogrenci/Denemeler'),
+  Videolar: () => import('./ekranlar/ogrenci/Videolar'),
 }
 const Konular = lazy(yukleyiciler.Konular)
 const KonuDetay = lazy(yukleyiciler.KonuDetay)
@@ -28,6 +29,7 @@ const YanlisEkle = lazy(yukleyiciler.YanlisEkle)
 const Sayac = lazy(yukleyiciler.Sayac)
 const Tanisma = lazy(yukleyiciler.Tanisma)
 const OgrenciAyarlar = lazy(yukleyiciler.OgrenciAyarlar)
+const Videolar = lazy(yukleyiciler.Videolar)
 
 if (typeof window !== 'undefined') {
   const onYukle = () => Object.values(yukleyiciler).forEach((f) => f().catch(() => {}))
@@ -84,6 +86,7 @@ function OgrenciKabuk() {
             <Route path="/denemeler" element={<Suspense fallback={null}><Denemeler /></Suspense>} />
             <Route path="/sayac" element={<Sayac />} />
             <Route path="/tanisma" element={<Tanisma />} />
+            <Route path="/videolar" element={<Videolar />} />
             <Route path="/ayarlar" element={<OgrenciAyarlar />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

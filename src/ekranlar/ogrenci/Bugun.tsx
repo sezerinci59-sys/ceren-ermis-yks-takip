@@ -10,6 +10,8 @@ import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
 import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, yanlisTekrarSonucu } from '../../lib/hesap'
 import { bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
+import { VideoOynatici } from '../../bilesenler/VideoOynatici'
+import { ilkIzlenmemis, useIzlenenler, useKonuVideolari } from '../../lib/videolar'
 import '../../stiller/bugun.css'
 
 /* ---------- Yardımcılar ---------- */
@@ -137,6 +139,7 @@ export default function Bugun() {
   return (
     <div className="sayfa bugun">
       <header className="ust kareli">
+        <Bas className="video-link" onClick={() => git('/videolar')}>videolar</Bas>
         <Bas className="ayar-link" onClick={() => git('/ayarlar')}>ayarlar</Bas>
         <div className="tarih">{uzunGun(bugunStr)}</div>
         <div className="geri-sayim">
@@ -329,6 +332,21 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
   const video = blok.tip === 'video'
   const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0, sure: video ? dkSure(blok) : 0 })
   const [not, setNot] = useState('')
+  // Panel açıldığındaki ilk izlenmemiş video; izleyince değişmesin diye bir kez seçilir
+  const videolar = useKonuVideolari(video ? blok.konu_id : '')
+  const izlenen = useIzlenenler()
+  const [videoId, setVideoId] = useState<string | null>(null)
+  const [izlendi, setIzlendi] = useState(false)
+  useEffect(() => {
+    if (videoId || videolar.length === 0) return
+    setVideoId((ilkIzlenmemis(videolar, izlenen) || videolar[0]).id)
+  }, [videolar, izlenen, videoId])
+  const secilen = videolar.find((x) => x.id === videoId)
+  const blokBitti = () => {
+    kaydet('Plan', { id: blok.id, durum: 'yapildi' })
+    kapat()
+    toast('Kaydedildi')
+  }
   const bilgi = [`${saatYaz(blok.baslangic_saati)}${blok.bitis_saati ? ` - ${saatYaz(blok.bitis_saati)}` : ''}`, dersAdi(konu), video ? (dkSure(blok) > 0 ? `${dkSure(blok)} dk` : '') : blok.hedef_soru > 0 ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
 
   const yaptim = () => {
@@ -370,6 +388,20 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
   return (
     <>
       <p className="kucuk panel-bilgi">{bilgi}</p>
+      {video && secilen && (
+        <div className="vd-blok">
+          <VideoOynatici video={secilen} konuId={blok.konu_id} planId={blok.id} izlendiSonra={() => setIzlendi(true)} />
+          {izlendi && blok.durum !== 'yapildi' && (
+            <div className="vd-blok-sor">
+              <p>Videoyu izledin. Bloğu da bitti sayalım mı?</p>
+              <div className="panel-dugmeler">
+                <Bas className="dugme sade" onClick={() => setIzlendi(false)}>Şimdi değil</Bas>
+                <Bas className="dugme dolu" onClick={blokBitti}>Bloğu bitti say</Bas>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       <ul className="cizgili islemler">
         <li><Bas className="islem" onClick={() => { kapat(); git(`/sayac?plan=${blok.id}`) }}><span className="el">Başla</span><span className="kucuk">sayaçla çalış</span></Bas></li>
         <li><Bas className="islem" onClick={() => setMod('yaptim')}><span className="el">Yaptım</span><span className="kucuk">{video ? 'süreyi gir' : 'soru sayılarını gir'}</span></Bas></li>
