@@ -15,7 +15,7 @@ var SEMA = {
   Calismalar: ['id', 'tarih', 'konu_id', 'plan_id', 'tip', 'sure_dk', 'cozulen', 'dogru', 'yanlis', 'bos', 'not'],
   Yanlislar: ['id', 'tarih', 'konu_id', 'kaynak', 'kaynak_adi', 'sebep', 'dosyalar', 'not', 'koc_yorumu', 'cozuldu', 'tekrar_asamasi', 'sonraki_tekrar'],
   Denemeler: ['id', 'tarih', 'tur', 'yayin', 'dersler', 'toplam_net', 'sure_dk', 'yanlis_konular', 'not'],
-  Plan: ['id', 'tarih', 'baslangic_saati', 'bitis_saati', 'konu_id', 'serbest_gorev', 'tip', 'hedef_soru', 'durum', 'yayinlandi', 'sira'],
+  Plan: ['id', 'tarih', 'baslangic_saati', 'bitis_saati', 'konu_id', 'serbest_gorev', 'tip', 'hedef_soru', 'durum', 'yayinlandi', 'sira', 'yayin_tarihi'],
   Kaynaklar: ['id', 'konu_id', 'tip', 'dosya_id', 'url', 'baslik', 'ekleyen', 'tarih'],
   KocNotlari: ['id', 'tarih', 'hedef_tip', 'hedef', 'metin', 'okundu_tarihi'],
   Hedefler: ['id', 'sinav', 'ders', 'hedef_net', 'bolum_net'],

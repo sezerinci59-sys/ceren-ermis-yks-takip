@@ -10,7 +10,7 @@ export const SEMA: Record<Sekme, Record<string, Tur>> = {
   Calismalar: { id: 's', tarih: 's', konu_id: 's', plan_id: 's', tip: 's', sure_dk: 'n', cozulen: 'n', dogru: 'n', yanlis: 'n', bos: 'n', not: 's' },
   Yanlislar: { id: 's', tarih: 's', konu_id: 's', kaynak: 's', kaynak_adi: 's', sebep: 's', dosyalar: 'j', not: 's', koc_yorumu: 's', cozuldu: 'b', tekrar_asamasi: 'n', sonraki_tekrar: 's' },
   Denemeler: { id: 's', tarih: 's', tur: 's', yayin: 's', dersler: 'j', toplam_net: 'n', sure_dk: 'n', yanlis_konular: 'j', not: 's' },
-  Plan: { id: 's', tarih: 's', baslangic_saati: 's', bitis_saati: 's', konu_id: 's', serbest_gorev: 's', tip: 's', hedef_soru: 'n', durum: 's', yayinlandi: 'b', sira: 'n' },
+  Plan: { id: 's', tarih: 's', baslangic_saati: 's', bitis_saati: 's', konu_id: 's', serbest_gorev: 's', tip: 's', hedef_soru: 'n', durum: 's', yayinlandi: 'b', sira: 'n', yayin_tarihi: 's' },
   Kaynaklar: { id: 's', konu_id: 's', tip: 's', dosya_id: 's', url: 's', baslik: 's', ekleyen: 's', tarih: 's' },
   KocNotlari: { id: 's', tarih: 's', hedef_tip: 's', hedef: 's', metin: 's', okundu_tarihi: 's' },
   Hedefler: { id: 's', sinav: 's', ders: 's', hedef_net: 'n', bolum_net: 'n' },

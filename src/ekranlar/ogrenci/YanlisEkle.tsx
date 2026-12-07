@@ -10,7 +10,7 @@ import { acikKonu, net, netYaz, useAyarlar, yanlisIlkTekrar } from '../../lib/he
 import { dosyaKuyrugaEkle, kaydet, titret, useDurum, useVeri, yeniId } from '../../lib/depo'
 import { kucult } from '../../lib/gorsel'
 import { aramaMetni, bugun } from '../../lib/tarih'
-import type { DosyaTip, Ek, Konu, YanlisKaynak, YanlisSebep } from '../../lib/tipler'
+import type { DosyaTip, Ek, Konu, PlanBlok, YanlisKaynak, YanlisSebep } from '../../lib/tipler'
 import '../../stiller/yanlis.css'
 
 const MOD_ANAHTAR = 'yks-yanlis-mod'
@@ -47,6 +47,19 @@ function uzantiDegistir(ad: string, tur: string) {
   return ad.replace(/\.[^.]+$/, '') + '.' + uz
 }
 
+/** Bugünün yayınlanmış bloklarından şu an süren ya da en son biten (60 dk içinde) bloğun konusu */
+function simdikiBlokKonusu(plan: PlanBlok[]): string {
+  const simdi = new Date()
+  const dk = simdi.getHours() * 60 + simdi.getMinutes()
+  const sa = (x: string) => { const [h, m] = x.split(':').map(Number); return h * 60 + (m || 0) }
+  const gun = bugun()
+  const adaylar = plan
+    .filter((b) => b.tarih === gun && b.yayinlandi && b.konu_id && b.durum !== 'atlandi' && b.tip !== 'deneme' && b.tip !== 'analiz')
+    .filter((b) => sa(b.baslangic_saati) <= dk + 5 && dk <= sa(b.bitis_saati) + 60)
+    .sort((x, y) => sa(y.baslangic_saati) - sa(x.baslangic_saati))
+  return adaylar[0]?.konu_id ?? ''
+}
+
 export default function YanlisEkle() {
   const git = useNavigate()
   const v = useVeri()
@@ -54,7 +67,8 @@ export default function YanlisEkle() {
   const { yuklemeler } = useDurum()
 
   const [mod, setMod] = useState<Mod>(modOku)
-  const [konuId, setKonuId] = useState('')
+  // Şu an (ya da son bir saat içinde) çalışılan plan bloğunun konusu varsayılan gelir: en sık işlemde bir dokunuş az
+  const [konuId, setKonuId] = useState(() => simdikiBlokKonusu(v.Plan))
   const [arama, setArama] = useState('')
 
   // Hızlı mod

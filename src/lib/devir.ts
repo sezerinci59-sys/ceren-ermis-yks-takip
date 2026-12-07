@@ -1,7 +1,10 @@
 // Gün sonu muhasebesi: yayınlanmış plandan yapılmayan bloklar
 //  - ceza puanı yazar (yapılmayan her saat için ayarlardaki puan)
-//  - "bekliyor" kalanları ertesi güne aktarır (geçmişte birden çok gün kaldıysa bugüne)
+//  - "bekliyor" kalanları ertesi güne aktarır (geçmişte birden çok gün kaldıysa bugüne; sığmazsa sonraki boş güne)
 // Kimlikler sabit (ceza: z-<plan id>, aktarılan: <plan id>-d) olduğu için iki cihaz aynı anda çalıştırsa da çift kayıt olmaz.
+//
+// Haksız ceza olmasın diye: kendi gününden SONRA yayınlanan blok (öğrenci o gün hiç görmedi) ceza almaz ve aktarılmaz;
+// sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
 import { bugun, gunEkle } from './tarih'
@@ -10,6 +13,7 @@ import type { Degisiklik, PlanBlok, Veri } from './tipler'
 const dk = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + (m || 0) }
 const saat = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`
 const sure = (b: PlanBlok) => Math.max(0, dk(b.bitis_saati) - dk(b.baslangic_saati))
+const GUN_SONU = 24 * 60 - 1
 
 export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
   const a = ayarlarOku(v)
@@ -18,14 +22,23 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
   const degisiklikler: Degisiklik[] = []
   // Bu turda eklenen blokları da hesaba kat (aynı güne birden çok aktarma üst üste binmesin)
   const ekGunBloklari = new Map<string, PlanBlok[]>()
+  const geceBas = a.gece_blok?.acik ? dk(a.gece_blok.baslangic) : 24 * 60
 
-  const gecmis = v.Plan.filter((p) => p.yayinlandi && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'kaydirildi'))
+  const gecmis = v.Plan
+    .filter((p) => p.yayinlandi && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'kaydirildi'))
+    .sort((x, y) => (x.tarih + x.baslangic_saati).localeCompare(y.tarih + y.baslangic_saati))
+
   for (const p of gecmis) {
+    // Kendi gününden sonra yayınlandıysa öğrenci o gün görmedi: ceza yok, aktarma yok
+    if (p.yayin_tarihi && p.yayin_tarihi > p.tarih) {
+      if (p.durum === 'bekliyor') degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
+      continue
+    }
     const dakika = sure(p)
     // 1) Ceza: hem unutulan hem kaydırılan bloklar için (günlük hedef tamamlanmadı)
     const cezaId = `z-${p.id}`
     if (!cezaVar.has(cezaId) && dakika > 0 && a.ceza_puan_saat > 0) {
-      const puan = Math.round((dakika / 60) * a.ceza_puan_saat * 2) / 2
+      const puan = Math.round((dakika / 60) * a.ceza_puan_saat * 10) / 10
       degisiklikler.push({
         tip: 'kaydet', sekme: 'Cezalar',
         satir: { id: cezaId, tarih: p.tarih, plan_id: p.id, dk: dakika, puan, aciklama: p.durum === 'kaydirildi' ? 'kaydırıldı' : 'yapılmadı' },
@@ -39,10 +52,17 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
     if (!a.devir_acik) continue
     const yeniId = `${p.id}-d`
     if (planIdler.has(yeniId)) continue
-    const hedefGun = gunEkle(p.tarih, 1) < gun ? gun : gunEkle(p.tarih, 1)
-    const oGun = [...v.Plan.filter((x) => x.tarih === hedefGun && x.durum !== 'atlandi'), ...(ekGunBloklari.get(hedefGun) || [])]
-    const { bas, bit } = yerBul(oGun, dakika, a.gece_blok?.acik ? dk(a.gece_blok.baslangic) : 24 * 60)
-    const kopya: PlanBlok = { ...p, id: yeniId, tarih: hedefGun, baslangic_saati: saat(bas), bitis_saati: saat(bit), durum: 'bekliyor', yayinlandi: true }
+    const ilkGun = gunEkle(p.tarih, 1) < gun ? gun : gunEkle(p.tarih, 1)
+    // Sığan ilk güne koy (en fazla 7 gün ileri); hiçbirine sığmazsa ilk güne sığdığı kadar
+    let hedefGun = ilkGun
+    let yer: { bas: number; bit: number } | null = null
+    for (let i = 0; i < 7 && !yer; i++) {
+      const t = gunEkle(ilkGun, i)
+      yer = yerBul(gunBloklari(v, ekGunBloklari, t), dakika, geceBas)
+      if (yer) hedefGun = t
+    }
+    if (!yer) yer = { bas: 17 * 60, bit: Math.min(GUN_SONU, 17 * 60 + dakika) }
+    const kopya: PlanBlok = { ...p, id: yeniId, tarih: hedefGun, baslangic_saati: saat(yer.bas), bitis_saati: saat(yer.bit), durum: 'bekliyor', yayinlandi: true, yayin_tarihi: gun }
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: kopya as unknown as Record<string, unknown> })
     planIdler.add(yeniId)
     ekGunBloklari.set(hedefGun, [...(ekGunBloklari.get(hedefGun) || []), kopya])
@@ -50,17 +70,22 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
   return degisiklikler
 }
 
+function gunBloklari(v: Veri, ek: Map<string, PlanBlok[]>, t: string): PlanBlok[] {
+  return [...v.Plan.filter((x) => x.tarih === t && x.durum !== 'atlandi' && x.durum !== 'kaydirildi'), ...(ek.get(t) || [])]
+}
+
 /**
- * Aktarılan bloğa yer: günün gündüz bloklarının bittiği saatten sonra, gece bloğundan önce.
- * Sığmazsa gece bloğundan sonraya (en geç 23:59) konur. Hiç blok yoksa 17:00.
+ * Aktarılan bloğa yer: gündüz bloklarının bittiği saatten 10 dk sonra, gece bloğundan önce.
+ * Gece bloğundan önce sığmazsa gece bloğundan sonra. Gün sonuna (23.59) sığmazsa null (sonraki güne geçilir).
+ * Hiç blok yoksa 17.00.
  */
-function yerBul(gunBloklari: PlanBlok[], dakika: number, geceBas: number): { bas: number; bit: number } {
-  const gunduz = gunBloklari.filter((b) => b.tip !== 'video' || b.id.endsWith('-d'))
+function yerBul(gunun: PlanBlok[], dakika: number, geceBas: number): { bas: number; bit: number } | null {
+  const gunduz = gunun.filter((b) => b.tip !== 'video' || b.id.endsWith('-d'))
+  const geceBloklari = gunun.filter((b) => b.tip === 'video' && !b.id.endsWith('-d'))
   let bas = gunduz.length ? Math.max(...gunduz.map((b) => dk(b.bitis_saati))) + 10 : 17 * 60
-  if (bas + dakika > geceBas) {
-    const geceBit = Math.max(geceBas, ...gunBloklari.filter((b) => b.tip === 'video').map((b) => dk(b.bitis_saati)))
-    bas = Math.max(bas, geceBit)
+  if (bas + dakika > geceBas && geceBloklari.length) {
+    bas = Math.max(bas, ...geceBloklari.map((b) => dk(b.bitis_saati)))
   }
-  bas = Math.min(bas, 24 * 60 - 1 - Math.min(dakika, 60))
-  return { bas, bit: Math.min(24 * 60 - 1, bas + dakika) }
+  if (bas + dakika > GUN_SONU) return null
+  return { bas, bit: bas + dakika }
 }

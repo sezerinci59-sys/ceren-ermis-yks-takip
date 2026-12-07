@@ -90,7 +90,7 @@ export default function PlanDuzenleyici() {
     const bit = Math.min(bas + a.odak_dk, SON_DK)
     setPanel({
       yeni: true,
-      blok: { id: yeniId('p'), tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: '', serbest_gorev: '', tip: 'soru', hedef_soru: 40, durum: 'bekliyor', yayinlandi: false, sira: 0 },
+      blok: { id: yeniId('p'), tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: '', serbest_gorev: '', tip: 'soru', hedef_soru: 40, durum: 'bekliyor', yayinlandi: false, yayin_tarihi: '', sira: 0 },
     })
   }, [a.odak_dk])
   const panelKapat = useCallback(() => setPanel(null), [])
@@ -121,7 +121,7 @@ export default function PlanDuzenleyici() {
   }
   const yayinla = () => {
     if (!taslaklar.length) return
-    coklu(taslaklar.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true } })))
+    coklu(taslaklar.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true, yayin_tarihi: bugun() } })))
     toast(`${taslaklar.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
   }
   const taslagiSil = () => {

@@ -8,7 +8,7 @@
 // Sonuç taslaktır (yayinlandi: false); koç düzenleyip yayınlar.
 
 import { acikKonu, type Ayarlar, type OncelikDetay } from './hesap'
-import { gunEkle, gunFarki } from './tarih'
+import { bugun, gunEkle, gunFarki } from './tarih'
 import type { Konu, PlanBlok, PlanTip, Veri } from './tipler'
 
 const ZOR_DERSLER = new Set(['Matematik', 'Geometri', 'AYT Matematik', 'AYT Geometri', 'Fizik', 'Kimya', 'AYT Fizik', 'AYT Kimya'])
@@ -23,6 +23,7 @@ const saat = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${St
 export interface PlanSecenek {
   haftaBasi: string // pazartesi, yyyy-aa-gg
   tytAytOrani?: number // 0..1, TYT bloklarının payı (varsayılan sınava kalan süreye göre)
+  bugun?: string // test için; verilmezse bugünün tarihi
 }
 
 interface Aralik { bas: number; bit: number }
@@ -87,7 +88,7 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
     bloklar.push({
       id: `p${tarih.replace(/-/g, '')}${String(++sira).padStart(3, '0')}${Math.random().toString(36).slice(2, 5)}`,
       tarih, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: k?.id || '', serbest_gorev: serbest,
-      tip, hedef_soru: k?.id === paragraf?.id ? 25 : hedef, durum: 'bekliyor', yayinlandi: false, sira,
+      tip, hedef_soru: k?.id === paragraf?.id ? 25 : hedef, durum: 'bekliyor', yayinlandi: false, yayin_tarihi: '', sira,
     })
   }
   const konuTipi = (k: Konu): PlanTip => (k.durum === 'baslanmadi' ? 'konu' : 'soru')
@@ -103,8 +104,10 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
   const tekrarlar = acik.filter((k) => k.sonraki_tekrar && k.sonraki_tekrar <= gunEkle(s.haftaBasi, 6))
     .sort((x, y) => x.sonraki_tekrar.localeCompare(y.sonraki_tekrar))
 
+  const ilkGun = s.bugun ?? bugun()
   for (let gunNo = 0; gunNo < 7; gunNo++) {
     const tarih = gunEkle(s.haftaBasi, gunNo)
+    if (tarih < ilkGun) continue // geçmiş günlere plan yazılmaz (yayınlanınca haksız ceza doğar)
     const araliklar = gunAraliklari(a, gunNo)
     bugunKullanilan.clear()
     if (!araliklar.length) continue
@@ -164,6 +167,7 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
     for (let gunNo = 0; gunNo < 7; gunNo++) {
       if (!a.calisma_saatleri[gunNo]?.acik) continue
       const tarih = gunEkle(s.haftaBasi, gunNo)
+      if (tarih < ilkGun) continue
       const gunun = bloklar.filter((b) => b.tarih === tarih)
       const tekrarli = new Set(bloklar.filter((b) => b.tip === 'tekrar' || b.tip === 'video').map((b) => b.konu_id))
       const tekrar = tekrarlar.find((k) => k.sonraki_tekrar <= tarih && !tekrarli.has(k.id))

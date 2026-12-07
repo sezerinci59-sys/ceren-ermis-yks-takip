@@ -105,6 +105,8 @@ export interface PlanBlok {
   hedef_soru: number
   durum: PlanDurum
   yayinlandi: boolean // koç yayınlamadan öğrenci görmez
+  /** Yayınlandığı gün (yyyy-aa-gg). Kendi gününden sonra yayınlanan blok ceza almaz. */
+  yayin_tarihi: string
   sira: number
 }
 
