@@ -9,7 +9,6 @@ import { toast } from 'sonner'
 import { cikisIstek, girisIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
-import konuListesi from '../veri/konular.json'
 
 /* ---------- Tipler ---------- */
 
@@ -170,7 +169,12 @@ function oturumHatasiMi(e: unknown): boolean {
 }
 
 /** İlk açılışta konu listesini tabloya yazar. Kimlikler sabittir; iki cihaz aynı anda yazsa bile çift kayıt olmaz. */
-function konulariTohumla() {
+let tohumlaniyor = false
+async function konulariTohumla() {
+  if (tohumlaniyor) return
+  tohumlaniyor = true
+  // Konu listesi sadece ilk kurulumda gerekir; ana pakete girmesin diye ayrı yüklenir
+  const konuListesi = (await import('../veri/konular.json')).default
   type HamKonu = { sinav: string; ders: string; konu: string; sira: number; ortalama_soru: number | null; varsayilan_kapali: boolean }
   const satirlar = (konuListesi as HamKonu[]).map((k, i) => ({
     id: `k${String(i + 1).padStart(3, '0')}`,
