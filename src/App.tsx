@@ -4,18 +4,36 @@ import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'reac
 import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
 import Giris from './ekranlar/Giris'
 import Bugun from './ekranlar/ogrenci/Bugun'
-import KonuDetay from './ekranlar/ogrenci/KonuDetay'
-import Konular from './ekranlar/ogrenci/Konular'
-import OgrenciAyarlar from './ekranlar/ogrenci/OgrenciAyarlar'
-import Sayac from './ekranlar/ogrenci/Sayac'
-import Tanisma from './ekranlar/ogrenci/Tanisma'
-import YanlisEkle from './ekranlar/ogrenci/YanlisEkle'
 import { useDurum } from './lib/depo'
 import { useAyarlar } from './lib/hesap'
 
 // Koç paneli ve grafikler ayrı dosyada; telefonda ilk açılış hafif kalsın
 const KocKabuk = lazy(() => import('./ekranlar/koc/KocKabuk'))
 const Denemeler = lazy(() => import('./ekranlar/ogrenci/Denemeler'))
+
+// Bugün dışındaki öğrenci ekranları ayrı dosyalarda: telefonda ilk açılış hızlı olsun.
+// Açılıştan sonra boşta kalınca hepsi arka planda yüklenir; sekme geçişinde bekleme olmaz.
+const yukleyiciler = {
+  Konular: () => import('./ekranlar/ogrenci/Konular'),
+  KonuDetay: () => import('./ekranlar/ogrenci/KonuDetay'),
+  YanlisEkle: () => import('./ekranlar/ogrenci/YanlisEkle'),
+  Sayac: () => import('./ekranlar/ogrenci/Sayac'),
+  Tanisma: () => import('./ekranlar/ogrenci/Tanisma'),
+  OgrenciAyarlar: () => import('./ekranlar/ogrenci/OgrenciAyarlar'),
+  Denemeler: () => import('./ekranlar/ogrenci/Denemeler'),
+}
+const Konular = lazy(yukleyiciler.Konular)
+const KonuDetay = lazy(yukleyiciler.KonuDetay)
+const YanlisEkle = lazy(yukleyiciler.YanlisEkle)
+const Sayac = lazy(yukleyiciler.Sayac)
+const Tanisma = lazy(yukleyiciler.Tanisma)
+const OgrenciAyarlar = lazy(yukleyiciler.OgrenciAyarlar)
+
+if (typeof window !== 'undefined') {
+  const onYukle = () => Object.values(yukleyiciler).forEach((f) => f().catch(() => {}))
+  const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback
+  window.addEventListener('load', () => (ric ? ric(onYukle, { timeout: 3000 }) : setTimeout(onYukle, 1500)))
+}
 
 export default function App() {
   const d = useDurum()
@@ -57,6 +75,7 @@ function OgrenciKabuk() {
           exit={{ opacity: 0 }}
           transition={{ ...YAY, opacity: { duration: 0.15 } }}
         >
+          <Suspense fallback={null}>
           <Routes location={konum}>
             <Route path="/" element={<Bugun />} />
             <Route path="/konular" element={<Konular />} />
@@ -68,6 +87,7 @@ function OgrenciKabuk() {
             <Route path="/ayarlar" element={<OgrenciAyarlar />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       {anahtar !== 'sayac' && anahtar !== 'tanisma' && <AltMenu />}
