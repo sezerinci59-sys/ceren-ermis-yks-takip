@@ -88,3 +88,18 @@
 .dn-form-toplam { display: flex; flex-direction: column; }
 .dn-toplam-sayi { font-size: 44px; line-height: 1; }
 .dn-kaydet { min-width: 140px; min-height: 50px; }
+
+/* Deneme analizi */
+.dn-an-bolum { margin: 18px 0 8px; }
+.dn-analiz > .dn-an-bolum:first-child { margin-top: 8px; }
+.dn-an-fark { font-weight: 500; font-size: 16px; margin-left: auto; }
+.dn-an-fark.dus, .dn-an-d.dus { color: var(--kirmizi); }
+.dn-an-alt { margin: 0 0 10px; }
+.dn-an-dersler li { display: grid; grid-template-columns: 1fr 56px 74px; align-items: center; min-height: 40px; text-align: right; }
+.dn-an-dersler li > :first-child { text-align: left; }
+.dn-an-dersler b { font-weight: 500; }
+.dn-an-d { font-size: 14px; color: var(--soluk); }
+.dn-an-bos { margin: 10px 0 0; }
+.dn-an-konular li { min-height: 52px; }
+.dn-an-konu { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; min-height: 52px; padding: 6px 0; text-align: left; }
+.dn-an-konu-ad { font-size: 15.5px; }

@@ -7,6 +7,8 @@ import { Bas } from '../../bilesenler/ortak'
 import { kaydet, useVeri } from '../../lib/depo'
 import { DENEME_DERSLERI, denemeNet, dersNet, netYaz } from '../../lib/hesap'
 import { noktali } from '../../lib/tarih'
+import { eskidenYeniye, zayifDersler } from '../../lib/denemeAnaliz'
+import { DenemeAnaliz } from '../ogrenci/Denemeler'
 import type { Deneme, Hedef, Sinav } from '../../lib/tipler'
 import '../../stiller/koc-sayfalar.css'
 
@@ -218,6 +220,38 @@ function HedefTablo({ tur, denemeler, hedefler }: { tur: Sinav; denemeler: Denem
   )
 }
 
+/* ---------- Özet satırı ve deneme listesi ---------- */
+
+function Ozet({ denemeler, hedefler }: { denemeler: Deneme[]; hedefler: Hedef[] }) {
+  const ort = son3Ort(denemeler, 'Toplam')
+  const z = useMemo(() => zayifDersler(denemeler, hedefler), [denemeler, hedefler])
+  if (ort === null) return null
+  const n = Math.min(3, denemeler.length)
+  return (
+    <p className="ks-dh-ozet">
+      <span>Son {n === 3 ? '3 deneme' : `${n} deneme`} ortalaması <b>{netYaz(ort)} net</b></span>
+      {z.oranla.length > 0 && <span>, en zayıf {z.oranla.length === 1 ? 'ders' : `${z.oranla.length} ders`}: <b>{z.oranla.map((x) => x.ders).join(', ')}</b></span>}
+    </p>
+  )
+}
+
+function DenemeListe({ denemeler, secili, sec }: { denemeler: Deneme[]; secili: string; sec: (d: Deneme) => void }) {
+  const liste = [...eskidenYeniye(denemeler)].reverse()
+  if (liste.length === 0) return null
+  return (
+    <ul className="cizgili ks-dh-liste">
+      {liste.map((d) => (
+        <li key={d.id} className={secili === d.id ? 'secili' : ''}>
+          <span className="ks-dh-tarih">{noktali(d.tarih)}</span>
+          <span className="ks-dh-yayin">{d.yayin || 'yayın yok'}</span>
+          <b className="ks-dh-net">{netYaz(denemeNet(d))}</b>
+          <Bas className="ks-dh-analiz" aria-pressed={secili === d.id} aria-label={`${noktali(d.tarih)} denemesinin analizi`} onClick={() => sec(d)}>analiz</Bas>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /* ---------- Ekran ---------- */
 
 export default function DenemeHedef() {
@@ -227,6 +261,11 @@ export default function DenemeHedef() {
     if (!r) return ''
     try { return String(JSON.parse(r.deger) ?? '') } catch { return r.deger }
   }, [v.Ayarlar])
+  const [analizId, setAnalizId] = useState('')
+  const analizDeneme = useMemo(() => v.Denemeler.find((d) => d.id === analizId) || null, [v.Denemeler, analizId])
+  useEffect(() => {
+    if (analizId && window.innerWidth < 1100) document.querySelector('.ks-dh-yan')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [analizId])
   const [bolum, setBolum] = useState(kayitli)
   useEffect(() => setBolum(kayitli), [kayitli])
   const bolumKaydet = () => {
@@ -253,6 +292,7 @@ export default function DenemeHedef() {
         <a className="baglanti" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noreferrer">YÖK Atlas'ı aç</a>
       </p>
 
+      <div className={`ks-dh-yerlesim ${analizDeneme ? 'analizli' : ''}`}>
       <div className="ks-iki">
         {(['TYT', 'AYT'] as Sinav[]).map((tur) => {
           const denemeler = v.Denemeler.filter((d) => d.tur === tur)
@@ -260,12 +300,21 @@ export default function DenemeHedef() {
           return (
             <section key={tur}>
               <div className="bolum"><h2>{tur} net gelişimi</h2><small>{denemeler.length} deneme</small></div>
+              <Ozet denemeler={denemeler} hedefler={hedefler} />
               <Grafik tur={tur} denemeler={denemeler} hedefler={hedefler} />
+              <DenemeListe denemeler={denemeler} secili={analizId} sec={(d) => setAnalizId(d.id === analizId ? '' : d.id)} />
               <div className="bolum" style={{ marginTop: 22 }}><h2>{tur} hedefe kalan</h2><small>son 3 denemenin ortalaması</small></div>
               <HedefTablo tur={tur} denemeler={denemeler} hedefler={hedefler} />
             </section>
           )
         })}
+      </div>
+      {analizDeneme && (
+        <aside className="ks-dh-yan" aria-label="Deneme analizi">
+          <Bas className="ks-dh-kapat" onClick={() => setAnalizId('')}>kapat</Bas>
+          <DenemeAnaliz d={analizDeneme} />
+        </aside>
+      )}
       </div>
     </div>
   )

@@ -4,21 +4,15 @@ import { useMemo, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { toast } from 'sonner'
 import { AltPanel, Bas } from '../../bilesenler/ortak'
-import { acikKonu, DENEME_DERSLERI, dersNet, denemeNet, net, netYaz, useAyarlar } from '../../lib/hesap'
+import { acikKonu, DENEME_DERSLERI, dersNet, denemeNet, net, netYaz, useAyarlar, useOncelik } from '../../lib/hesap'
+import { bosCumlesi, denemeKarsilastir, denemeKonuOnerisi, farkYaz, konuDersleri, zayifDersler } from '../../lib/denemeAnaliz'
+import { useNavigate } from 'react-router-dom'
 import { kaydet, sil, yeniId, useVeri } from '../../lib/depo'
 import { bugun, noktali } from '../../lib/tarih'
 import type { Deneme, DersSonuc, Sinav } from '../../lib/tipler'
 import '../../stiller/denemeler.css'
 
 const TURLER: Sinav[] = ['TYT', 'AYT']
-
-/** Deneme dersi hangi konu derslerinden oluşur */
-function konuDersleri(tur: Sinav, ders: string): string[] {
-  if (tur === 'TYT' && ders === 'Matematik') return ['Matematik', 'Geometri']
-  if (tur === 'AYT' && ders === 'Matematik') return ['AYT Matematik', 'AYT Geometri']
-  if (tur === 'AYT' && ders === 'Edebiyat') return ['Türk Dili ve Edebiyatı']
-  return [ders]
-}
 
 /* Soluk mürekkep tonları; tek ders seçilince kırmızı kalem */
 const TONLAR = ['#5b6478', '#8a7b5c', '#52706a', '#8d6a76', '#6a7d94', '#8b8450', '#625e82', '#80615a', '#4f6f80']
@@ -236,8 +230,83 @@ export default function Denemeler() {
       </AltPanel>
 
       <AltPanel acik={ekleAcik} kapat={() => setEkleAcik(false)} baslik="Deneme ekle">
-        <DenemeForm baslangicTur={tur} bitti={(t) => { setEkleAcik(false); setTur(t) }} />
+        <DenemeForm baslangicTur={tur} bitti={(t, yeni) => { setEkleAcik(false); setTur(t); ayrintiGoster(yeni) }} />
       </AltPanel>
+    </div>
+  )
+}
+
+/* ---------- Deneme analizi (öğrenci ayrıntı paneli ve koç ekranı) ---------- */
+
+export function DenemeAnaliz({ d, git, onEk = '' }: { d: Deneme; git?: (konuId: string) => void; onEk?: string }) {
+  const v = useVeri()
+  const ayarlar = useAyarlar()
+  const oncelik = useOncelik()
+
+  const k = useMemo(() => denemeKarsilastir(d, v.Denemeler), [d, v.Denemeler])
+  const oneri = useMemo(() => {
+    const buKadar = v.Denemeler.filter((x) => x.tur === d.tur && x.tarih <= d.tarih && x.id !== d.id).concat(d)
+    const zayif = zayifDersler(buKadar, v.Hedefler).oranla.map((x) => x.ders)
+    return denemeKonuOnerisi(d, v.Konular, oncelik, zayif, (kn) => acikKonu(kn, ayarlar))
+  }, [d, v.Denemeler, v.Hedefler, v.Konular, oncelik, ayarlar])
+
+  const fark = (f: number | null) => (f === null ? null : f)
+  const bos = bosCumlesi(k.bosFark)
+
+  return (
+    <div className={`dn-analiz ${onEk}`}>
+      <div className="bolum dn-an-bolum"><h2>Bu deneme</h2></div>
+      <div className="dn-ayrinti-toplam">
+        <span className="el">{netYaz(k.net)}</span>
+        <span className="kucuk">toplam net</span>
+        {fark(k.toplamFark) !== null && (
+          <span className={`dn-an-fark ${k.toplamFark! < 0 ? 'dus' : ''}`}>
+            {k.toplamFark === 0 ? 'önceki denemeyle aynı' : `${farkYaz(k.toplamFark!)} net`}
+          </span>
+        )}
+      </div>
+      {k.onceki ? (
+        <p className="kucuk dn-an-alt">
+          Önceki deneme {noktali(k.onceki.tarih)}, {netYaz(denemeNet(k.onceki))} net.
+          {k.ortFark !== null && k.ortFark !== k.toplamFark && ` Son denemelerin ortalamasına göre ${k.ortFark === 0 ? 'aynı' : `${farkYaz(k.ortFark)} net`}.`}
+        </p>
+      ) : (
+        <p className="kucuk dn-an-alt">Bu ilk {d.tur} denemen, karşılaştıracak önceki yok.</p>
+      )}
+
+      <ul className="cizgili dn-an-dersler">
+        {k.dersler.map((x) => (
+          <li key={x.ders}>
+            <span>{x.ders}</span>
+            <b>{netYaz(x.net)}</b>
+            <span className={`dn-an-d ${x.fark !== null && x.fark < 0 ? 'dus' : ''}`}>
+              {x.fark === null ? '' : x.fark === 0 ? 'aynı' : farkYaz(x.fark)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {bos && <p className="dn-an-bos">{bos}{k.bosFark !== 0 ? `, şimdi ${k.bos} boş var` : ''}.</p>}
+
+      {oneri.length > 0 && (
+        <>
+          <div className="bolum dn-an-bolum"><h2>Şunlara çalış</h2><small>{oneri.length} konu</small></div>
+          <ul className="cizgili dn-an-konular">
+            {oneri.map(({ konu, neden, adet }) => {
+              const icerik = (
+                <>
+                  <span className="dn-an-konu-ad">{konu.konu}</span>
+                  <span className="kucuk">{neden === 'yanlis' ? (adet > 1 ? `denemede ${adet} yanlış` : 'denemede yanlış') : `${konu.ders.replace('AYT ', '')}, zayıf ders`}</span>
+                </>
+              )
+              return (
+                <li key={konu.id}>
+                  {git ? <Bas className="dn-an-konu" onClick={() => git(konu.id)}>{icerik}</Bas> : <div className="dn-an-konu">{icerik}</div>}
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
     </div>
   )
 }
@@ -247,6 +316,7 @@ export default function Denemeler() {
 function Ayrinti({ d, kapat }: { d: Deneme; kapat: () => void }) {
   const v = useVeri()
   const [onay, setOnay] = useState(false)
+  const git = useNavigate()
 
   const konular = useMemo(() => {
     const say = new Map<string, number>()
@@ -264,8 +334,9 @@ function Ayrinti({ d, kapat }: { d: Deneme; kapat: () => void }) {
   return (
     <div className="dn-ayrinti">
       <p className="kucuk">{noktali(d.tarih)}{d.yayin ? `, ${d.yayin}` : ''}{d.sure_dk ? `, ${d.sure_dk} dk` : ''}</p>
-      <div className="dn-ayrinti-toplam"><span className="el">{netYaz(d.toplam_net)}</span><span className="kucuk">toplam net</span></div>
+      <DenemeAnaliz d={d} git={(id) => { kapat(); git(`/konular/${id}`) }} />
 
+      <div className="bolum dn-an-bolum"><h2>Doğru, yanlış, boş</h2></div>
       <ul className="cizgili dn-tablo">
         <li className="dn-tablo-baslik kucuk" aria-hidden>
           <span>Ders</span><span>D</span><span>Y</span><span>B</span><span>Net</span>
@@ -311,7 +382,7 @@ interface Satir { d: string; y: string; b?: string }
 
 const sayi = (s: string | undefined) => (s ? Number(s) || 0 : 0)
 
-function DenemeForm({ baslangicTur, bitti }: { baslangicTur: Sinav; bitti: (t: Sinav) => void }) {
+function DenemeForm({ baslangicTur, bitti }: { baslangicTur: Sinav; bitti: (t: Sinav, d: Deneme) => void }) {
   const v = useVeri()
   const ayarlar = useAyarlar()
   const [tur, setTur] = useState<Sinav>(baslangicTur)
@@ -388,10 +459,11 @@ function DenemeForm({ baslangicTur, bitti }: { baslangicTur: Sinav; bitti: (t: S
     const dersSonuclari: DersSonuc[] = sonuclar.map(({ ders, dogru, yanlis, bos }) => ({ ders, dogru, yanlis, bos }))
     const sureDk = sayi(sure)
     const yanlisKonular = Object.entries(secilenKonu).flatMap(([k, n]) => Array<string>(n).fill(k))
-    kaydet('Denemeler', {
+    const yeni: Deneme = {
       id, tarih, tur, yayin: yayin.trim(), dersler: dersSonuclari, toplam_net: toplamNet,
       sure_dk: sureDk, yanlis_konular: yanlisKonular, not: not.trim(),
-    })
+    }
+    kaydet('Denemeler', { ...yeni })
     // Kimlik denemeninkinden türetilir: deneme silinirse bu çalışma satırı da silinebilir
     kaydet('Calismalar', {
       id: 'c' + id, tarih, konu_id: '', plan_id: '', tip: 'deneme', sure_dk: sureDk,
@@ -402,7 +474,7 @@ function DenemeForm({ baslangicTur, bitti }: { baslangicTur: Sinav; bitti: (t: S
       not: '',
     })
     toast(`Kaydedildi: ${netYaz(toplamNet)} net`)
-    bitti(tur)
+    bitti(tur, yeni)
   }
 
   const sonrakiAlan = (e: React.KeyboardEvent<HTMLElement>) => {
