@@ -110,16 +110,18 @@ function cevap(obj) {
 
 function giris(pin) {
   var props = PropertiesService.getScriptProperties();
-  // Kaba kuvvete karşı: 10 dakikada en fazla 10 deneme
+  // Kaba kuvvete karşı: 10 dakikada en fazla 10 YANLIŞ deneme (başarılı girişler sayılmaz)
   var cache = CacheService.getScriptCache();
   var deneme = Number(cache.get('deneme') || 0);
   if (deneme >= 10) return { ok: false, hata: 'cok_deneme' };
-  cache.put('deneme', String(deneme + 1), 600);
 
   var rol = null;
   if (pin && pin === props.getProperty('OGRENCI_PIN')) rol = 'ogrenci';
   else if (pin && pin === props.getProperty('KOC_PIN')) rol = 'koc';
-  if (!rol) return { ok: false, hata: 'pin' };
+  if (!rol) {
+    cache.put('deneme', String(deneme + 1), 600);
+    return { ok: false, hata: 'pin' };
+  }
 
   var anahtar = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
   var bitis = Date.now() + OTURUM_GUN * 86400000;
@@ -215,6 +217,8 @@ function yaz(rol, degisiklikler) {
 
       var temiz = veri.filter(function (r) { return r !== null; });
       if (son > 1) sh.getRange(2, 1, son - 1, sutun.length).clearContent();
+      // Sekmenin satır sınırı (varsayılan 1000) aşılırsa setValues hata verir; önce satır ekle.
+      if (temiz.length + 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), temiz.length + 1 - sh.getMaxRows());
       if (temiz.length) sh.getRange(2, 1, temiz.length, sutun.length).setNumberFormat('@').setValues(temiz);
     });
     return { ok: true };
