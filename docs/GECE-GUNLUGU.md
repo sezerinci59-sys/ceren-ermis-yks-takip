@@ -59,3 +59,9 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 - Verimlilik 1 yapıldı: **yanlış eklerken o anki plan bloğunun konusu seçili geliyor** (test: blok konusu otomatik seçildi).
 - Sonnet ajanına verilen (sürüyor): Bugün'de "Şimdi" satırı ve plansız gün önerileri, dokunma alanları ≥ 44 px, kontrast, fosfor anlam tutarlılığı, damga anındaki takılma.
 - Not: Apps Script şemasına Plan.yayin_tarihi eklendi (kurulumda yeni kod yapıştırılıp kurulum bir kez çalıştırılmalı).
+
+### Tur 4 (8 Aralık, ~00.05 UTC)
+- **Arayüz düzeltmeleri yayında** (puanlama tur 1 bulguları): Bugün'de "Şimdi / Sıradaki" satırı ve tek dokunuşla Başla/İzle; plansız günde öncelikli 3 konu önerisi; bugünün çalışma özeti; bütün dokunma alanları ≥ 44 px (7 ekranda axe temiz); okunacak soluk metinler koyulaştırıldı; "dünden kaldı" fosforsuz, kaydırma ipucu yeşil, konu haritasında öncelik kırmızı değil; damga anında uzun görev 13 → 1 (4x CPU yavaşlatma ölçümü). Ekranlar artık sadece veri değişince yeniden çiziliyor (senkron durumu değişince değil).
+- **Videolar tamam:** 281 konunun hepsine toplam 835 Türkçe konu anlatımı eşlendi (YouTube araması, izlenme × beğeni oranı × alaka; KPSS/ALES/DGS videoları elendi; emojiler temizlendi). Yöntem: docs/VIDEO-SECIMI.md, betik: araclar/yt_esle.py. Gerçek veriyle konu detayında doğrulandı. Video verisi ayrı parça (40 KB gzip), açılışı yavaşlatmıyor.
+- **Doğrulanamayan:** videoların içeriği izlenerek kontrol edilmedi (seçim başlık eşleşmesiyle); bu sunucudan YouTube küçük resim ve oynatıcı açılamıyor, telefonda görünmesi bekleniyor.
+- Puanlama tur 2 başlatıldı.
