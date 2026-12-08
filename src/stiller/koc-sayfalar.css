@@ -180,3 +180,22 @@
   .ks-saat-satir { grid-template-columns: 90px 140px 1fr 1fr; gap: 0 10px; }
 }
 .ks-tanisma { margin: 4px 0 14px; }
+
+/* Deneme analizi (koç) */
+.ks-dh-ozet { margin: 2px 0 8px; font-size: 14.5px; }
+.ks-dh-ozet b { font-weight: 500; }
+.ks-dh-liste { margin-top: 10px; }
+.ks-dh-liste li { display: grid; grid-template-columns: 84px 1fr 56px 64px; gap: 0 10px; align-items: center; min-height: 44px; font-size: 14px; }
+.ks-dh-liste li.secili { background: transparent; }
+.ks-dh-liste li.secili .ks-dh-analiz { color: var(--murekkep); text-decoration-thickness: 2px; }
+.ks-dh-yayin { color: var(--soluk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ks-dh-net { font-weight: 500; text-align: right; }
+.ks-dh-analiz { min-height: 44px; text-align: right; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; }
+.ks-dh-yerlesim { display: block; }
+.ks-dh-yan { position: relative; margin-top: 28px; padding-top: 6px; border-top: 1px solid var(--cizgi); }
+.ks-dh-kapat { position: absolute; right: 0; top: 4px; min-height: 44px; padding: 0 2px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; z-index: 1; }
+@media (min-width: 1100px) {
+  .ks-dh-yerlesim.analizli { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0 40px; align-items: start; }
+  .ks-dh-yerlesim.analizli .ks-iki { grid-template-columns: minmax(0, 1fr); }
+  .ks-dh-yan { margin-top: 0; padding-top: 0; border-top: 0; border-left: 1px solid var(--cizgi); padding-left: 28px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+}

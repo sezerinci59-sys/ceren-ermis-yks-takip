@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
-import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
+import { coklu, kaydet, titret, useVeri, yeniId } from '../../lib/depo'
 import { acikKonu, cezaPuani, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
 import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
@@ -62,6 +62,8 @@ export default function Bugun() {
   const [simdi, setSimdi] = useState(() => new Date())
   const [panel, setPanel] = useState<Panel | null>(null)
   const [acik, setAcik] = useState(false)
+  // Yanlış tekrarı: panel açıldığında sıra dondurulur, kaydedince sıradakine geçilir
+  const [yKuyruk, setYKuyruk] = useState<string[]>([])
   // Liste girişleri sadece ilk açılışta sırayla gelsin; fosfor yayı sonradan yapılanlar için çalışsın
   const [ilk, setIlk] = useState(true)
   useEffect(() => {
@@ -113,7 +115,8 @@ export default function Bugun() {
   /* Dünden aktarılan bloklar nereye gitti: "2'si bugüne, 1'i Perşembe'ye" */
   const devirMetni = useMemo(() => {
     const dun = gunEkle(bugunStr, -1)
-    const aktarilan = v.Plan.filter((b) => b.id.endsWith('-d') && b.yayin_tarihi >= dun && b.tarih >= bugunStr)
+    // Sadece dünün yapılmayanlarından aktarılanlar (önceki günlerde taşınanlar sayılmaz)
+    const aktarilan = v.Plan.filter((b) => b.id.endsWith('-d') && v.Plan.some((o) => o.id === b.id.slice(0, -2) && o.tarih === dun) && b.tarih >= bugunStr)
     if (!aktarilan.length) return ''
     const sayac = new Map<string, number>()
     for (const b of aktarilan) sayac.set(b.tarih, (sayac.get(b.tarih) || 0) + 1)
@@ -169,6 +172,16 @@ export default function Bugun() {
   )
 
   const ac = (p: Panel) => { setPanel(p); setAcik(true) }
+  const yanlisAc = (id: string) => {
+    setYKuyruk([id, ...tekrarYanlislar.map((y) => y.id).filter((x) => x !== id)])
+    ac({ tur: 'yanlis', id })
+  }
+  const yanlisSonraki = () => {
+    const i = panel ? yKuyruk.indexOf(panel.id) : -1
+    const sonraki = i >= 0 ? yKuyruk[i + 1] : undefined
+    if (sonraki) setPanel({ tur: 'yanlis', id: sonraki })
+    else { kapat(); toast('Bugünün yanlış tekrarları bitti') }
+  }
   const kapat = () => setAcik(false)
   const sira = (i: number) => (ilk ? { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { ...YAY_YUMUSAK, delay: i * 0.03 } } : {})
 
@@ -268,7 +281,7 @@ export default function Bugun() {
                     {(b.tip === 'video' ? (b.serbest_gorev || dersAdi(konu)) : (dersAdi(konu) || (!konu && b.serbest_gorev && b.tip !== 'serbest' && b.serbest_gorev))) && (
                       <span className="plan-alt">{b.tip === 'video' ? b.serbest_gorev || dersAdi(konu) : dersAdi(konu) || b.serbest_gorev}</span>
                     )}
-                    {b.id.endsWith('-d') && <span className="devir">dünden kaldı</span>}
+                    {b.id.endsWith('-d') && <span className="devir">önceki günden kaldı</span>}
                   </span>
                   <span className="hedef">
                     {b.durum === 'kaydirildi' ? 'kaydırıldı' : b.durum === 'atlandi' ? 'atlandı' : b.tip === 'video' ? (dkSure(b) > 0 ? `${dkSure(b)} dk` : '') : b.hedef_soru > 0 ? `${b.hedef_soru} soru` : ''}
@@ -301,7 +314,7 @@ export default function Bugun() {
               const konu = konular.get(y.konu_id)
               return (
                 <motion.li key={y.id} {...sira(tekrarKonular.length + i)}>
-                  <Bas className="tekrar-satir" onClick={() => ac({ tur: 'yanlis', id: y.id })}>
+                  <Bas className="tekrar-satir" onClick={() => yanlisAc(y.id)}>
                     <span className="fos kirmizi">Yanlış: {y.kaynak_adi || konu?.konu || 'soru'}</span>
                     <span className="neden">{y.kaynak_adi ? konu?.konu || '' : noktali(y.tarih)}</span>
                   </Bas>
@@ -340,7 +353,7 @@ export default function Bugun() {
       <AltPanel acik={acik} kapat={kapat} baslik={panelBaslik}>
         {seciliBlok && <BlokPanel blok={seciliBlok} konu={konular.get(seciliBlok.konu_id)} kapat={kapat} />}
         {seciliKonu && <KonuTekrarPanel konu={seciliKonu} kapat={kapat} />}
-        {seciliYanlis && <YanlisPanel yanlis={seciliYanlis} konu={konular.get(seciliYanlis.konu_id)} kapat={kapat} />}
+        {seciliYanlis && <YanlisPanel key={seciliYanlis.id} yanlis={seciliYanlis} konu={konular.get(seciliYanlis.konu_id)} sonraki={yanlisSonraki} sira={Math.max(0, yKuyruk.indexOf(seciliYanlis.id)) + 1} toplam={yKuyruk.length} />}
         {seciliKaynak && <EkBuyuk ek={ekOlustur(seciliKaynak)} />}
       </AltPanel>
     </div>
@@ -525,23 +538,38 @@ function KonuTekrarPanel({ konu, kapat }: { konu: Konu; kapat: () => void }) {
 
 /* ---------- Yanlış tekrarı paneli ---------- */
 
-function YanlisPanel({ yanlis, konu, kapat }: { yanlis: Yanlis; konu?: Konu; kapat: () => void }) {
+function YanlisPanel({ yanlis, konu, sonraki, sira, toplam }: { yanlis: Yanlis; konu?: Konu; sonraki: () => void; sira: number; toplam: number }) {
   const a = useAyarlar()
-  const ek = yanlis.dosyalar[0]
+  const [notAcik, setNotAcik] = useState(false)
+  const ek = yanlis.dosyalar.find((e) => e.tip === 'foto') ?? yanlis.dosyalar[0]
+  const notVar = !!(yanlis.not || yanlis.koc_yorumu)
   const sonuc = (cozebildi: boolean) => {
     const s = yanlisTekrarSonucu(yanlis.tekrar_asamasi, cozebildi, a)
     kaydet('Yanlislar', { id: yanlis.id, ...s, ...(cozebildi && !s.sonraki_tekrar ? { cozuldu: true } : {}) })
-    kapat()
-    if (!cozebildi) toast('Tekrar önüne gelecek')
-    else toast(s.sonraki_tekrar ? `Sonraki tekrar ${noktali(s.sonraki_tekrar)}` : 'Bu soru tamam')
+    if (!cozebildi) titret()
+    sonraki()
   }
-  return (
-    <div className="yanlis-panel">
-      <p className="kucuk panel-bilgi">{[yanlis.kaynak_adi, konu?.konu].filter(Boolean).join(', ')}</p>
-      {ek && <div className="yanlis-ek"><EkBuyuk ek={ek} /></div>}
+  const notlar = (
+    <>
       {yanlis.not && <p className="yanlis-not">{yanlis.not}</p>}
       {yanlis.koc_yorumu && <p className="yanlis-not kucuk">Koç: {yanlis.koc_yorumu}</p>}
-      <div className="panel-dugmeler">
+    </>
+  )
+  return (
+    <div className="yanlis-panel">
+      <p className="kucuk panel-bilgi">{toplam > 1 && <b className="yanlis-sira">{sira} / {toplam}</b>}{[yanlis.kaynak_adi, konu?.konu].filter(Boolean).join(', ')}</p>
+      {ek ? (
+        <>
+          <div className="yanlis-ek"><EkBuyuk ek={ek} /></div>
+          {notVar && (notAcik ? notlar : <Bas className="yanlis-not-ac" onClick={() => setNotAcik(true)}>Notu ve koç yorumunu göster</Bas>)}
+        </>
+      ) : (
+        <>
+          <p className="yanlis-konu">{konu?.konu || 'Soru'}</p>
+          {notlar}
+        </>
+      )}
+      <div className="panel-dugmeler yanlis-sonuc">
         <Bas className="dugme sade" onClick={() => sonuc(false)}>Çözemedim</Bas>
         <Bas className="dugme dolu" onClick={() => sonuc(true)}>Çözebildim</Bas>
       </div>

@@ -39,4 +39,6 @@
 .sy-bos { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
 .sy-bos span:last-child { width: 190px; text-align: center; font-size: 20px; color: var(--soluk); }
 .sy-panel-dugme { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-.sy-blok-bitti { align-self: center; margin-top: 10px; min-height: 44px; padding: 0 8px; border-bottom: 1.5px solid var(--murekkep); font-weight: 500; }
+/* Blok kapanışı: Kaydet ile birlikte işlenen seçenek */
+.sy-blok-bitti { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 44px; font-weight: 500; cursor: pointer; }
+.sy-blok-bitti input { width: 22px; height: 22px; accent-color: var(--murekkep); flex: none; }

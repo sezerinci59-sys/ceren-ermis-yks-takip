@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { Bas, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { kaydet, useVeri } from '../../lib/depo'
-import { SEVIYE_ADI, acikKonu, netYaz, tanismaDogrulugu, useAyarlar, useOncelik } from '../../lib/hesap'
+import { SEVIYE_ADI, acikKonu, konuYanlislari, netYaz, tanismaDogrulugu, useAyarlar, useOncelik } from '../../lib/hesap'
 import { noktali } from '../../lib/tarih'
 import type { Konu, Sinav } from '../../lib/tipler'
 import '../../stiller/koc-sayfalar.css'
@@ -163,6 +163,8 @@ function Ayrinti({ konu, kademe, kapat }: { konu: Konu; kademe: number; kapat: (
   )
   const acikYanlis = useMemo(() => v.Yanlislar.filter((y) => y.konu_id === konu.id && !y.cozuldu).length, [v.Yanlislar, konu.id])
 
+  const yanlisSayi = useMemo(() => konuYanlislari(v, konu.id), [v.Calismalar, v.Yanlislar, konu.id]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const carpan = konu.koc_agirlik_carpani || 1
   const carpanKaydet = (n: number) => { if (n > 0) kaydet('Konular', { id: konu.id, koc_agirlik_carpani: n }) }
 
@@ -192,6 +194,7 @@ function Ayrinti({ konu, kademe, kapat }: { konu: Konu; kademe: number; kapat: (
         <li><span>Tazelik</span><b>{d ? carpanYaz(d.tazelik) : '-'}</b></li>
         <li><span>Deneme çarpanı</span><b>{d ? carpanYaz(d.deneme) : '-'}</b></li>
         <li><span>Koç çarpanı</span><b>{carpanYaz(carpan)}</b></li>
+        <li><span>Yanlış sayısı</span><b>{yanlisSayi.cozulenYanlis} yanlış (sorularda), {yanlisSayi.kayitliYanlis} kayıtlı yanlış soru</b></li>
         <li><span>Açık yanlış</span><b>{acikYanlis > 0 ? <span className="fos kirmizi">{acikYanlis} soru</span> : 'yok'}</b></li>
       </ul>
 

@@ -284,3 +284,102 @@ En çok puan kaybettiren sorunlar:
 5. **Koç plan bloklarında kesik ikinci satır** (alan 1, +1).
    - Yer: koc-plan.css blok içi.
    - Düzeltme: 50 dk'lık blokta ikinci satırı tek satıra sığdırıp `text-overflow: ellipsis` ile kes ya da yalnız "20 soru" yaz. Satırın yarısı görünmesin.
+
+### Tur 4, 2026-12-08 04:55 UTC
+Toplam: 92/100  (1: 19/20, 2: 15/20, 3: 14/15, 4: 15/15, 5: 9/10, 6: 10/10, 7: 10/10). 3. tura göre değişim yok (92'den 92'ye). Hedef 92, pay yok.
+Alan alan değişim: 1: 0, 2: −2, 3: +1, 4: 0, 5: 0, 6: +1, 7: 0.
+
+Ölçülen sürüm: canlı site, 66eac19 yayını ("completed success") sonrası, index-D9Lj6koW.js. 6892342 düzeltmeleri bu yayında. Çalışma ağacındaki işlenmemiş değişiklikler ölçülmedi. Saat gerektiren testlerde Playwright `clock.install` kullanıldı (Europe/Istanbul). Betikler, loglar ve ekran görüntüleri /tmp/claude-0/s/147428197107/scratchpad/denetci4/ altında (ekran/). Ana senaryo zincir.cjs'de: Çarşamba → koç özeti → Cumartesi → Pazar → koç taslağı siler. YouTube küçük resmi ile Mutlu "r" glifi puan kırma sebebi sayılmadı.
+
+**3. tur sorunlarının durumu**
+1. Ceza puanı her yerde dakika/60 × saat başı: **büyük ölçüde düzeldi.**
+   - Bugün: Salı 340 dk için "Dün 5,7 saat yapılmadı, 5,7 ceza puanı" (A-carsamba.png).
+   - Koç özeti: toplam 6,7, Salı satırı "5 sa 40 dk, 5,7 puan" (B-koc-ozet.png).
+   - Rapor panosu: "Yapılmayan saatler: 6 sa 40 dk, 6,7 ceza puanı".
+   - **Kalan:** Koç Plan haftasında gün başlığı hâlâ "5,65 ceza" gösteriyor. PlanDuzenleyici.tsx satır 55'teki `cezaGun`, blok puanlarını `c.puan` ile topluyor; `cezaPuani` kullanılmıyor. Aynı gün için iki ekran iki farklı sayı veriyor.
+2. Bir blok en fazla bir kez aktarılıyor: **düzeldi.**
+   - Cumartesi açılışında `-d-d` kimliği 0, `-d` blok 29, 70/70 benzersiz.
+   - Aktarılmış blok yine yapılmayınca ceza alıyor (Cuma 440 dk) ve yeniden taşınmıyor.
+3. Silinen Pazar taslağı geri gelmiyor: **düzeldi.**
+   - Ayarlar'a `oto_taslak_2026-12-14 = true` yazıldı.
+   - Koç "Taslağı sil" deyince blok sayısı 63'ten 16'ya indi. Kalan 16 blok aktarılan bloklar.
+   - Sayı koç yeniden yüklemesinden sonra da, öğrenci açılışından sonra da 16 kaldı.
+4. Aktarılan bloklar gelecek haftayı dolu saydırmıyor: **düzeldi, ama yeni bir hata doğurdu.**
+   - Gelecek haftada 16 aktarılmış blok varken Pazar taslağı oluştu (47 blok).
+   - Ancak taslak aktarılan blokların saatlerini hesaba katmıyor. Aktarma da gelecek haftaya taşmaya devam ediyor (aşağıda 1. sorun).
+5. Koç özetinde "%75": **düzeldi.** "%75" ve "%4" biçiminde, küçük % sayının önünde.
+6. 44 px: **düzeldi.** Videolar "Konu ara" 346x44, "‹ geri" 44x44, "Raporu kopyala" 137x44 (1440 px). c.cjs ile 8 öğrenci ekranında 44 px altı öğe 0.
+7. Koç plan bloklarında yarım satır: **düzeldi.** Tek satır ve üç nokta ile kesiliyor (k-plan-yayinli.png, E-koc-plan-taslak.png). Ölçümde blok altından taşan satır 0.
+   - Plansız gündeki öneri listesinde ders adının kimi zaman sağa, kimi zaman sola yaslı kırılması sürüyor (a-18b-bugun-sonra-full.png).
+
+Kanıtlar:
+- **1 Tasarım (19):**
+  - c.cjs'de hesaplanmış stiller: gradyan yalnız kareli doku ve fosfor, blur yok, emoji yok, tek gölge not kâğıdında 1 px.
+  - Telefonda Bugün (plansız, planlı ve devirli günler), masaüstünde koç özeti ve plan haftası incelendi. Defter kimliği tutarlı.
+  - Kesik satır düzeldi.
+  - −1: Plansız gün öneri listesinin hizası bozuk.
+  - Çakışan blokların ekranda ezilmesi (F-koc-plan-aksam.png) işlev hatasının sonucu olduğu için 2. alanda sayıldı.
+- **2 İşlev (15):**
+  - Uçtan uca çalışanlar (akis.log, koc.log, c.log, zincir.log):
+    - Giriş, tanışma (15 ders; 41/79/53).
+    - Damga ve "İlk tekrar 09.12.2026", Geri al.
+    - Hızlı kayıt (7D 3Y) ve fotolu yanlış.
+    - TYT deneme: ders netleri 28, 22,5, 2,75, 3,75; toplam 57, doğru.
+    - Koç planı: 39 blok yayınlandı, öğrencide 8 blok ve koç notu göründü.
+    - Haksız ceza yok: pGEC'e ceza yok, pZAM 1 puan.
+    - Çevrimdışı: "1 kayıt bekliyor", senkron sonrası 3/3 benzersiz.
+    - Rapor panosu doğru.
+  - −3: Aktarılan bloklar ile Pazar taslağı üst üste biniyor.
+    - Pazar sonrası gelecek haftada çakışmalar: Pzt 16.30/17.00 ve 21.30/21.40; Salı 16.30/17.00, 21.00/21.30 ve 21.30/22.00; Çarşamba 18.40–21.40 aktarılmış AYT denemesi ile 21.30 videosu; Perşembe 16.30/17.00.
+    - Koç yayınlayınca öğrencinin Pazartesi'sinde 13 blok var, ikisi çakışıyor (ust.cjs, F-pazartesi-ogr).
+  - −1: Aktarma mesajı birkaç gün boşlukta yanlış sayıyor.
+    - Pazar ekranı "8 blok bugüne, 5 Pazartesi, 6 Salı, 3 Çarşamba, 2 Perşembe" (24) diyor. Cumartesiden gerçekte 5 blok aktarıldı.
+    - Pazartesi ekranı 9 diyor, Pazar'dan aktarılan 4.
+    - Sebep: Bugun.tsx `devirMetni` `yayin_tarihi >= dun` süzgecini kullanıyor; önceki günün açılışında taşınan blokları da sayıyor.
+  - −1: Koç plan gün başlığı 5,65, diğer ekranlar 5,7.
+- **3 Kullanım (14):**
+  - Taslak silme artık kalıcı (+1). Çığ zinciri yok. Şimdi/Sıradaki satırı ve plansız gün önerileri yerinde. Video 2 dokunuşta.
+  - −1: Aktarma hâlâ gelecek haftaya taşıyor ve günleri doldurmaya devam ediyor.
+    - Cumartesi açılışında 11 blok 14–16 Aralık'a gitti.
+    - Pazar (yarım gün) 12 blokla 10.00'dan 23.00'e kadar doldu (D-pazar-ogr.png).
+    - 4 gün önceki bloklar "dünden kaldı" etiketiyle görünüyor.
+    - Aynı konu üç kez planlanıyor: "Açılar ve Üçgenler" Pzt 20.40'ta aktarılmış, Perş 18.00'de aktarılmış video, Perş ve Cuma 21.30'da taslak.
+  - Not: Koç özetinde geçen hafta verisi yokken ceza için "↑ 6,7 geçen haftaya göre" yazıyor. Diğer kartlar aynı durumda "geçen hafta veri yok" diyor.
+- **4 Performans (15):** Lighthouse mobil, canlı giriş ekranı (lh/denetci4.json):
+  - Performans 99, LCP 1,9 s, FCP 1,7 s, TBT 30 ms, CLS 0.
+  - Erişilebilirlik 100, en iyi uygulamalar 100, SEO 90 (meta description yok).
+- **5 Akıcılık (9):**
+  - transition-property yalnız transform. reduced-motion kuralları var.
+  - 4x yavaşlatmada kaydırmada uzun görev 0, en uzun kare 17 ms.
+  - −1: Damgada iki ölçümden birinde en uzun kare 33 ms, ötekinde 50 ms (1 kare > 34 ms). Sorun sürüyor.
+- **6 Türkçe/erişilebilirlik (10):**
+  - axe (wcag2a/aa/21aa) 8 öğrenci ekranında temiz. 44 px altı öğe yok. Tarihler doğru ("Çarşamba, 9 Aralık", 09.12.2026). Yüzdeler "%75".
+  - Küçük not, puan kırılmadı: Hafta aralığı plan ekranında "14 Aralık - 20 Aralık" (kısa çizgi), özette "7 Aralık – 13 Aralık" (uzun çizgi) yazılıyor.
+- **7 Veri (10):**
+  - Zincirde kimlikler benzersiz (Cumartesi 70/70). Pazar taslağı ve işareti tek seferlik.
+  - Çevrimdışı kuyruk ve senkron çalışıyor. Gerçek PIN kodda yok.
+
+En çok puan kaybettiren sorunlar:
+1. **Aktarılan bloklar ile Pazar taslağı çakışıyor** (alan 2, +3).
+   - Belirti: Gelecek haftada 8 çakışma var. Öğrencinin Pazartesi'si 13 blok ve 2 çakışma. Koç planında bloklar ezilip "16.30-17.2" ve "Trigonome" diye kesiliyor (F-koc-plan-aksam.png).
+   - Yer: src/lib/otoplan.ts `pazarTaslagi` → `haftaOlustur`; src/lib/devir.ts hedef gün arama.
+   - Düzeltme:
+     - Taslak üretilirken o haftanın `-d` bloklarını taslağa göre yeniden yerleştir; yerleşmeyenleri sil ve koça listele.
+     - Ya da `haftaOlustur` mevcut blokları dolu saat olarak saysın.
+     - En basiti: devir hedefini içinde bulunulan haftanın Pazar'ı ile sınırla. Sığmayan blok aktarılmasın, cezası yazılsın.
+2. **Aktarma gelecek haftaya ve yarım güne yığılıyor** (alan 3, +1).
+   - Belirti: 4 gün boşta kalınca Pazar 12 blokla 23.00'e kadar doluyor ve 11 blok gelecek haftaya gidiyor. 4 gün önceki blok "dünden kaldı" diye görünüyor.
+   - Yer: src/lib/devir.ts (`for i<7`), Bugun.tsx satır 283.
+   - Düzeltme:
+     - Aktarmayı ertesi gün ile sınırla. Ertesi güne sığmayanları "yerleşmeyenler" olarak koça bırak.
+     - Etiket kaynak tarihe göre yazılsın: "Perşembeden kaldı" ya da "3 gün önceden".
+3. **Aktarma mesajı yanlış sayıyor** (alan 2, +1).
+   - Belirti: Pazar "24 blok aktarıldı" diyor, gerçekte 5.
+   - Yer: Bugun.tsx `devirMetni`.
+   - Düzeltme: `yayin_tarihi >= dun` yerine, kaynağı dün olan blokları say: `v.Plan.filter(b => b.id.endsWith('-d') && kaynak(b.id.slice(0,-2))?.tarih === dun)`.
+4. **Koç plan gün başlığında ceza 5,65** (alan 2, +1).
+   - Yer: src/ekranlar/koc/PlanDuzenleyici.tsx satır 53–57.
+   - Düzeltme: Günlere göre grupla, sonra `cezaPuani(liste, useAyarlar())` kullan.
+5. **Plansız gün öneri listesinde hiza** (alan 1, +1).
+   - Yer: Bugün plansız öneri satırı (bugun.css).
+   - Düzeltme: Ders adı sütununa sabit `text-align: right` ve `max-width` ver. Ya da ders adını konu adının altına küçük ikinci satır olarak yaz (planlı bloklardaki gibi).

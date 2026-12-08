@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
-import { cezaPuani, netYaz, useAyarlar } from '../../lib/hesap'
+import { cezaPuani, konuYanlislari, netYaz, useAyarlar } from '../../lib/hesap'
 import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
 import type { Calisma, PlanBlok } from '../../lib/tipler'
 import '../../stiller/koc-ozet.css'
@@ -111,11 +111,14 @@ export default function Ozet() {
 
   /* En çok yanlış yapılan 5 konu */
   const enCok = useMemo(() => {
-    const m = new Map<string, number>()
-    for (const c of o.cs) if (c.yanlis > 0 && c.konu_id) m.set(c.konu_id, (m.get(c.konu_id) || 0) + c.yanlis)
-    for (const y of o.ys) if (y.konu_id) m.set(y.konu_id, (m.get(y.konu_id) || 0) + 1)
-    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
-  }, [o.cs, o.ys])
+    const ids = new Set<string>()
+    for (const c of o.cs) if (c.yanlis > 0 && c.konu_id) ids.add(c.konu_id)
+    for (const y of o.ys) if (y.konu_id) ids.add(y.konu_id)
+    return [...ids]
+      .map((id) => ({ id, ...konuYanlislari(v, id, hafta, bit) }))
+      .sort((x, y) => y.cozulenYanlis - x.cozulenYanlis || y.kayitliYanlis - x.kayitliYanlis)
+      .slice(0, 5)
+  }, [o.cs, o.ys, v.Calismalar, v.Yanlislar, hafta, bit]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Yapılmayan saatler ve ceza */
   const ceza = useMemo(() => {
@@ -144,7 +147,7 @@ export default function Ozet() {
       `Çözülen soru: ${o.t.soru}, doğruluk ${yuzde(o.dogruluk)}`,
       `Planın yapılan kısmı: ${yuzde(o.plan)}`,
       `Yapılmayan saatler: ${ceza.toplam > 0 ? `${sureMetin(ceza.gunler.reduce((t, g) => t + g.dk, 0))}, ${netYaz(ceza.toplam)} ceza puanı` : 'yok'}`,
-      enCok.length ? `En çok yanlış: ${enCok.slice(0, 3).map(([id, n]) => `${konular.get(id)?.konu ?? id} (${n})`).join(', ')}` : '',
+      enCok.length ? `En çok yanlış: ${enCok.slice(0, 3).map((x) => `${konular.get(x.id)?.konu ?? x.id} (${x.cozulenYanlis} yanlış, ${x.kayitliYanlis} kayıtlı)`).join(', ')}` : '',
       ...(['TYT', 'AYT'] as const).map((t) => { const d = sonDeneme(t); return d ? `Son ${t} denemesi: ${netYaz(d.toplam_net)} net (${d.yayin || 'yayın yok'})` : '' }),
     ].filter(Boolean)
     const metin = satirlar.join('\n')
@@ -200,7 +203,7 @@ export default function Ozet() {
   }
 
   const sure = sureParca(o.t.sure)
-  const enBuyukSayi = enCok[0]?.[1] || 1
+  const enBuyukSayi = Math.max(1, ...enCok.map((x) => Math.max(x.cozulenYanlis, x.kayitliYanlis)))
 
   return (
     <div className="koc-sayfa oz">
@@ -285,14 +288,14 @@ export default function Ozet() {
             <p className="oz-bos">Bu hafta yanlış kaydı yok.</p>
           ) : (
             <ol className="cizgili oz-konular">
-              {enCok.map(([id, n]) => {
+              {enCok.map(({ id, cozulenYanlis: n, kayitliYanlis: kn }) => {
                 const k = konular.get(id)
                 return (
                   <li key={id}>
                     <Link to={`/koc/yanlislar?konu=${id}`} className="oz-konu">
                       <span className="oz-konu-ad">{k?.konu || 'Konu'}</span>
                       <span className="kucuk oz-konu-ders">{k?.ders || ''}</span>
-                      <span className="oz-konu-sayi">{n}<small className="kucuk"> yanlış</small></span>
+                      <span className="oz-konu-sayi">{n}<small className="kucuk"> yanlış (sorularda), {kn} kayıtlı yanlış soru</small></span>
                       <span className="oz-cubuk" aria-hidden><span style={{ width: `${(n / enBuyukSayi) * 100}%` }} /></span>
                     </Link>
                   </li>

@@ -105,3 +105,13 @@
 .kisa-baglanti { display: flex; gap: 22px; margin: 6px var(--kenar) 0; }
 .baglanti { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .bugun-ozet { margin: 14px var(--kenar) 0; font-size: 14px; color: var(--soluk); }
+
+.yanlis-not-ac { align-self: flex-start; min-height: 44px; padding: 0 2px; border-bottom: 1.5px solid var(--murekkep); font-weight: 500; font-size: 14px; }
+.yanlis-konu { font-weight: 500; margin: 6px 0 0; }
+.yanlis-sonuc { margin-top: 14px; }
+.yanlis-sonuc .dugme { min-height: 56px; font-size: 17px; }
+.yanlis-sira { margin-right: 14px; color: var(--murekkep); font-weight: 600; }
+
+/* Plansız gün önerileri: konu üstte, ders altında; uzun adda hizası bozulmasın */
+.oneri .tekrar-satir { flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.oneri .neden { text-align: left; white-space: normal; }

@@ -39,7 +39,7 @@
 .oz-konu-ad { grid-area: ad; font-weight: 500; }
 .oz-konu-ders { grid-area: ders; }
 .oz-konu-sayi { grid-area: sayi; font: 400 28px/1 var(--el); align-self: center; text-align: right; }
-.oz-konu-sayi small { font: 400 13px var(--sans); }
+.oz-konu-sayi small { display: block; max-width: 12em; margin-left: auto; margin-top: 3px; font: 400 12px/1.3 var(--sans); }
 .oz-cubuk { grid-area: cubuk; display: block; height: 3px; margin-top: 8px; background: var(--kagit-koyu); }
 .oz-cubuk > span { display: block; height: 100%; background: var(--murekkep); transform-origin: left; }
 

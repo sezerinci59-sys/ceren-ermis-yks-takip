@@ -226,20 +226,23 @@ function SoruPanel({ kayit, kapat }: { kayit: { id: string; plan_id: string; kon
   const [d, setD] = useState({ cozulen: 0, dogru: 0, yanlis: 0 })
   const blok = v.Plan.find((b) => b.id === kayit.plan_id)
   const konu = v.Konular.find((k) => k.id === kayit.konu_id)
+  const bloguBitirebilir = !!blok && blok.durum !== 'yapildi'
+  const [blokBitir, setBlokBitir] = useState(true)
   const bos = Math.max(0, d.cozulen - d.dogru - d.yanlis)
 
   const kaydetSoru = () => {
     const cozulen = Math.max(d.cozulen, d.dogru + d.yanlis)
-    kaydet('Calismalar', { id: kayit.id, cozulen, dogru: d.dogru, yanlis: d.yanlis, bos: Math.max(0, cozulen - d.dogru - d.yanlis) })
-    kapat()
-    toast('Kaydedildi')
-  }
-  const blokBitti = () => {
-    const ch: Parameters<typeof coklu>[0] = [{ tip: 'kaydet', sekme: 'Plan', satir: { id: kayit.plan_id, durum: 'yapildi' } }]
-    if (konu && konu.durum === 'baslanmadi') ch.push({ tip: 'kaydet', sekme: 'Konular', satir: { id: konu.id, durum: 'calisiliyor', baslama_tarihi: bugun() } })
+    const ch: Parameters<typeof coklu>[0] = [
+      { tip: 'kaydet', sekme: 'Calismalar', satir: { id: kayit.id, cozulen, dogru: d.dogru, yanlis: d.yanlis, bos: Math.max(0, cozulen - d.dogru - d.yanlis) } },
+    ]
+    const bitir = bloguBitirebilir && blokBitir
+    if (bitir) {
+      ch.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: kayit.plan_id, durum: 'yapildi' } })
+      if (konu && konu.durum === 'baslanmadi') ch.push({ tip: 'kaydet', sekme: 'Konular', satir: { id: konu.id, durum: 'calisiliyor', baslama_tarihi: bugun() } })
+    }
     coklu(ch)
     kapat()
-    toast('Blok tamamlandı')
+    toast(bitir ? 'Blok tamamlandı' : 'Kaydedildi')
   }
 
   return (
@@ -249,11 +252,16 @@ function SoruPanel({ kayit, kapat }: { kayit: { id: string; plan_id: string; kon
       <SayiGir etiket="Doğru" deger={d.dogru} degis={(n) => setD((x) => ({ ...x, dogru: n, cozulen: Math.max(x.cozulen, n + x.yanlis) }))} />
       <SayiGir etiket="Yanlış" deger={d.yanlis} degis={(n) => setD((x) => ({ ...x, yanlis: n, cozulen: Math.max(x.cozulen, x.dogru + n) }))} />
       <div className="sy-bos"><span className="kucuk">Boş</span><span>{bos}</span></div>
+      {bloguBitirebilir && (
+        <label className="sy-blok-bitti">
+          <input type="checkbox" checked={blokBitir} onChange={(e) => setBlokBitir(e.target.checked)} />
+          <span>Bu bloğu bitti say</span>
+        </label>
+      )}
       <div className="sy-panel-dugme">
         <Bas className="dugme sade" onClick={kapat}>Geç</Bas>
         <Bas className="dugme dolu" onClick={kaydetSoru}>Kaydet</Bas>
       </div>
-      {blok && blok.durum !== 'yapildi' && <Bas className="sy-blok-bitti" onClick={blokBitti}>Bu bloğu bitti say</Bas>}
     </div>
   )
 }

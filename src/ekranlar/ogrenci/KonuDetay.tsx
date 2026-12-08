@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { AltPanel, Bas, Damga } from '../../bilesenler/ortak'
 import { EkBuyuk, EkKucuk, EkSatir, siteAdi, youtubeId } from '../../bilesenler/EkOnizleme'
 import { kaydet, useVeri, yeniId } from '../../lib/depo'
-import { acikKonu, useAyarlar } from '../../lib/hesap'
+import { acikKonu, konuYanlislari, useAyarlar } from '../../lib/hesap'
 import { bugun, goreceli, noktali } from '../../lib/tarih'
 import type { Ek, Kaynak, Konu, Yanlis } from '../../lib/tipler'
 import { bittiMi, DURUM_YAZI, konuyuBitir } from './Konular'
@@ -64,10 +64,11 @@ export default function KonuDetay() {
     [v.Calismalar, id],
   )
   const ozet = useMemo(() => {
-    let cozulen = 0, dogru = 0, yanlis = 0, sure = 0
-    for (const c of calismalar) { cozulen += c.cozulen; dogru += c.dogru; yanlis += c.yanlis; sure += c.sure_dk }
-    return { cozulen, dogru, yanlis, sure, oran: dogru + yanlis > 0 ? Math.round((dogru / (dogru + yanlis)) * 100) : null }
-  }, [calismalar])
+    let cozulen = 0, dogru = 0, sure = 0
+    for (const c of calismalar) { cozulen += c.cozulen; dogru += c.dogru; sure += c.sure_dk }
+    const { cozulenYanlis: yanlis, kayitliYanlis } = konuYanlislari(v, id)
+    return { cozulen, dogru, yanlis, kayitliYanlis, sure, oran: dogru + yanlis > 0 ? Math.round((dogru / (dogru + yanlis)) * 100) : null }
+  }, [calismalar, v.Calismalar, v.Yanlislar, id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const yanlislar = useMemo(
     () => v.Yanlislar.filter((y) => y.konu_id === id).sort((a, b) => (a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0)),
@@ -163,6 +164,8 @@ export default function KonuDetay() {
         <div><b>{ozet.oran === null ? '-' : `%${ozet.oran}`}</b><small>doğruluk</small></div>
         <div><b className="kd-kucuk-sayi">{sureYaz(ozet.sure)}</b><small>süre</small></div>
       </div>
+
+      <p className="kucuk" style={{ margin: '6px var(--kenar) 0' }}>{ozet.yanlis} yanlış (sorularda), {ozet.kayitliYanlis} kayıtlı yanlış soru</p>
 
       <div className="bolum"><h2>Konu anlatımı</h2><small>{videolar.length ? `${videolar.length} video` : ''}</small></div>
       {videolar.length > 0 ? (

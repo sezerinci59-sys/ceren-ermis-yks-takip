@@ -7,7 +7,7 @@
 // sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
-import { bugun, gunEkle } from './tarih'
+import { bugun, gunden, gunEkle, haftaBasi } from './tarih'
 import type { Degisiklik, PlanBlok, Veri } from './tipler'
 
 const dk = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + (m || 0) }
@@ -46,24 +46,29 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
       cezaVar.add(cezaId)
     }
     if (p.durum !== 'bekliyor') continue // kaydırılanın kopyası zaten var
+    // Deneme ve analiz aktarılmaz (3 saatlik blok günü bozar); yeni tarihini koç belirler
+    const aktarilabilir = p.tip !== 'deneme' && p.tip !== 'analiz'
 
     // 2) Bekleyen blok: "yapılmadı" olarak kapat, ertesi güne (ya da bugüne) aktar
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
     if (!a.devir_acik) continue
     // Bir blok en fazla bir kez aktarılır: aktarılmış blok yine yapılmazsa ceza alır ama tekrar taşınmaz (çığ olmasın)
-    if (p.id.endsWith('-d')) continue
+    if (p.id.endsWith('-d') || !aktarilabilir) continue
     const yeniId = `${p.id}-d`
     if (planIdler.has(yeniId)) continue
     const ilkGun = gunEkle(p.tarih, 1) < gun ? gun : gunEkle(p.tarih, 1)
-    // Sığan ilk güne koy (en fazla 7 gün ileri); hiçbirine sığmazsa ilk güne sığdığı kadar
-    let hedefGun = ilkGun
+    // Sadece içinde bulunulan haftaya aktarılır (gelecek haftanın planını bozmasın); kapalı gün ve boş yarım gün atlanır.
+    // Hiçbir güne sığmazsa aktarılmaz: ceza yazılmıştır, koç özetinde "yapılmadı" olarak görünür.
+    const haftaSonu = gunEkle(haftaBasi(gun), 6)
+    let hedefGun = ''
     let yer: { bas: number; bit: number } | null = null
-    for (let i = 0; i < 7 && !yer; i++) {
-      const t = gunEkle(ilkGun, i)
+    for (let t = ilkGun; t <= haftaSonu && !yer; t = gunEkle(t, 1)) {
+      const gunNo = (gunden(t).getDay() + 6) % 7
+      if (!a.calisma_saatleri[gunNo]?.acik || gunNo === a.bos_yarim_gun) continue
       yer = yerBul(gunBloklari(v, ekGunBloklari, t), dakika, geceBas)
       if (yer) hedefGun = t
     }
-    if (!yer) yer = { bas: 17 * 60, bit: Math.min(GUN_SONU, 17 * 60 + dakika) }
+    if (!yer) continue
     const kopya: PlanBlok = { ...p, id: yeniId, tarih: hedefGun, baslangic_saati: saat(yer.bas), bitis_saati: saat(yer.bit), durum: 'bekliyor', yayinlandi: true, yayin_tarihi: gun }
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: kopya as unknown as Record<string, unknown> })
     planIdler.add(yeniId)

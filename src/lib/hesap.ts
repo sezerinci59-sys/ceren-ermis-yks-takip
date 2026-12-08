@@ -255,3 +255,19 @@ export function konuIlerleme(k: Konu, calismalar: Calisma[]): number {
 
 /** "TYT Matematik", "AYT Matematik" — ders adı zaten sınavla başlıyorsa tekrar etme */
 export const dersEtiket = (k: { sinav: string; ders: string }) => (k.ders.startsWith(k.sinav) ? k.ders : `${k.sinav} ${k.ders}`)
+
+/**
+ * Bir konunun yanlış sayıları (tek tanım, her ekranda aynı):
+ * cozulenYanlis = Calismalar.yanlis toplamı (soru sayımından), kayitliYanlis = Yanlislar kayıt sayısı.
+ * bas/bit verilirse (yyyy-aa-gg, dahil) o aralıkla sınırlanır.
+ */
+export function konuYanlislari(v: Pick<Veri, 'Calismalar' | 'Yanlislar'>, konuId: string, bas?: string, bit?: string) {
+  const icinde = (t: string) => (!bas || t >= bas) && (!bit || t <= bit)
+  let cozulenYanlis = 0
+  for (const c of v.Calismalar as Calisma[]) if (c.konu_id === konuId && icinde(c.tarih)) cozulenYanlis += c.yanlis
+  const kayitliYanlis = v.Yanlislar.filter((y) => y.konu_id === konuId && icinde(y.tarih)).length
+  return { cozulenYanlis, kayitliYanlis }
+}
+
+/** "12 yanlış (sorularda), 3 kayıtlı yanlış soru" */
+export const yanlisEtiketi = (y: { cozulenYanlis: number; kayitliYanlis: number }) => `${y.cozulenYanlis} yanlış (sorularda), ${y.kayitliYanlis} kayıtlı yanlış soru`
