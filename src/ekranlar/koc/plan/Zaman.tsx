@@ -32,6 +32,9 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
   const silik = blok.durum === 'atlandi' || blok.durum === 'kaydirildi'
   const aktarildi = blok.id.endsWith('-d')
   const alt = [dersAdi(konu), blok.hedef_soru ? `${blok.hedef_soru} soru` : ''].filter(Boolean).join(', ')
+  const sure = bit - bas
+  // Dar ekranda (iPad) hangi satırların sığacağı süreye göre seçilir: s1 yalnız konu, s2 saat+konu, s3 +tür, s4 +ders
+  const satir = sure <= 40 ? 's1' : sure <= 55 ? 's2' : sure < 80 ? 's3' : 's4'
   const durumYazi = blok.durum === 'atlandi' ? 'yapılmadı' : blok.durum === 'kaydirildi' ? 'kaydırıldı' : ''
   return (
     <div
@@ -40,7 +43,7 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
       style={{ top: ust, height: yuk, left: `${(yer.kol / yer.say) * 100}%`, width: `${100 / yer.say}%` }}
     >
       <motion.div
-        className={`pz-blok-ic tip-${blok.tip} ${blok.yayinlandi ? 'yayinda' : 'taslak'} ${silik ? 'silik-blok' : ''} ${genis ? 'genis' : ''}`}
+        className={`pz-blok-ic tip-${blok.tip} ${blok.yayinlandi ? 'yayinda' : 'taslak'} ${silik ? 'silik-blok' : ''} ${genis ? 'genis' : ''} ${satir}`}
         initial={gecikme === undefined ? false : { opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ ...YAY, delay: gecikme === undefined ? 0 : Math.min(gecikme, 40) * 0.035 }}
@@ -56,8 +59,8 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
         </span>
         <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : ''} ${blok.durum === 'atlandi' ? 'pz-ustu-cizili' : ''}`}>{baslik}</span>
         {(alt || durumYazi || aktarildi) && <span className="pz-alt">{aktarildi && <em className="pz-aktarildi">aktarıldı</em>}{durumYazi || alt}</span>}
-        <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />
       </motion.div>
+      <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />
     </div>
   )
 })
@@ -137,6 +140,7 @@ export interface ZamanProps {
 
 function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: ZamanProps) {
   const sutunlarRef = useRef<HTMLDivElement>(null)
+  const kaydirRef = useRef<HTMLDivElement>(null)
   const golgeAyar = useRef<(g: Golge | null) => void>(() => {})
   const kaydol = useCallback((f: (g: Golge | null) => void) => { golgeAyar.current = f }, [])
   const son = useRef({ gunler, tasi, ac })
@@ -146,24 +150,37 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
     ac: (b) => son.current.ac(b),
     basla(e, blok, mod) {
       if (e.button !== 0 && e.pointerType === 'mouse') return
-      const kap = (e.currentTarget as HTMLElement).closest('.pz-blok') as HTMLElement | null
+      const kap0 = (e.currentTarget as HTMLElement).closest('.pz-blok') as HTMLElement | null
       const sutunlar = sutunlarRef.current
-      if (!kap || !sutunlar) return
+      if (!kap0 || !sutunlar) return
+      const kap: HTMLElement = kap0
       const n = son.current.gunler.length
       const kolW = sutunlar.getBoundingClientRect().width / n
       const bas0 = dk(blok.baslangic_saati), bit0 = dk(blok.bitis_saati), sure = Math.max(bit0 - bas0, ADIM)
       const g0 = Math.max(son.current.gunler.indexOf(blok.tarih), 0)
       const x0 = e.clientX, y0 = e.clientY
+      // Kaydırılan ızgara (iPad dikey) varsa onu, yoksa sayfayı kaydırırız
+      const sc = kaydirRef.current
+      const kaydirilir = !!sc && getComputedStyle(sc).overflowY !== 'visible'
+      const oku = () => (kaydirilir ? { x: sc!.scrollLeft, y: sc!.scrollTop } : { x: 0, y: window.scrollY })
+      const s0 = oku()
+      let px = x0, py = y0
       let basladi = false
       let hedef: Golge = { gun: g0, bas: bas0, bit: bit0 }
+      let sayac: ReturnType<typeof setInterval> | null = null
+      // Dokunmatikte taşıma uzun basınca başlar; önce hareket edersek kullanıcı kaydırıyordur
+      const dokunma = e.pointerType === 'touch' && mod === 'tasi'
+      let hazir = !dokunma
+      let uzun: ReturnType<typeof setTimeout> | null = null
+      const dokunmaHareket = (ev: TouchEvent) => { if (hazir && ev.cancelable) ev.preventDefault() }
+      if (dokunma) {
+        uzun = setTimeout(() => { hazir = true; kap.classList.add('tutuldu'); try { navigator.vibrate?.(8) } catch { /* yok */ } }, 300)
+        window.addEventListener('touchmove', dokunmaHareket, { passive: false })
+      }
 
-      const hareket = (ev: PointerEvent) => {
-        const dx = ev.clientX - x0, dy = ev.clientY - y0
-        if (!basladi) {
-          if (Math.hypot(dx, dy) < 5) return
-          basladi = true
-          kap.classList.add('suruklenen')
-        }
+      const guncelle = () => {
+        const s = oku()
+        const dx = px - x0 + (s.x - s0.x), dy = py - y0 + (s.y - s0.y)
         let yeniHedef: Golge
         if (mod === 'tasi') {
           kap.style.transform = `translate(${dx}px, ${dy}px)`
@@ -178,17 +195,52 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
           hedef = yeniHedef
           golgeAyar.current(hedef)
         }
-        // Kenara yaklaşınca sayfayı kaydır
-        if (ev.clientY > window.innerHeight - 50) window.scrollBy(0, 14)
-        else if (ev.clientY < 60) window.scrollBy(0, -14)
+      }
+      // Kenara yaklaşınca kaydır (parmak sabit dursa da zamanlayıcıyla sürer)
+      const kenar = () => {
+        const r = kaydirilir ? sc!.getBoundingClientRect() : { left: 0, right: window.innerWidth, top: 0, bottom: window.innerHeight }
+        const oge = kaydirilir ? 56 : 0 // sol kenarda sabit saat cetveli var
+        const hizla = (d: number) => Math.round(Math.min(1, d / 56) * 14)
+        let kx = 0, ky = 0
+        if (kaydirilir) {
+          if (px > r.right - 56) kx = hizla(px - (r.right - 56))
+          else if (px < r.left + oge + 40) kx = -hizla(r.left + oge + 40 - px)
+        }
+        if (py > r.bottom - 56) ky = hizla(py - (r.bottom - 56))
+        else if (py < r.top + 60) ky = -hizla(r.top + 60 - py)
+        if (!kx && !ky) return
+        if (kaydirilir) sc!.scrollBy(kx, ky)
+        else window.scrollBy(0, ky)
+        guncelle()
       }
 
-      const bitir = (ev: PointerEvent) => {
+      const temizle = () => {
         window.removeEventListener('pointermove', hareket)
         window.removeEventListener('pointerup', bitir)
         window.removeEventListener('pointercancel', bitir)
-        kap.classList.remove('suruklenen')
+        window.removeEventListener('touchmove', dokunmaHareket)
+        if (uzun) clearTimeout(uzun)
+        if (sayac) clearInterval(sayac)
+        kap.classList.remove('suruklenen', 'tutuldu')
+        if (kaydirilir) sc!.style.scrollSnapType = ''
         golgeAyar.current(null)
+      }
+
+      function hareket(ev: PointerEvent) {
+        px = ev.clientX; py = ev.clientY
+        if (!basladi) {
+          if (Math.hypot(px - x0, py - y0) < 5) return
+          if (!hazir) { temizle(); return } // tarayıcı kaydırmaya başladı
+          basladi = true
+          kap.classList.add('suruklenen')
+          if (kaydirilir) sc!.style.scrollSnapType = 'none'
+          sayac = setInterval(kenar, 16)
+        }
+        guncelle()
+      }
+
+      function bitir(ev: PointerEvent) {
+        temizle()
         if (!basladi) { if (ev.type === 'pointerup') son.current.ac(blok); return }
         const degisti = hedef.gun !== g0 || hedef.bas !== bas0 || hedef.bit !== bit0
         if (ev.type === 'pointercancel' || !degisti) {
@@ -211,11 +263,21 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
     return m
   }, [bloklar, gunler])
 
+  // Dar ekranda kaydırılan hafta: bugünün sütunu solda başlasın
+  const ilkGun = gunler[0]
+  useLayoutEffect(() => {
+    const sc = kaydirRef.current, su = sutunlarRef.current
+    if (!sc || !su || gunler.length < 2 || sc.scrollWidth <= sc.clientWidth) return
+    sc.scrollLeft = Math.max(gunler.indexOf(bugun), 0) * (su.getBoundingClientRect().width / gunler.length)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ilkGun, gunler.length])
+
   const saatler = useMemo(() => Array.from({ length: (SON_DK - BAS_DK) / 60 }, (_, i) => BAS_DK + i * 60), [])
   const genis = gunler.length === 1
   const sablon = { gridTemplateColumns: `repeat(${gunler.length}, minmax(0, 1fr))` }
 
   return (
+    <div className="pz-kaydir" ref={kaydirRef}>
     <div className={`pz-izgara ${genis ? 'tek' : ''}`}>
       <div className="pz-ust-sat">
         <div className="pz-ruler-bos" />
@@ -240,6 +302,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
           <GolgeKutu n={gunler.length} kaydol={kaydol} />
         </div>
       </div>
+    </div>
     </div>
   )
 }

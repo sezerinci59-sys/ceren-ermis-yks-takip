@@ -17,9 +17,11 @@ interface Props {
   kapat(): void
   kaydet(b: PlanBlok, yeni: boolean): void
   sil(id: string): void
+  /** true: alttan açılan panelin (AltPanel) içinde, çerçevesiz ve başlıksız çizilir */
+  altta?: boolean
 }
 
-export default function BlokForm({ taslak, konular, kapat, kaydet, sil }: Props) {
+export default function BlokForm({ taslak, konular, kapat, kaydet, sil, altta }: Props) {
   const a = useAyarlar()
   const [b, setB] = useState<PlanBlok>(taslak.blok)
   const [mod, setMod] = useState<'konu' | 'serbest'>(taslak.blok.konu_id || !taslak.blok.serbest_gorev ? 'konu' : 'serbest')
@@ -55,19 +57,14 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil }: Props)
     kaydet({ ...b, konu_id: mod === 'konu' ? b.konu_id : '', serbest_gorev: mod === 'serbest' ? b.serbest_gorev.trim() : '' }, taslak.yeni)
   }
 
-  return (
-    <motion.aside
-      className="pz-panel"
-      initial={{ x: 40, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      exit={{ x: 40, opacity: 0 }}
-      transition={YAY_YUMUSAK}
-      aria-label={taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}
-    >
-      <div className="pz-panel-ust">
-        <h2 className="baslik-el">{taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}</h2>
-        <Bas className="kucuk" onClick={kapat} aria-label="Paneli kapat">Kapat</Bas>
-      </div>
+  const icerik = (
+    <>
+      {!altta && (
+        <div className="pz-panel-ust">
+          <h2 className="baslik-el">{taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}</h2>
+          <Bas className="kucuk" onClick={kapat} aria-label="Paneli kapat">Kapat</Bas>
+        </div>
+      )}
       <p className="kucuk">{b.tarih ? uzunGun(b.tarih) : ''}, {b.yayinlandi ? 'yayında' : 'taslak'}{b.durum !== 'bekliyor' ? `, ${b.durum === 'yapildi' ? 'yapıldı' : b.durum === 'atlandi' ? 'yapılmadı' : 'kaydırıldı'}` : ''}</p>
 
       <div className="pz-alan">
@@ -82,7 +79,7 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil }: Props)
           <label className="kucuk" htmlFor="pz-ara">Konu</label>
           {secili && <div className="pz-secili"><b>{secili.konu}</b><span className="kucuk">{dersYaz(secili)}</span></div>}
           <input id="pz-ara" value={ara} onChange={(e) => setAra(e.target.value)} placeholder="Konu ya da ders ara" autoComplete="off" />
-          <ul className="cizgili pz-konu-liste">
+          <ul className="cizgili pz-konu-liste" data-vaul-no-drag>
             {sonuclar.map((k) => (
               <li key={k.id}>
                 <button className={k.id === b.konu_id ? 'secili' : ''} onClick={() => set('konu_id', k.id)}>
@@ -125,6 +122,20 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil }: Props)
           </Bas>
         )}
       </div>
+    </>
+  )
+
+  if (altta) return <div className="pz-panel-govde" aria-label={taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}>{icerik}</div>
+  return (
+    <motion.aside
+      className="pz-panel"
+      initial={{ x: 40, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      exit={{ x: 40, opacity: 0 }}
+      transition={YAY_YUMUSAK}
+      aria-label={taslak.yeni ? 'Yeni blok' : 'Bloğu düzenle'}
+    >
+      {icerik}
     </motion.aside>
   )
 }

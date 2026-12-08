@@ -1,11 +1,11 @@
 // Koç paneli: plan düzenleyici (Gün / Hafta / Ay). Taslak hafta oluşturma, sürükle-bırak, yayınlama.
 import '../../stiller/koc-plan.css'
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Bas, YAY } from '../../bilesenler/ortak'
+import { AltPanel, Bas, YAY } from '../../bilesenler/ortak'
 import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
-import { useAyarlar, useOncelik } from '../../lib/hesap'
+import { cezaPuani, useAyarlar, useOncelik } from '../../lib/hesap'
 import { haftaOlustur } from '../../lib/plan'
 import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
 import type { PlanBlok } from '../../lib/tipler'
@@ -21,6 +21,19 @@ const GORUNUMLER: { id: Gorunum; ad: string }[] = [{ id: 'gun', ad: 'Gün' }, { 
 const oku = (k: string) => { try { return sessionStorage.getItem(k) } catch { return null } }
 const yaz = (k: string, v: string) => { try { sessionStorage.setItem(k, v) } catch { /* yok */ } }
 
+/** Ekran genişliği sorgusu (iPad'de düzenleme paneli alttan açılsın diye) */
+function useSorgu(q: string) {
+  const [e, setE] = useState(() => typeof matchMedia === 'function' && matchMedia(q).matches)
+  useEffect(() => {
+    const m = matchMedia(q)
+    const f = () => setE(m.matches)
+    f()
+    m.addEventListener('change', f)
+    return () => m.removeEventListener('change', f)
+  }, [q])
+  return e
+}
+
 export default function PlanDuzenleyici() {
   const v = useVeri()
   const a = useAyarlar()
@@ -30,6 +43,9 @@ export default function PlanDuzenleyici() {
   const [gorunum, setGorunum] = useState<Gorunum>(() => { const g = oku('koc-plan-gorunum'); return g === 'gun' || g === 'ay' ? g : 'hafta' })
   const [tarih, setTarih] = useState(() => oku('koc-plan-tarih') || bugunStr)
   const [panel, setPanel] = useState<BlokTaslak | null>(null)
+  const altta = useSorgu('(max-width: 1180px)')
+  const sonPanel = useRef<BlokTaslak | null>(null)
+  if (panel) sonPanel.current = panel
   const [onay, setOnay] = useState<'olustur' | 'sil' | null>(null)
   const [anim, setAnim] = useState<Map<string, number>>(() => new Map())
 
@@ -51,10 +67,11 @@ export default function PlanDuzenleyici() {
   const hSon = gunEkle(hb, 6)
   const haftaGunleri = useMemo(() => Array.from({ length: 7 }, (_, i) => gunEkle(hb, i)), [hb])
   const cezaGun = useMemo(() => {
-    const m = new Map<string, number>()
-    for (const c of v.Cezalar) m.set(c.tarih, (m.get(c.tarih) || 0) + c.puan)
-    return m
-  }, [v.Cezalar])
+    // Gün gün ceza: diğer ekranlarla aynı hesap (toplam dakika / 60 × saat başı ceza)
+    const gunluk = new Map<string, { dk: number }[]>()
+    for (const c of v.Cezalar) gunluk.set(c.tarih, [...(gunluk.get(c.tarih) || []), c])
+    return new Map([...gunluk.entries()].map(([t, l]) => [t, cezaPuani(l, a)]))
+  }, [v.Cezalar, a])
   const haftaBloklari = useMemo(() => v.Plan.filter((b) => b.tarih >= hb && b.tarih <= hSon), [v.Plan, hb, hSon])
   const taslaklar = useMemo(() => haftaBloklari.filter((b) => !b.yayinlandi), [haftaBloklari])
 
@@ -191,11 +208,17 @@ export default function PlanDuzenleyici() {
         </motion.div>
       </AnimatePresence>
 
-      <AnimatePresence>
-        {panel && (
-          <BlokForm key={panel.blok.id} taslak={panel} konular={v.Konular} kapat={panelKapat} kaydet={formKaydet} sil={formSil} />
-        )}
-      </AnimatePresence>
+      {altta ? (
+        <AltPanel acik={!!panel} kapat={panelKapat} baslik={sonPanel.current?.yeni ? 'Yeni blok' : 'Bloğu düzenle'}>
+          {sonPanel.current && <BlokForm key={sonPanel.current.blok.id} taslak={sonPanel.current} konular={v.Konular} kapat={panelKapat} kaydet={formKaydet} sil={formSil} altta />}
+        </AltPanel>
+      ) : (
+        <AnimatePresence>
+          {panel && (
+            <BlokForm key={panel.blok.id} taslak={panel} konular={v.Konular} kapat={panelKapat} kaydet={formKaydet} sil={formSil} />
+          )}
+        </AnimatePresence>
+      )}
     </div>
   )
 }

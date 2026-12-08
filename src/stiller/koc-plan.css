@@ -20,7 +20,7 @@
 .pz-ipucu { margin: 10px 0 12px; }
 
 /* ---- Zaman ızgarası ---- */
-.pz-izgara { --ruler: 52px; margin-top: 4px; }
+.pz-izgara { margin-top: 4px; }
 .pz-ust-sat { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: var(--ruler) 1fr; background: var(--kagit); border-bottom: 1px solid var(--murekkep); }
 .pz-basliklar { display: grid; }
 .pz-gun-baslik { display: flex; align-items: baseline; gap: 8px; padding: 8px 8px 6px; border-left: 1px solid var(--cizgi); }
@@ -45,7 +45,7 @@
 .pz-sutunlar > .pz-sutun:last-of-type { border-right: 1px solid var(--cizgi); }
 
 /* ---- Blok ---- */
-.pz-blok { position: absolute; padding: 1px 2px; z-index: 1; }
+.pz-blok { position: absolute; padding: 1px 2px; }
 .pz-blok.suruklenen { z-index: 20; cursor: grabbing; }
 .pz-blok.suruklenen .pz-blok-ic { opacity: 0.88; }
 .pz-blok-ic {
@@ -53,7 +53,7 @@
   padding: 3px 6px 3px 13px; background: var(--kagit);
   border: 1px solid var(--soluk); border-left: 0;
   font-size: 12px; line-height: 1.25;
-  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: grab; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none;
   will-change: transform;
 }
 .pz-blok-ic.taslak { border: 1px dashed var(--murekkep); border-left: 0; }
@@ -76,10 +76,15 @@
 .pz-blok-ic.genis .pz-blok-ust { flex: none; width: 170px; justify-content: flex-start; gap: 14px; font-size: 12.5px; }
 .pz-blok-ic.genis .pz-baslik { align-self: center; flex: 1; min-width: 0; -webkit-line-clamp: 1; line-clamp: 1; }
 .pz-blok-ic.genis .pz-alt { flex: none; font-size: 12.5px; order: 3; }
-.pz-boyut { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; cursor: ns-resize; touch-action: none; }
+.pz-boyut { position: absolute; left: 2px; right: 2px; bottom: 1px; height: 9px; z-index: 3; cursor: ns-resize; touch-action: none; }
 .pz-boyut::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 18px; height: 2px; margin-left: -9px; background: var(--soluk); opacity: 0; transition: opacity 0.15s; }
-.pz-blok-ic:hover .pz-boyut::after { opacity: 0.6; }
-@media (pointer: coarse) { .pz-boyut { height: 14px; } .pz-boyut::after { opacity: 0.5; } }
+.pz-blok:hover .pz-boyut::after { opacity: 0.6; }
+/* Dokunmatik: boyutlandırma tutamağı 44 px, sağ alt köşede (bloğun dışına taşar, taşıma alanı kalır) */
+@media (pointer: coarse) {
+  .pz-boyut { left: auto; right: 0; width: 48px; height: 44px; bottom: -14px; }
+  .pz-boyut::after { left: auto; right: 12px; bottom: 16px; margin: 0; width: 22px; height: 3px; opacity: 0.55; }
+}
+.pz-blok.tutuldu .pz-blok-ic { box-shadow: 0 0 0 2px var(--murekkep); }
 
 /* ---- Gölge kutu ---- */
 .pz-golge { position: absolute; z-index: 10; pointer-events: none; border: 1.5px dashed var(--murekkep); background: rgba(30, 36, 51, 0.07); padding: 3px 6px; font-size: 11px; color: var(--soluk); }
@@ -148,3 +153,58 @@
 /* Kısa blokta satırlar yarım kesilmesin: satır yüksekliği sabit, sığmayan alt satır tamamen gizlenir */
 .pz-blok-ic { line-height: 1.25; }
 .pz-blok-ic .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
+
+/* ---- Kaydırılan ızgara kabı: masaüstünde etkisiz ---- */
+.pz-kaydir { position: relative; --ruler: 52px; }
+
+/* ---- iPad yatay ve daha dar (<= 1180): panel alttan, bloklar öncelik sırasıyla ---- */
+@media (max-width: 1180px) {
+  .pz-kaydir { --ruler: 44px; }
+  .pz-ruler span { right: 6px; font-size: 10.5px; }
+  .pz-gun-baslik { flex-wrap: wrap; gap: 0 6px; }
+  .pz-gun-ad { font-size: 18px; }
+
+  /* öncelik: saat, konu adı, tür etiketi, ders. Satırlar sırayla dizilir, sığmayan tümden gizlenir */
+  .pz-izgara:not(.tek) .pz-blok-ic { padding: 2px 4px 2px 12px; font-size: 12px; }
+  .pz-izgara:not(.tek) .pz-blok-ust { display: contents; }
+  .pz-izgara:not(.tek) .pz-saat { order: 1; font-size: 11px; color: var(--soluk); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .pz-izgara:not(.tek) .pz-baslik { order: 2; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .pz-izgara:not(.tek) .pz-tip { order: 3; font-size: 10.5px; color: var(--soluk); white-space: nowrap; }
+  .pz-izgara:not(.tek) .pz-alt { order: 4; }
+  .pz-izgara:not(.tek) .pz-blok-ic.s1 .pz-saat,
+  .pz-izgara:not(.tek) .pz-blok-ic.s1 .pz-tip,
+  .pz-izgara:not(.tek) .pz-blok-ic.s1 .pz-alt,
+  .pz-izgara:not(.tek) .pz-blok-ic.s2 .pz-tip,
+  .pz-izgara:not(.tek) .pz-blok-ic.s2 .pz-alt,
+  .pz-izgara:not(.tek) .pz-blok-ic.s3 .pz-alt { display: none; }
+  .pz-izgara:not(.tek) .pz-blok-ic.s1 { justify-content: center; }
+
+  /* düzenleme paneli AltPanel içinde */
+  .pz-panel-govde { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; max-width: 640px; margin: 0 auto; }
+  .pz-panel-govde .pz-konu-liste { max-height: 28dvh; }
+  .pz-panel-govde .pz-panel-alt { position: sticky; bottom: 0; background: var(--kagit); padding: 10px 0 4px; margin-top: 4px; }
+  .pz-panel-govde input { min-height: 44px; }
+}
+
+/* ---- iPad dikey (<= 900): yatay kayan hafta, sütun >= 150 px, başlık ve saat cetveli sabit ---- */
+@media (max-width: 900px) {
+  .pz-kaydir {
+    overflow: auto; max-height: max(520px, calc(100dvh - 96px));
+    scroll-snap-type: x mandatory; scroll-padding-left: var(--ruler);
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    border-bottom: 1px solid var(--cizgi);
+  }
+  .pz-izgara:not(.tek) { min-width: calc(var(--ruler) + 7 * 150px); }
+  .pz-izgara:not(.tek) .pz-sutun { scroll-snap-align: start; }
+  .pz-ust-sat { z-index: 30; }
+  .pz-ruler-bos, .pz-ruler { position: sticky; left: 0; background: var(--kagit); }
+  .pz-ruler-bos { z-index: 31; }
+  .pz-ruler { z-index: 25; border-right: 1px solid var(--cizgi); }
+  .pz-gun-baslik { scroll-snap-align: start; }
+  .pz-izgara:not(.tek) .pz-gun-ad { font-size: 20px; }
+  /* sütun geniş: dar ekran düzeni yerine blok başlığı iki satıra çıkabilsin */
+  .pz-izgara:not(.tek) .pz-baslik { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+  .pz-izgara:not(.tek) .pz-blok-ic.s1 .pz-baslik,
+  .pz-izgara:not(.tek) .pz-blok-ic.s2 .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
+  .pz-izgara:not(.tek) .pz-blok-ic.s3 .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
+}

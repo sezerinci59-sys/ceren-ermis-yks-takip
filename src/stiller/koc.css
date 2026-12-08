@@ -19,7 +19,8 @@
 .koc-baslik { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .koc-baslik h1 { font: 400 36px/1.1 var(--el); }
 
-@media (max-width: 760px) {
+/* iPad dikey ve telefon: sol menü üst şeride iner, plan ızgarasına yer kalır */
+@media (max-width: 900px) {
   .koc { grid-template-columns: 1fr; }
   .koc-menu { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--cizgi); padding: 14px 0 6px; }
   .koc-menu nav { flex-direction: row; overflow-x: auto; }
