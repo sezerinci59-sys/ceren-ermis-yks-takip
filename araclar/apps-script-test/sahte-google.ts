@@ -192,11 +192,12 @@ export function sahteOrtamKur() {
     kilitSayisi: () => kilitSayisi,
     tablo: () => tablolar.get(ozellikler.get('SHEET_ID')!)!,
     giris: (pin: string) => post({ islem: 'giris', pin }),
-    /** kurulum yapar, varsayılan PIN'lerle iki oturum açar */
+    /** kurulum yapar; koç PIN'ini '222222' belirler, bağlantı koduyla öğrenci oturumu açar */
     hazir() {
       c.kurulum()
-      ozellikler.set('OGRENCI_PIN', '1111'); ozellikler.set('KOC_PIN', '2222')
-      const o = post({ islem: 'giris', pin: '1111' }), k = post({ islem: 'giris', pin: '2222' })
+      const k = post({ islem: 'kocPinBelirle', pin: '222222' })
+      const b = post({ islem: 'ogrenciBaglantisi', anahtar: k.anahtar })
+      const o = post({ islem: 'baglan', baglanti: b.baglanti })
       return { ogrenci: o.anahtar as string, koc: k.anahtar as string }
     },
   }

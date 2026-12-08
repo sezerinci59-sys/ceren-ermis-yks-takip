@@ -2,12 +2,15 @@
  * Ceren Ermiş YKS Takip — Google Apps Script sunucusu
  *
  * Bu dosyanın tamamını script.google.com'daki projeye yapıştır.
- * PIN'ler burada YAZMAZ. Script Properties'te saklanır:
- *   OGRENCI_PIN, KOC_PIN
+ * PIN burada YAZMAZ. Koç PIN'i uygulamadan ilk açılışta bir kez belirlenir ve Script Properties'te (KOC_PIN) saklanır.
+ * Öğrenci PIN kullanmaz: koç panelinden üretilen tek kullanımlık bağlantı linkiyle telefonu bağlanır.
  * İlk kurulumda "kurulum" fonksiyonunu bir kez çalıştır.
  */
 
-var OTURUM_GUN = 14; // giriş anahtarının geçerlilik süresi (gün)
+var OTURUM_GUN = 14; // koç oturumunun geçerlilik süresi (gün)
+var OGRENCI_OTURUM_GUN = 365; // bağlanan öğrenci telefonu bir yıl boyunca açık kalır
+var BAGLANTI_GUN = 7; // bağlantı linkinin geçerlilik süresi (gün), tek kullanımlık
+var PIN_BELIRLEME_GUN = 7; // koç PIN'i kurulumdan sonra en fazla bu kadar gün içinde belirlenebilir
 
 // Her sekme ve sütunları. Sıra önemli: Sheets'teki başlık satırı buna göre kurulur.
 var SEMA = {
@@ -68,11 +71,10 @@ function kurulum() {
     }
   });
 
-  if (!props.getProperty('OGRENCI_PIN')) props.setProperty('OGRENCI_PIN', 'DEGISTIR-1');
-  if (!props.getProperty('KOC_PIN')) props.setProperty('KOC_PIN', 'DEGISTIR-2');
+  if (!props.getProperty('KURULUM_ZAMANI')) props.setProperty('KURULUM_ZAMANI', String(Date.now()));
 
   Logger.log('Kurulum tamam. Tablo: ' + ss.getUrl());
-  Logger.log('Şimdi Proje Ayarları > Script Properties bölümünden OGRENCI_PIN ve KOC_PIN değerlerini değiştir.');
+  Logger.log('Şimdi Dağıt > Yeni dağıtım > Web uygulaması. Koç PIN\'ini uygulamanın koç sayfasından belirle.');
 }
 
 /* ---------- Giriş noktaları ---------- */
@@ -85,7 +87,11 @@ function doPost(e) {
   try {
     var istek = JSON.parse(e.postData.contents);
     var islem = istek.islem;
+    // Oturum gerektirmeyen işlemler
     if (islem === 'giris') return cevap(giris(istek.pin));
+    if (islem === 'durum') return cevap(sunucuDurumu());
+    if (islem === 'kocPinBelirle') return cevap(kocPinBelirle(istek.pin));
+    if (islem === 'baglan') return cevap(baglan(istek.baglanti));
 
     var rol = oturumRol(istek.anahtar);
     if (!rol) return cevap({ ok: false, hata: 'oturum' });
@@ -95,6 +101,9 @@ function doPost(e) {
       case 'yaz': return cevap(yaz(rol, istek.degisiklikler || []));
       case 'yukle': return cevap(yukle(istek));
       case 'cikis': return cevap(cikis(istek.anahtar));
+      case 'ogrenciBaglantisi': return cevap(rol === 'koc' ? ogrenciBaglantisi() : { ok: false, hata: 'yetki' });
+      case 'ogrenciCihazlariniCikar': return cevap(rol === 'koc' ? oturumlariKapat('ogrenci') : { ok: false, hata: 'yetki' });
+      case 'kocPinDegistir': return cevap(rol === 'koc' ? kocPinDegistir(istek.eski, istek.yeni) : { ok: false, hata: 'yetki' });
       default: return cevap({ ok: false, hata: 'bilinmeyen islem' });
     }
   } catch (err) {
@@ -115,18 +124,94 @@ function giris(pin) {
   var deneme = Number(cache.get('deneme') || 0);
   if (deneme >= 10) return { ok: false, hata: 'cok_deneme' };
 
-  var rol = null;
-  if (pin && pin === props.getProperty('OGRENCI_PIN')) rol = 'ogrenci';
-  else if (pin && pin === props.getProperty('KOC_PIN')) rol = 'koc';
-  if (!rol) {
+  var kocPin = props.getProperty('KOC_PIN');
+  if (!kocPin) return { ok: false, hata: 'pin_yok' };
+  if (!pin || pin !== kocPin) {
     cache.put('deneme', String(deneme + 1), 600);
     return { ok: false, hata: 'pin' };
   }
+  return oturumAc('koc', OTURUM_GUN);
+}
 
+function oturumAc(rol, gun) {
   var anahtar = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
-  var bitis = Date.now() + OTURUM_GUN * 86400000;
-  props.setProperty('OTURUM_' + anahtar, JSON.stringify({ rol: rol, bitis: bitis }));
+  var bitis = Date.now() + gun * 86400000;
+  PropertiesService.getScriptProperties().setProperty('OTURUM_' + anahtar, JSON.stringify({ rol: rol, bitis: bitis }));
   return { ok: true, rol: rol, anahtar: anahtar, bitis: bitis };
+}
+
+/** Uygulama açılışta sorar: koç PIN'i belirlenmiş mi? */
+function sunucuDurumu() {
+  return { ok: true, kocPinVar: !!PropertiesService.getScriptProperties().getProperty('KOC_PIN') };
+}
+
+/** Koç PIN'i ilk kez belirlenir (sadece henüz yoksa ve kurulumdan sonraki PIN_BELIRLEME_GUN içinde). */
+function kocPinBelirle(pin) {
+  var kilit = LockService.getScriptLock();
+  kilit.waitLock(10000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    if (props.getProperty('KOC_PIN')) return { ok: false, hata: 'pin_var' };
+    var kurulum = Number(props.getProperty('KURULUM_ZAMANI') || 0);
+    if (!kurulum || Date.now() - kurulum > PIN_BELIRLEME_GUN * 86400000) return { ok: false, hata: 'sure_doldu' };
+    if (!pin || String(pin).length < 6) return { ok: false, hata: 'pin_kisa' };
+    props.setProperty('KOC_PIN', String(pin));
+    return oturumAc('koc', OTURUM_GUN);
+  } finally {
+    kilit.releaseLock();
+  }
+}
+
+function kocPinDegistir(eski, yeni) {
+  var props = PropertiesService.getScriptProperties();
+  var cache = CacheService.getScriptCache();
+  var deneme = Number(cache.get('deneme') || 0);
+  if (deneme >= 10) return { ok: false, hata: 'cok_deneme' };
+  if (eski !== props.getProperty('KOC_PIN')) {
+    cache.put('deneme', String(deneme + 1), 600); // yanlış denemeler girişle aynı kilide sayılır
+    return { ok: false, hata: 'pin' };
+  }
+  if (!yeni || String(yeni).length < 6) return { ok: false, hata: 'pin_kisa' };
+  props.setProperty('KOC_PIN', String(yeni));
+  oturumlariKapat('koc'); // eski PIN'le açılmış koç oturumları kapanır
+  return { ok: true };
+}
+
+/** Koç, öğrencinin telefonu için tek kullanımlık bağlantı linki üretir. */
+function ogrenciBaglantisi() {
+  var kod = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+  var bitis = Date.now() + BAGLANTI_GUN * 86400000;
+  PropertiesService.getScriptProperties().setProperty('BAGLANTI_' + kod, String(bitis));
+  return { ok: true, baglanti: kod, bitis: bitis };
+}
+
+/** Öğrenci telefonu linki açınca: link geçerliyse silinir (tek kullanım) ve uzun ömürlü öğrenci oturumu açılır. */
+function baglan(kod) {
+  var kilit = LockService.getScriptLock();
+  kilit.waitLock(10000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    if (!kod) return { ok: false, hata: 'baglanti' };
+    var bitis = Number(props.getProperty('BAGLANTI_' + kod) || 0);
+    if (!bitis) return { ok: false, hata: 'baglanti' };
+    props.deleteProperty('BAGLANTI_' + kod);
+    if (bitis < Date.now()) return { ok: false, hata: 'baglanti_eski' };
+    return oturumAc('ogrenci', OGRENCI_OTURUM_GUN);
+  } finally {
+    kilit.releaseLock();
+  }
+}
+
+/** Belirli roldeki (ya da hepsindeki) oturumları kapatır. */
+function oturumlariKapat(rol) {
+  var props = PropertiesService.getScriptProperties();
+  var tum = props.getProperties();
+  Object.keys(tum).forEach(function (k) {
+    if (k.indexOf('OTURUM_') !== 0) return;
+    if (!rol) { props.deleteProperty(k); return; }
+    try { if (JSON.parse(tum[k]).rol === rol) props.deleteProperty(k); } catch (e) { props.deleteProperty(k); }
+  });
+  return { ok: true };
 }
 
 function oturumRol(anahtar) {
@@ -144,12 +229,17 @@ function cikis(anahtar) {
   return { ok: true };
 }
 
-/** PIN değiştirince eski oturumları kapatmak için elle çalıştır. */
+/** Bütün oturumları kapatmak için Apps Script'ten elle çalıştır (acil durum). */
 function tumOturumlariKapat() {
+  oturumlariKapat();
+}
+
+/** Koç PIN'ini unutursan Apps Script'ten elle çalıştır: PIN silinir, 7 gün içinde uygulamadan yeniden belirlenir. */
+function kocPiniSifirla() {
   var props = PropertiesService.getScriptProperties();
-  Object.keys(props.getProperties()).forEach(function (k) {
-    if (k.indexOf('OTURUM_') === 0) props.deleteProperty(k);
-  });
+  props.deleteProperty('KOC_PIN');
+  props.setProperty('KURULUM_ZAMANI', String(Date.now()));
+  oturumlariKapat('koc');
 }
 
 /* ---------- Veri ---------- */

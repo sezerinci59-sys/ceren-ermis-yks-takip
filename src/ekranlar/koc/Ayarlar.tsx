@@ -6,6 +6,7 @@ import { Bas } from '../../bilesenler/ortak'
 import { kaydet } from '../../lib/depo'
 import { ayarSatiri, netYaz, useAyarlar, type Ayarlar as AyarTipi, type GunSaati } from '../../lib/hesap'
 import '../../stiller/koc-sayfalar.css'
+import OgrenciTelefonu from './OgrenciTelefonu'
 
 const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
 const KISA = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
@@ -258,12 +259,7 @@ export default function Ayarlar() {
         )
       })() : <p className="ks-bos">Öğrenci henüz tanışma ekranını doldurmadı.</p>}
 
-      <div className="bolum"><h2>PIN değiştirme</h2></div>
-      <p className="ks-pin">
-        PIN'ler bu ekrandan değişmez, çünkü güvenlik için uygulamada değil sunucuda saklanır. Değiştirmek için <b>KURULUM.md</b> dosyasındaki PIN adımına bak. Kısaca:
-        Apps Script projesini aç, <b>Proje Ayarları</b>'na gir, en altta <b>Komut dosyası özellikleri</b>'nde öğrenci ve koç PIN'lerini düzenle, kaydet.
-        Yeni PIN hemen geçerli olur, eski oturumlar bir süre açık kalabilir.
-      </p>
+      <OgrenciTelefonu />
     </div>
   )
 }

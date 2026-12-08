@@ -199,3 +199,12 @@
   .ks-dh-yerlesim.analizli .ks-iki { grid-template-columns: minmax(0, 1fr); }
   .ks-dh-yan { margin-top: 0; padding-top: 0; border-top: 0; border-left: 1px solid var(--cizgi); padding-left: 28px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
+
+/* Öğrenci telefonu bağlama ve koç PIN'i */
+.ot-alan { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; max-width: 640px; }
+.ot-link { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ot-link input { font-size: 13px; color: var(--soluk); }
+.ot-dugmeler, .ot-cikar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ot-pin { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; max-width: 640px; }
+.ot-pin label { display: flex; flex-direction: column; gap: 2px; min-width: 200px; }
+.ot-not { margin-top: 10px; max-width: 640px; }

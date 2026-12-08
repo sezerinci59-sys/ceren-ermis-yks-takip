@@ -3,8 +3,9 @@
 
 import type { Degisiklik, Rol } from './tipler'
 import { anahtarAlan, SEMA } from './sema'
+import { API_ADRESI } from '../yapilandirma'
 
-const URL_ = (import.meta.env?.VITE_API_URL as string | undefined)?.trim() || ''
+const URL_ = (import.meta.env?.VITE_API_URL as string | undefined)?.trim() || API_ADRESI.trim()
 export const denemeModu = !URL_
 
 export const DENEME_PIN = { ogrenci: '1111', koc: '2222' }
@@ -34,9 +35,49 @@ function kontrol(c: Cevap): Cevap {
   return c
 }
 
-export async function girisIstek(pin: string): Promise<{ rol: Rol; anahtar: string; bitis: number }> {
-  const c = kontrol(await istek({ islem: 'giris', pin }))
-  return { rol: c.rol as Rol, anahtar: c.anahtar as string, bitis: c.bitis as number }
+export type OturumCevabi = { rol: Rol; anahtar: string; bitis: number }
+const oturumdan = (c: Cevap): OturumCevabi => ({ rol: c.rol as Rol, anahtar: c.anahtar as string, bitis: c.bitis as number })
+
+/** Koç PIN'iyle giriş */
+export async function girisIstek(pin: string): Promise<OturumCevabi> {
+  return oturumdan(kontrol(await istek({ islem: 'giris', pin })))
+}
+
+/** Sunucu durumu: koç PIN'i belirlenmiş mi? */
+export async function durumIstek(): Promise<{ kocPinVar: boolean }> {
+  const c = kontrol(await istek({ islem: 'durum' }))
+  return { kocPinVar: !!c.kocPinVar }
+}
+
+/** Koç PIN'ini ilk kez belirle (sadece henüz yoksa) */
+export async function kocPinBelirleIstek(pin: string): Promise<OturumCevabi> {
+  return oturumdan(kontrol(await istek({ islem: 'kocPinBelirle', pin })))
+}
+
+/** Öğrenci telefonu: bağlantı linkindeki kodla oturum aç (tek kullanımlık) */
+export async function baglanIstek(baglanti: string): Promise<OturumCevabi> {
+  return oturumdan(kontrol(await istek({ islem: 'baglan', baglanti })))
+}
+
+/** Koç: öğrenci telefonu için tek kullanımlık bağlantı kodu üret */
+export async function ogrenciBaglantisiIstek(anahtar: string): Promise<{ baglanti: string; bitis: number }> {
+  const c = kontrol(await istek({ islem: 'ogrenciBaglantisi', anahtar }))
+  return { baglanti: c.baglanti as string, bitis: c.bitis as number }
+}
+
+/** Koç: bağlı bütün öğrenci telefonlarını çıkar */
+export async function ogrenciCihazlariniCikarIstek(anahtar: string) {
+  kontrol(await istek({ islem: 'ogrenciCihazlariniCikar', anahtar }))
+}
+
+/** Koç PIN'ini değiştir */
+export async function kocPinDegistirIstek(anahtar: string, eski: string, yeni: string) {
+  kontrol(await istek({ islem: 'kocPinDegistir', anahtar, eski, yeni }))
+}
+
+/** Öğrencinin telefonda açacağı bağlantı linki */
+export function baglantiLinki(kod: string): string {
+  return `${location.origin}${location.pathname}#/baglan/${kod}`
 }
 
 export async function hepsiIstek(anahtar: string) {
@@ -79,6 +120,15 @@ async function demoSunucu(g: Record<string, unknown>): Promise<Cevap> {
     if (!rol) return { ok: false, hata: 'pin' }
     return { ok: true, rol, anahtar: `demo-${rol}`, bitis: Date.now() + 14 * 864e5 }
   }
+  if (islem === 'durum') return { ok: true, kocPinVar: true }
+  if (islem === 'kocPinBelirle') return { ok: false, hata: 'pin_var' }
+  if (islem === 'baglan') {
+    const kod = String(g.baglanti || '')
+    const kullanilan = JSON.parse(localStorage.getItem('yks-demo-baglanti') || '[]') as string[]
+    if (!kod.startsWith('demo') || kullanilan.includes(kod)) return { ok: false, hata: 'baglanti' }
+    localStorage.setItem('yks-demo-baglanti', JSON.stringify([...kullanilan, kod]))
+    return { ok: true, rol: 'ogrenci', anahtar: 'demo-ogrenci', bitis: Date.now() + 365 * 864e5 }
+  }
   const anahtar = String(g.anahtar || '')
   if (!anahtar.startsWith('demo-')) return { ok: false, hata: 'oturum' }
   const db = demoOku()
@@ -104,5 +154,10 @@ async function demoSunucu(g: Record<string, unknown>): Promise<Cevap> {
     return { ok: true, dosya_id: '' }
   }
   if (islem === 'cikis') return { ok: true }
+  if (islem === 'ogrenciBaglantisi') {
+    if (anahtar !== 'demo-koc') return { ok: false, hata: 'yetki' }
+    return { ok: true, baglanti: 'demo' + Math.random().toString(36).slice(2, 14), bitis: Date.now() + 7 * 864e5 }
+  }
+  if (islem === 'ogrenciCihazlariniCikar' || islem === 'kocPinDegistir') return anahtar === 'demo-koc' ? { ok: true } : { ok: false, hata: 'yetki' }
   return { ok: false, hata: 'bilinmeyen islem' }
 }

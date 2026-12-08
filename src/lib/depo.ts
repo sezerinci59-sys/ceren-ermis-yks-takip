@@ -6,7 +6,7 @@
 import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
-import { cikisIstek, girisIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
+import { baglanIstek, cikisIstek, girisIstek, kocPinBelirleIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
 
@@ -115,12 +115,26 @@ export async function baslat() {
 
 /* ---------- Giriş / çıkış ---------- */
 
-export async function girisYap(pin: string): Promise<Rol> {
-  const o = await girisIstek(pin)
+async function oturumKur(o: Oturum): Promise<Rol> {
   ayarla({ oturum: o })
   await tazele()
   gonder()
   return o.rol
+}
+
+/** Koç PIN'iyle giriş (deneme modunda öğrenci PIN'i de kabul edilir) */
+export async function girisYap(pin: string): Promise<Rol> {
+  return oturumKur(await girisIstek(pin))
+}
+
+/** Öğrenci telefonu: koçun gönderdiği linkteki kodla bağlan */
+export async function baglan(kod: string): Promise<Rol> {
+  return oturumKur(await baglanIstek(kod))
+}
+
+/** İlk kurulum: koç PIN'ini belirle ve giriş yap */
+export async function kocPinBelirle(pin: string): Promise<Rol> {
+  return oturumKur(await kocPinBelirleIstek(pin))
 }
 
 export async function cikisYap() {

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { lazy, memo, Suspense } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
+import Baglan from './ekranlar/Baglan'
 import Giris from './ekranlar/Giris'
 import Bugun from './ekranlar/ogrenci/Bugun'
 import { durumAl, useDurum } from './lib/depo'
@@ -43,8 +44,10 @@ if (typeof window !== 'undefined') {
 
 export default function App() {
   const d = useDurum()
+  // Adres değişince (ör. uygulama açıkken bağlantı linki açıldı) yeniden çizilsin
+  const konum = useLocation()
   if (!d.hazir) return null
-  if (!d.oturum) return <Giris />
+  if (!d.oturum) return konum.pathname.startsWith('/baglan/') ? <Baglan key={konum.pathname} /> : <Giris key={konum.pathname.startsWith('/koc') ? 'koc' : 'ogr'} />
   return (
     <>
       <SenkronIsareti />

@@ -1,17 +1,19 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { sahteOrtamKur, type Ortam } from './sahte-google'
 import { SEMA as ISTEMCI_SEMA, veriDuzelt } from '../../src/lib/sema'
 
 let o: Ortam
 let a: { ogrenci: string; koc: string }
 beforeEach(() => { o = sahteOrtamKur(); a = o.hazir() })
+afterEach(() => { vi.restoreAllMocks() })
+const GUN = 86400000
 
 const yaz = (anahtar: string, degisiklikler: unknown[]) => o.post({ islem: 'yaz', anahtar, degisiklikler })
 const hepsi = (anahtar = a.koc) => o.post({ islem: 'hepsi', anahtar }).veri
 const kaydet = (sekme: string, satir: Record<string, unknown>) => ({ tip: 'kaydet', sekme, satir })
 
 describe('1 kurulum', () => {
-  it('sekmeler, başlıklar, klasörler, PIN varsayılanları', () => {
+  it('sekmeler, başlıklar, klasörler, KURULUM_ZAMANI (PIN yazılmaz)', () => {
     const o2 = sahteOrtamKur(); o2.ctx.kurulum()
     const t = o2.tablo()
     for (const [ad, sut] of Object.entries(o2.ctx.SEMA as Record<string, string[]>)) {
@@ -21,14 +23,15 @@ describe('1 kurulum', () => {
       expect(sh.donduruldu).toBe(1)
     }
     expect(t.getSheetByName('Sayfa1')).toBeNull()
-    expect(o2.ozellikler.get('OGRENCI_PIN')).toBe('DEGISTIR-1')
-    expect(o2.ozellikler.get('KOC_PIN')).toBe('DEGISTIR-2')
+    expect(o2.ozellikler.has('OGRENCI_PIN')).toBe(false)
+    expect(o2.ozellikler.has('KOC_PIN')).toBe(false)
+    expect(Math.abs(Number(o2.ozellikler.get('KURULUM_ZAMANI')) - Date.now())).toBeLessThan(5000)
     for (const k of ['KLASOR_ANA', 'KLASOR_YANLISLAR', 'KLASOR_KAYNAKLAR', 'KLASOR_DENEMELER']) expect(o2.ozellikler.get(k)).toBeTruthy()
     expect(o2.dosyalar.get(t.id)!.ebeveyn!.id).toBe(o2.ozellikler.get('KLASOR_ANA'))
   })
   it('ikinci çalıştırma idempotent, PIN ve veri bozulmaz', () => {
     yaz(a.koc, [kaydet('Istekler', { id: 'i1', metin: 'x' })])
-    o.ozellikler.set('OGRENCI_PIN', 'benim')
+    o.ozellikler.set('KOC_PIN', 'benimpin')
     const oncekiOz = JSON.stringify([...o.ozellikler].filter(([k]) => !k.startsWith('OTURUM_')))
     const sekmeSayisi = o.tablo().getSheets().length
     o.ctx.kurulum()
@@ -41,26 +44,161 @@ describe('1 kurulum', () => {
 })
 
 describe('2 giris', () => {
-  it('doğru PIN rol + anahtar döner', () => {
-    const r = o.giris('1111'), k = o.giris('2222')
-    expect(r).toMatchObject({ ok: true, rol: 'ogrenci' }); expect(r.anahtar.length).toBeGreaterThan(30)
-    expect(k).toMatchObject({ ok: true, rol: 'koc' }); expect(r.bitis).toBeGreaterThan(Date.now())
+  it('doğru koç PIN rol + anahtar döner', () => {
+    const k = o.giris('222222')
+    expect(k).toMatchObject({ ok: true, rol: 'koc' }); expect(k.anahtar.length).toBeGreaterThan(30)
+    expect(k.bitis).toBeGreaterThan(Date.now())
+    expect(o.post({ islem: 'hepsi', anahtar: k.anahtar }).rol).toBe('koc')
   })
   it('yanlış PIN ve boş PIN: pin hatası', () => {
     expect(o.giris('0000')).toEqual({ ok: false, hata: 'pin' })
     expect(o.giris('')).toEqual({ ok: false, hata: 'pin' })
   })
-  it('10 yanlıştan sonra cok_deneme (doğru PIN dahil)', () => {
-    const t = sahteOrtamKur(); t.hazir(); t.onbellek.clear() // hazir() 2 başarılı giriş yaptı; sayaç sıfırlanır
-    for (let i = 0; i < 10; i++) expect(t.giris('x' + i).hata).toBe('pin')
-    expect(t.giris('x').hata).toBe('cok_deneme')
-    expect(t.giris('1111').hata).toBe('cok_deneme')
+  it('öğrenci PIN\'iyle giriş artık mümkün değil', () => {
+    for (const p of ['1111', 'DEGISTIR-1']) expect(o.giris(p)).toEqual({ ok: false, hata: 'pin' })
+    o.ozellikler.set('OGRENCI_PIN', '1111') // eski mülk elle yazılsa bile kullanılmaz
+    expect(o.giris('1111')).toEqual({ ok: false, hata: 'pin' })
   })
-  it('başarılı girişler sayaca yazılmaz (öğrenci ve koç sık girse de kilitlenmez)', () => {
-    const t = sahteOrtamKur(); t.hazir(); t.onbellek.clear()
-    for (let i = 0; i < 20; i++) expect(t.giris(i % 2 ? '1111' : '2222').ok).toBe(true)
-    for (let i = 0; i < 9; i++) t.giris('yanlis')
-    expect(t.giris('1111').ok).toBe(true) // 9 yanlıştan sonra doğru PIN hâlâ girer
+  it('10 yanlıştan sonra cok_deneme (doğru PIN dahil)', () => {
+    o.onbellek.clear()
+    for (let i = 0; i < 10; i++) expect(o.giris('x' + i).hata).toBe('pin')
+    expect(o.giris('x').hata).toBe('cok_deneme')
+    expect(o.giris('222222').hata).toBe('cok_deneme')
+  })
+  it('başarılı girişler sayaca yazılmaz', () => {
+    o.onbellek.clear()
+    for (let i = 0; i < 20; i++) expect(o.giris('222222').ok).toBe(true)
+    for (let i = 0; i < 9; i++) o.giris('yanlis')
+    expect(o.giris('222222').ok).toBe(true)
+  })
+})
+
+describe('2a durum ve pin_yok', () => {
+  it('durum: PIN yokken kocPinVar false, belirlenince true', () => {
+    const t = sahteOrtamKur(); t.ctx.kurulum()
+    expect(t.post({ islem: 'durum' })).toEqual({ ok: true, kocPinVar: false })
+    t.post({ islem: 'kocPinBelirle', pin: '123456' })
+    expect(t.post({ islem: 'durum' })).toEqual({ ok: true, kocPinVar: true })
+    expect(o.post({ islem: 'durum' })).toEqual({ ok: true, kocPinVar: true })
+  })
+  it('KOC_PIN yoksa giris pin_yok döner (boş PIN dahil)', () => {
+    const t = sahteOrtamKur(); t.ctx.kurulum()
+    expect(t.giris('123456')).toEqual({ ok: false, hata: 'pin_yok' })
+    expect(t.giris('')).toEqual({ ok: false, hata: 'pin_yok' })
+  })
+})
+
+describe('2b kocPinBelirle', () => {
+  const taze = () => { const t = sahteOrtamKur(); t.ctx.kurulum(); return t }
+  it('kısa PIN reddedilir, PIN yazılmaz', () => {
+    const t = taze()
+    for (const p of ['12345', '', undefined]) expect(t.post({ islem: 'kocPinBelirle', pin: p })).toEqual({ ok: false, hata: 'pin_kisa' })
+    expect(t.ozellikler.has('KOC_PIN')).toBe(false)
+  })
+  it('başarı: koç oturumu döner ve PIN ile girilebilir', () => {
+    const t = taze()
+    const r = t.post({ islem: 'kocPinBelirle', pin: '654321' })
+    expect(r).toMatchObject({ ok: true, rol: 'koc' })
+    expect(t.post({ islem: 'hepsi', anahtar: r.anahtar }).rol).toBe('koc')
+    expect(t.giris('654321').ok).toBe(true)
+  })
+  it('ikinci kez pin_var, PIN değişmez', () => {
+    expect(o.post({ islem: 'kocPinBelirle', pin: '999999' })).toEqual({ ok: false, hata: 'pin_var' })
+    expect(o.giris('222222').ok).toBe(true)
+    expect(o.giris('999999').hata).toBe('pin')
+  })
+  it('7 günden sonra sure_doldu; 7 gün içinde (6 gün) çalışır', () => {
+    const t = taze(); const z = Number(t.ozellikler.get('KURULUM_ZAMANI'))
+    const now = vi.spyOn(Date, 'now')
+    now.mockReturnValue(z + 8 * GUN)
+    expect(t.post({ islem: 'kocPinBelirle', pin: '123456' })).toEqual({ ok: false, hata: 'sure_doldu' })
+    expect(t.ozellikler.has('KOC_PIN')).toBe(false)
+    now.mockReturnValue(z + 6 * GUN)
+    expect(t.post({ islem: 'kocPinBelirle', pin: '123456' }).ok).toBe(true)
+  })
+  it('KURULUM_ZAMANI yoksa sure_doldu', () => {
+    const t = sahteOrtamKur(); t.ctx.kurulum(); t.ozellikler.delete('KURULUM_ZAMANI')
+    expect(t.post({ islem: 'kocPinBelirle', pin: '123456' }).hata).toBe('sure_doldu')
+  })
+  it('kurulum tekrar çalışınca KURULUM_ZAMANI değişmez', () => {
+    const t = taze(); const z = t.ozellikler.get('KURULUM_ZAMANI')
+    vi.spyOn(Date, 'now').mockReturnValue(Number(z) + 3 * GUN)
+    t.ctx.kurulum()
+    expect(t.ozellikler.get('KURULUM_ZAMANI')).toBe(z)
+  })
+})
+
+describe('2c öğrenci bağlantısı', () => {
+  it('ogrenciBaglantisi sadece koç; öğrenci yetki hatası alır', () => {
+    expect(o.post({ islem: 'ogrenciBaglantisi', anahtar: a.ogrenci })).toEqual({ ok: false, hata: 'yetki' })
+    expect(o.post({ islem: 'ogrenciBaglantisi' }).hata).toBe('oturum')
+    const r = o.post({ islem: 'ogrenciBaglantisi', anahtar: a.koc })
+    expect(r.ok).toBe(true); expect(r.baglanti.length).toBeGreaterThan(30)
+    expect(r.bitis).toBeGreaterThan(Date.now() + 6 * GUN); expect(r.bitis).toBeLessThanOrEqual(Date.now() + 7 * GUN)
+  })
+  const kod = () => o.post({ islem: 'ogrenciBaglantisi', anahtar: a.koc }).baglanti as string
+  it('baglan geçerli kodla 365 günlük öğrenci oturumu açar', () => {
+    const r = o.post({ islem: 'baglan', baglanti: kod() })
+    expect(r).toMatchObject({ ok: true, rol: 'ogrenci' })
+    expect(r.bitis).toBeGreaterThan(Date.now() + 364 * GUN); expect(r.bitis).toBeLessThanOrEqual(Date.now() + 365 * GUN)
+    expect(o.post({ islem: 'hepsi', anahtar: r.anahtar }).rol).toBe('ogrenci')
+    expect(yaz(r.anahtar, [kaydet('Hedefler', { id: 'h' })]).ok).toBe(false)
+  })
+  it('aynı kod ikinci kez baglanti (tek kullanım)', () => {
+    const k = kod()
+    expect(o.post({ islem: 'baglan', baglanti: k }).ok).toBe(true)
+    expect(o.post({ islem: 'baglan', baglanti: k })).toEqual({ ok: false, hata: 'baglanti' })
+  })
+  it('süresi geçmiş kod baglanti_eski ve tüketilir', () => {
+    const k = kod()
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 8 * GUN)
+    expect(o.post({ islem: 'baglan', baglanti: k })).toEqual({ ok: false, hata: 'baglanti_eski' })
+    expect(o.ozellikler.has('BAGLANTI_' + k)).toBe(false)
+    expect(o.post({ islem: 'baglan', baglanti: k }).hata).toBe('baglanti')
+  })
+  it('uydurma / boş kod baglanti', () => {
+    for (const k of ['uydurma', '', undefined, 'OTURUM_x']) expect(o.post({ islem: 'baglan', baglanti: k })).toEqual({ ok: false, hata: 'baglanti' })
+  })
+  it('öğrenci oturum anahtarı bağlantı kodu olarak kullanılamaz', () => {
+    expect(o.post({ islem: 'baglan', baglanti: a.ogrenci }).hata).toBe('baglanti')
+  })
+  it('ogrenciCihazlariniCikar öğrenci oturumlarını kapatır, koçunkini kapatmaz', () => {
+    const o2 = o.post({ islem: 'baglan', baglanti: kod() }).anahtar
+    expect(o.post({ islem: 'ogrenciCihazlariniCikar', anahtar: a.ogrenci })).toEqual({ ok: false, hata: 'yetki' })
+    expect(o.post({ islem: 'hepsi', anahtar: a.ogrenci }).ok).toBe(true)
+    expect(o.post({ islem: 'ogrenciCihazlariniCikar', anahtar: a.koc })).toEqual({ ok: true })
+    for (const k of [a.ogrenci, o2]) expect(o.post({ islem: 'hepsi', anahtar: k }).hata).toBe('oturum')
+    expect(o.post({ islem: 'hepsi', anahtar: a.koc }).ok).toBe(true)
+  })
+})
+
+describe('2d kocPinDegistir ve kocPiniSifirla', () => {
+  it('eski PIN yanlışsa pin; yeni kısaysa pin_kisa; öğrenci yetki', () => {
+    expect(o.post({ islem: 'kocPinDegistir', anahtar: a.koc, eski: 'yanlis', yeni: '777777' })).toEqual({ ok: false, hata: 'pin' })
+    expect(o.post({ islem: 'kocPinDegistir', anahtar: a.koc, eski: '222222', yeni: '123' })).toEqual({ ok: false, hata: 'pin_kisa' })
+    expect(o.post({ islem: 'kocPinDegistir', anahtar: a.ogrenci, eski: '222222', yeni: '777777' })).toEqual({ ok: false, hata: 'yetki' })
+    expect(o.giris('222222').ok).toBe(true)
+  })
+  it('doğruysa yeni PIN çalışır, eski çalışmaz, eski koç oturumları kapanır, öğrenci kalır', () => {
+    expect(o.post({ islem: 'kocPinDegistir', anahtar: a.koc, eski: '222222', yeni: '777777' })).toEqual({ ok: true })
+    expect(o.post({ islem: 'hepsi', anahtar: a.koc }).hata).toBe('oturum')
+    expect(o.post({ islem: 'hepsi', anahtar: a.ogrenci }).ok).toBe(true)
+    expect(o.giris('222222').hata).toBe('pin')
+    expect(o.giris('777777').ok).toBe(true)
+  })
+  it('kocPiniSifirla: PIN ve koç oturumları gider, yeniden belirlenebilir', () => {
+    o.ctx.kocPiniSifirla()
+    expect(o.post({ islem: 'durum' }).kocPinVar).toBe(false)
+    expect(o.giris('222222').hata).toBe('pin_yok')
+    expect(o.post({ islem: 'hepsi', anahtar: a.koc }).hata).toBe('oturum')
+    expect(o.post({ islem: 'hepsi', anahtar: a.ogrenci }).ok).toBe(true)
+    expect(o.post({ islem: 'kocPinBelirle', pin: '888888' })).toMatchObject({ ok: true, rol: 'koc' })
+    expect(o.giris('888888').ok).toBe(true)
+  })
+  it('kocPiniSifirla süresi dolmuş kurulumdan sonra da yeniden belirlemeye izin verir', () => {
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 30 * GUN)
+    o.ctx.kocPiniSifirla()
+    expect(o.post({ islem: 'kocPinBelirle', pin: '888888' }).ok).toBe(true)
   })
 })
 

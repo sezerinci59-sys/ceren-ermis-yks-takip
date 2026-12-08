@@ -4,8 +4,8 @@ Bu uygulama senin çalışma defterin. Ne çalıştığını, yanlışlarını v
 
 ## Telefona kur
 
-Linki Safari'de aç: https://sezerinci59-sys.github.io/ceren-ermis-yks-takip/
-Alttaki paylaş simgesine bas, sonra **Ana Ekrana Ekle**. Artık normal uygulama gibi açılır. PIN'ini gir; bir kere girmen yeterli.
+Koçun sana WhatsApp'tan bir **bağlantı linki** gönderir. Linki telefonunda Safari'de **bir kez** aç; uygulama kendiliğinden açılır, PIN yok. Sonra alttaki paylaş simgesine bas, **Ana Ekrana Ekle**. Artık normal uygulama gibi açılır.
+Link tek kullanımlık; başkasıyla paylaşma. Telefonun değişirse koçundan yeni link iste.
 
 ## İlk giriş: tanışma
 
