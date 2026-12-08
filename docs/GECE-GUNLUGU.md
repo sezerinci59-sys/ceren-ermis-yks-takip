@@ -70,3 +70,15 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 - Puanlama tur 2 sürüyor (Opus denetçi).
 - **Pazar taslağı:** Pazar günü gelecek hafta boşsa uygulama kendiliğinden taslak hafta hazırlıyor (47 blok; yayınlanmaz, koç yayınlar). Kimlikler sabit: iki cihaz aynı anda açsa aynı taslak çıkıyor, çift kayıt yok. Test: Pazar 47 blok, Pazartesi 0, hafta doluysa 0, iki çalıştırmada aynı kimlikler.
 - **Raporu kopyala:** koç haftalık özetinde tek düğmeyle WhatsApp'a yapıştırılacak sade rapor (çalışma süresi, soru ve doğruluk, plan oranı, ceza, en çok yanlış 3 konu, son TYT/AYT denemesi). Pano içeriği Playwright ile okunarak doğrulandı.
+
+### Tur 6 (8 Aralık, ~00.50 UTC)
+- **Puanlama tur 2: 91/100** (tur 1: 74). Alanlar: tasarım 18, işlev 17, kullanım 14, performans 15, akıcılık 9, Türkçe/erişilebilirlik 9, veri 9. Tur 1 sorunlarının hepsi düzelmiş ya da büyük ölçüde düzelmiş (haksız ceza, Şimdi satırı, 44 px, fosfor anlamları, damga uzun görevleri, videolar).
+- Tur 2 bulgularına göre düzeltilen:
+  - **Ceza toplamı** blok blok yuvarlanmıyor; toplam dakikadan hesaplanıyor (örnek: 5,5 yerine doğru değer 5,7).
+  - **Aktarma mesajı** artık gerçeği yazıyor: "Yapılmayanlar aktarıldı: 2 blok bugüne, 1 blok Perşembe gününe."
+  - **Gün sonu sınırı:** aktarılan blok gece video bloğundan (yoksa 23.00'ten) önce bitmeli, sığmazsa sonraki güne; gece yarısına blok yığılmıyor. Test: 9 blokluk senaryoda çakışma 0.
+  - **"dünden kaldı"** kırmızı değil, soluk mürekkep (kırmızı azaldı).
+  - **Dokunma alanı:** "Konu ara" 346x44, Videolar "geri" 44x44 (ölçüldü).
+  - **Giriş ekranında grafik paketi inmiyor:** arka plan ön yüklemesi sadece giriş yapılmışsa, grafik (Denemeler) sadece açılınca.
+- **Düzeltilmeyen, bilinçli:** el yazısında "r" harfinin "n"ye benzemesi. Arşivdeki üç Mutlu sürümünde de aynı; bu, MEB bitişik eğik yazısının standart "r"si. Fontu kullanıcı seçti, değiştirilmedi.
+- Not: yerel testte görünen 3 istek hatası i.ytimg.com (YouTube küçük resimleri) — bu sunucunun ağ kısıtı, telefonda sorun değil.

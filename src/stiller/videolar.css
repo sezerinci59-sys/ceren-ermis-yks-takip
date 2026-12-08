@@ -56,3 +56,6 @@
 .vd-blok-sor p { font-size: 14px; margin-bottom: 10px; }
 .vd-blok-sor .panel-dugmeler { display: flex; gap: 10px; }
 .vd-blok-sor .panel-dugmeler .dugme { flex: 1; }
+
+/* Dokunma alanı en az 44 px (puanlama tur 2) */
+.vd-geri { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; }

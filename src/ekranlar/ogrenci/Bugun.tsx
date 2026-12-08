@@ -8,7 +8,7 @@ import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
 import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
-import { bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
+import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
 import { ilkIzlenmemis, useIzlenenler, useKonuVideolari } from '../../lib/videolar'
@@ -107,9 +107,21 @@ export default function Bugun() {
   /* Dünün cezası */
   const dunCeza = useMemo(() => {
     const dun = v.Cezalar.filter((c) => c.tarih === gunEkle(bugunStr, -1))
-    return { dk: dun.reduce((t, c) => t + c.dk, 0), puan: dun.reduce((t, c) => t + c.puan, 0), n: dun.length }
+    const dk = dun.reduce((t, c) => t + c.dk, 0)
+    // Puan toplam dakikadan hesaplanır (blok blok yuvarlama toplamı kaydırmasın)
+    const oran = dun.length ? dun.reduce((t, c) => t + c.puan, 0) / Math.max(1, dk) : 0
+    return { dk, puan: Math.round(dk * oran * 10) / 10, n: dun.length }
   }, [v.Cezalar, bugunStr])
-  const devirVar = plan.some((b) => b.id.endsWith('-d'))
+  /* Dünden aktarılan bloklar nereye gitti: "2'si bugüne, 1'i Perşembe'ye" */
+  const devirMetni = useMemo(() => {
+    const dun = gunEkle(bugunStr, -1)
+    const aktarilan = v.Plan.filter((b) => b.id.endsWith('-d') && b.yayin_tarihi >= dun && b.tarih >= bugunStr)
+    if (!aktarilan.length) return ''
+    const sayac = new Map<string, number>()
+    for (const b of aktarilan) sayac.set(b.tarih, (sayac.get(b.tarih) || 0) + 1)
+    const parca = [...sayac.entries()].sort().map(([t, n]) => `${n} blok ${t === bugunStr ? 'bugüne' : `${gunAdi(t)} gününe`}`)
+    return ` Yapılmayanlar aktarıldı: ${parca.join(', ')}.`
+  }, [v.Plan, bugunStr])
   const saatMetni = (dk: number) => (dk >= 60 ? `${(dk / 60).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} saat` : `${dk} dk`)
 
   /* Tekrar */
@@ -212,7 +224,7 @@ export default function Bugun() {
       </div>
       {dunCeza.n > 0 && (
         <p className="dun-ceza">
-          Dün {saatMetni(dunCeza.dk)} yapılmadı, {dunCeza.puan.toLocaleString('tr-TR')} ceza puanı.{devirVar ? ' Kalanlar bugünün sonuna eklendi.' : ''}
+          Dün {saatMetni(dunCeza.dk)} yapılmadı, {dunCeza.puan.toLocaleString('tr-TR')} ceza puanı.{devirMetni}
         </p>
       )}
       {plan.length === 0 ? (

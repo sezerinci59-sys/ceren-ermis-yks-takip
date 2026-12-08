@@ -79,3 +79,104 @@ En çok puan kaybettiren sorunlar:
      - Satırları memo'la, öncelik hesabını bir konu değişince tüm listeyi yeniden hesaplamayacak şekilde ayır.
      - Ana yazı tipini preload et, kritik CSS'i satır içine al ya da render-blocking CSS'i azalt.
    - Kazanç: +2 (alan 5) ve +3 (alan 4).
+
+### Tur 2, 2026-12-08 00:12 UTC
+Toplam: 91/100  (1: 18/20, 2: 17/20, 3: 14/15, 4: 15/15, 5: 9/10, 6: 9/10, 7: 9/10). 1. tura göre +17 (74'ten 91'e). Hedef 92'nin 1 puan altında.
+
+Ölçülen sürüm: canlı site. 8d81bc4 (4e3d7c8'i içeriyor) "completed success" olduktan sonra başlandı. Ölçüm sırasında 68f2ca2 yayınlandı (index-DgsK48gK.js yerine index-mX0ZMVNz.js). Koç akışı, a11y, performans ve Lighthouse yeni sürümde tekrarlandı. Saat gerektiren testler Playwright `clock.install` ile yapıldı (Europe/Istanbul). Betikler ve ekran görüntüleri /tmp/claude-0/s/147428197107/scratchpad/denetci2/ (ekran/ altında). Video küçük resmi ve oynatıcının boş görünmesi ortam kısıtıdır (i.ytimg ve youtube-nocookie erişilemiyor), puan kırılmadı.
+
+**1. turdaki sorunların durumu**
+1. Haksız ceza ve çakışan aktarılan bloklar: **düzeldi** (yuvarlama kısmen).
+   - Salı günü "Haftayı oluştur" 39 blok üretti, tarihler 08.12 ile 13.12 arası, Pazartesi yok (koc2.log).
+   - Salı yayınlanan Pazartesi bloğu (pGEC, yayin_tarihi > tarih) ceza almadı, aktarılmadı, sessizce "atlandi" oldu. Zamanında yayınlanmış blok (pZAM) 1 puan ceza aldı.
+   - Çarşamba açılışında 7 ceza yazıldı ve 6 gün boyunca üst üste binen blok yok. Aktarılanlar 17.30, 18.40, 19.40, 20.40 ve gece videosundan sonra 23.00–23.50'ye kondu. Sığmayan blok Perşembeye geçti (devir.cjs çıktısı, devir1.png).
+   - Yuvarlama 0,5'e yukarı yerine artık blok başına 0,1. Ama toplamda yapılmıyor: ekranda "Dün 5,7 saat yapılmadı, 5,5 ceza puanı" yazıyor (1 puan/saat).
+2. Bugün'de "şimdi" ve plansız gün: **düzeldi**.
+   - "Şimdi, 10.00 - 10.50" ya da "Sıradaki 09.00" satırı ve Başla/İzle düğmesi var. Süren blok kırmızı kenarla işaretli (e-ekle-plan.png, k-ogr-bugun-plan-full.png).
+   - Plan yokken 3 öncelikli konu öneriliyor ve Yanlış ekle / Odak sayacı bağlantıları var. Günün dökümü de görünüyor: "Bugün 100 soru, 69 doğru, 23 yanlış" (a-18b).
+3. 44 px dokunma alanı ve kontrast: **büyük ölçüde düzeldi**.
+   - axe (wcag2a/aa/21aa) 8 ekranda temiz: Bugün, Konular, Ekle, Denemeler, Sayaç, Ayarlar, konu detayı ve Videolar.
+   - Alt menü, filtreler, Hızlı/Detaylı ve TYT/AYT artık 44 px ölçüsünü geçiyor.
+   - Kalan iki küçük alan var: "Konu ara" girişi 346x40 (Konular, Videolar) ve Videolar'daki "‹ geri" 29x44.
+4. Fosfor anlamları: **düzeldi**.
+   - Kaydırınca çıkan "Bitti" yeşil (a-07).
+   - "Dünden kaldı" artık fosfor değil, küçük kırmızı mürekkep metin.
+   - Konu haritasında öncelik tarama yoğunluğuyla gösteriliyor. Kırmızı yalnız en yüksek kademede 3 px'lik kenar çizgisi (k-konular.png).
+   - Mutlu fontunda "r" hâlâ "n" gibi okunuyor: "Konulan", "Yanlışlan", "Denemelen", "yks defteni". **Düzelmedi.**
+5. Damga anında uzun görevler: **düzeldi**.
+   - 4x CPU yavaşlatmada iki ölçüm yapıldı. Damga anında 50 ms'yi aşan görev 0 (1. turda 3 görev, 166–223 ms). En uzun kare 50–67 ms, 34 ms'yi aşan kare 2.
+   - Kaydırmada (tekerlek ve dokunma) uzun görev 0, en uzun kare 17–33 ms.
+6. Videolar: **düzeldi**.
+   - videolar.json'da 281 konu, 835 video. Boş konu yok, emoji yok, 6 dakikadan kısa video yok. 12 rastgele konuda ilk video konuyla uyumlu.
+   - Gece video bloğunda Bugün'deki "İzle"ye bir dokunuş paneli açıyor, iframe hazır geliyor (youtube-nocookie/embed/8-BzDm0-LHM). Videoyu başlatmak ikinci dokunuş.
+   - "İzledim" sonrası "izlendi" (yeşil) ve "Bloğu bitti say" sorusu çıkıyor. Çalışma kaydı plan_id ile yazılıyor (sure_dk 58).
+   - Videolar ekranında "Bu akşam", "Planındaki konular, bu hafta" ve ders ders liste var. Konu detayında "Konu anlatımı, 3 video" var.
+
+Kanıtlar:
+- **1 Tasarım (18):**
+  - Hesaplanmış stillerde gradyan yalnız kareli doku ve fosfor. backdrop-filter yok, emoji yok. Tek gölge koç notunda 1 px. Fontlar Plex Sans, Mutlu ve Fraunces; Inter yok.
+  - Telefonda (Bugün, Konular, Ekle, Denemeler, Videolar, video paneli) ve masaüstü koç ekranlarında (özet, konu haritası) defter kimliği tutarlı.
+  - −1: Mutlu "r" okunaklılığı.
+  - −1: Bugün ekranında kırmızı vurgu çok yerde: + düğmesi, "Şimdi" etiketi, süren bloğun kenarı, her aktarılan blokta "dünden kaldı". Tek vurgu olma niteliği zayıflıyor.
+  - Video başlıklarında 68 hashtag var ("#hedefekoş", "+20 NET"). Üçüncü taraf içerik olduğu için ceza verilmedi.
+- **2 İşlev (17):** Şu akışlar uçtan uca çalıştı:
+  - Giriş ve tanışma (15 ders).
+  - Kaydırarak bitirme: damga, ilk tekrar 09.12.2026, Geri al.
+  - Hızlı kayıt: 7D 3Y, net 6,25.
+  - Fotolu yanlış: dosya ve sebep kaydedildi.
+  - TYT deneme: 28 + 22,5 + 2,75 + 3,75 = 57, doğru.
+  - Koç planı: yayınlanınca öğrencide 8 blok ve not göründü.
+  - Gün sonu ceza ve aktarma: yukarıda.
+  - Video izleme ve plan bloğuna bağlanma.
+  - Çevrimdışı: "çevrimdışı, 1 kayıt bekliyor". Çevrimdışı yeniden yükleme açıldı. Senkron sonrası 3/3 benzersiz.
+  - Yanlış eklerken o anki blok konusu seçili geliyor: Salı 10.15'te "AYT Matematik, Temel Kavramlar (TYT Konuları)" geldi ve kayıt konu_id k101 ile yazıldı.
+  - −3: Ceza hesabı blok başına yuvarlanıyor. "5,7 saat" yapılmadı yazıyor ama ceza "5,5 puan" (1 puan/saat'te 5,7 olmalı).
+  - Ek not: "Kalanlar bugünün sonuna eklendi" diyor ama bir blok ve video Perşembeye gitti, bir blok 23.00–23.50'ye kondu.
+  - Ek not: Türev için koç özeti 4 yanlış (3 çalışma + 1 yanlış kaydı), öğrenci konu detayı 3 yanlış diyor. Tanım farkı sürüyor.
+- **3 Kullanım (14):**
+  - Hızlı kayıt artık 4 dokunuş: +, doğru, yanlış, Kaydet (konu seçili geliyor).
+  - Video 2 dokunuşta. Bir sonraki adım "Şimdi/Sıradaki" satırıyla her an belli. Boş durumlar öneri veriyor. Ölü uç bulunmadı; Videolar'da geri var.
+  - −1: Aktarma mesajı yanıltıcı ve geç saat bloğu (23.00–23.50) öğrenciye uygulanabilir bir plan değil.
+- **4 Performans (15):** Lighthouse mobil, canlı giriş ekranı, iki ölçüm:
+  - Performans 98 (LCP 2,0 s, TBT 20 ms) ve 95 (LCP 2,6 s, TBT 40 ms).
+  - Erişilebilirlik 100, en iyi uygulamalar 100, SEO 90 (meta description yok).
+  - Not: giriş ekranında 115 KB'lık LineChart paketi de iniyor. Yalnız giriş ekranı ölçülebildi.
+- **5 Akıcılık (9):**
+  - transition-property yalnız transform. MotionConfig ve reduce kuralı var. Alt panel çekince kapanıyor.
+  - −1: Damgada 2 kare 34 ms'yi aşıyor (en uzun 67 ms).
+- **6 Türkçe/erişilebilirlik (9):**
+  - Tarihler doğru: "Çarşamba, 9 Aralık", 09.12.2026. İ/ı ve BİTTİ doğru. axe 8 ekranda temiz.
+  - −1: 40 px'lik arama girişi ve 29 px genişliğindeki "‹ geri".
+- **7 Veri (9):**
+  - Gerçek PIN kodda yok; yalnız ekranda da yazan deneme PIN'i (api.ts) var.
+  - Kuyruk ve yeniden deneme çalışıyor. Ceza (z-) ve aktarma (-d) kimlikleri sabit. Çift kayıt yok.
+  - −1: Konu sürüm güncellemesi yine ölçülmedi.
+
+En çok puan kaybettiren sorunlar:
+1. **Ceza toplamı saatle tutmuyor ve aktarma mesajı yanlış** (alan 2 ve 3, tahmini +3–4).
+   - Belirti: "Dün 5,7 saat yapılmadı, 5,5 ceza puanı. Kalanlar bugünün sonuna eklendi." Oysa iki blok ertesi güne gitti, biri 23.00–23.50'ye kondu.
+   - Yer: src/lib/devir.ts satır ~41 (blok başına `Math.round(... * 10) / 10`) ve Bugun.tsx dunCeza ve devirVar metni.
+   - Düzeltme:
+     - Cezayı dakika olarak sakla; puanı ekranda toplam dakikadan hesapla (toplam dk / 60 × ceza_puan_saat) ya da yuvarlamayı kaldır.
+     - Mesajda aktarılan blok sayısını ve günü yaz ("4 blok bugüne, 2 blok perşembeye").
+     - yerBul için bir gün sonu sınırı koy (ör. gece bloğunun bitişi ya da 23.00); geçen blok sonraki güne gitsin.
+2. **Mutlu fontunda "r" "n" gibi okunuyor** (alan 1, tahmini +1).
+   - Belirti: "Konulan", "Yanlışlan", "Denemelen", "yks defteni".
+   - Yer: Mutlu kullanan tüm başlıklar.
+   - Düzeltme:
+     - r glifini düzelt (alt küme fontta glifi değiştir) ya da `r` içeren kısa başlıklarda Fraunces kullan.
+     - Ya da başlık sözcüklerini seç ("Konu listesi" değil, glifi okunur bir alternatif).
+3. **Bugün ekranında kırmızı fazla** (alan 1, tahmini +1).
+   - Yer: bugun.css `.devir`.
+   - Düzeltme:
+     - "Dünden kaldı" etiketini soluk mürekkep italik yap.
+     - Kırmızıyı yalnız süren blok ve + düğmesi için bırak.
+4. **Küçük dokunma alanları** (alan 6, tahmini +1).
+   - Belirti: "Konu ara" 40 px, Videolar'daki "‹ geri" 29 px genişlikte.
+   - Yer: konular.css arama girişi, videolar.css `.vd-geri`.
+   - Düzeltme: min-height: 44px ve min-width: 44px (padding ile).
+5. **Damga anında iki uzun kare** (alan 5, tahmini +1).
+   - Belirti: 4x yavaşlatmada en uzun kare 50–67 ms.
+   - Düzeltme:
+     - Damga animasyonu sırasında toast'u ve yeniden çizimi bir kare sonraya ertele (requestIdleCallback ya da çift rAF).
+     - Ayrıca giriş ekranında LineChart'ı önden yükleme (modulepreload listesinden çıkar).

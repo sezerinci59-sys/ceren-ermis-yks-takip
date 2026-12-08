@@ -38,7 +38,7 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
     // 1) Ceza: hem unutulan hem kaydırılan bloklar için (günlük hedef tamamlanmadı)
     const cezaId = `z-${p.id}`
     if (!cezaVar.has(cezaId) && dakika > 0 && a.ceza_puan_saat > 0) {
-      const puan = Math.round((dakika / 60) * a.ceza_puan_saat * 10) / 10
+      const puan = Math.round((dakika / 60) * a.ceza_puan_saat * 100) / 100
       degisiklikler.push({
         tip: 'kaydet', sekme: 'Cezalar',
         satir: { id: cezaId, tarih: p.tarih, plan_id: p.id, dk: dakika, puan, aciklama: p.durum === 'kaydirildi' ? 'kaydırıldı' : 'yapılmadı' },
@@ -76,16 +76,15 @@ function gunBloklari(v: Veri, ek: Map<string, PlanBlok[]>, t: string): PlanBlok[
 
 /**
  * Aktarılan bloğa yer: gündüz bloklarının bittiği saatten 10 dk sonra, gece bloğundan önce.
- * Gece bloğundan önce sığmazsa gece bloğundan sonra. Gün sonuna (23.59) sığmazsa null (sonraki güne geçilir).
+ * Gece bloğu başlamadan (yoksa 23.00'ten) önce sığmazsa null: sonraki güne geçilir.
  * Hiç blok yoksa 17.00.
  */
 function yerBul(gunun: PlanBlok[], dakika: number, geceBas: number): { bas: number; bit: number } | null {
   const gunduz = gunun.filter((b) => b.tip !== 'video' || b.id.endsWith('-d'))
   const geceBloklari = gunun.filter((b) => b.tip === 'video' && !b.id.endsWith('-d'))
   let bas = gunduz.length ? Math.max(...gunduz.map((b) => dk(b.bitis_saati))) + 10 : 17 * 60
-  if (bas + dakika > geceBas && geceBloklari.length) {
-    bas = Math.max(bas, ...geceBloklari.map((b) => dk(b.bitis_saati)))
-  }
-  if (bas + dakika > GUN_SONU) return null
+  // Gün sonu sınırı: gece video bloğu varsa ondan önce bitmeli (gece yarısına blok yığılmasın), yoksa 23.00
+  const sinir = geceBloklari.length ? Math.min(geceBas, ...geceBloklari.map((b) => dk(b.baslangic_saati))) : 23 * 60
+  if (bas + dakika > Math.min(sinir, GUN_SONU)) return null
   return { bas, bit: bas + dakika }
 }

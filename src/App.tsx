@@ -4,7 +4,7 @@ import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'reac
 import { Bas, SenkronIsareti, YAY } from './bilesenler/ortak'
 import Giris from './ekranlar/Giris'
 import Bugun from './ekranlar/ogrenci/Bugun'
-import { useDurum } from './lib/depo'
+import { durumAl, useDurum } from './lib/depo'
 import { useAyarlar } from './lib/hesap'
 
 // Koç paneli ve grafikler ayrı dosyada; telefonda ilk açılış hafif kalsın
@@ -32,7 +32,11 @@ const OgrenciAyarlar = lazy(yukleyiciler.OgrenciAyarlar)
 const Videolar = lazy(yukleyiciler.Videolar)
 
 if (typeof window !== 'undefined') {
-  const onYukle = () => Object.values(yukleyiciler).forEach((f) => f().catch(() => {}))
+  // Giriş yapılmamışsa ön yükleme yok; grafik kütüphanesi (Denemeler) sadece açılınca iner
+  const onYukle = () => {
+    if (!durumAl().oturum) return
+    Object.entries(yukleyiciler).forEach(([ad, f]) => { if (ad !== 'Denemeler') f().catch(() => {}) })
+  }
   const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback
   window.addEventListener('load', () => (ric ? ric(onYukle, { timeout: 3000 }) : setTimeout(onYukle, 1500)))
 }

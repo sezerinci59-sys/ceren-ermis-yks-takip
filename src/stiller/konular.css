@@ -121,3 +121,6 @@
 .kd-panel-bilgi .el { font-size: 20px; line-height: 1.35; }
 .kd-panel-etiketler { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; }
 .kd-panel-foto { display: flex; flex-direction: column; gap: 10px; }
+
+/* Dokunma alanı en az 44 px (puanlama tur 2) */
+.konu-ara input { min-height: 44px; }

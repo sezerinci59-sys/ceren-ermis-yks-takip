@@ -86,7 +86,7 @@
 /* ---- Ayarlar bağlantısı, devir, ceza ---- */
 .bugun .ust { position: relative; }
 .ayar-link { position: absolute; top: calc(env(safe-area-inset-top) + 8px); right: 12px; min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; text-align: right; }
-.devir { font-size: 12px; margin-top: 2px; color: var(--kirmizi); }
+.devir { font-size: 12px; margin-top: 2px; color: var(--soluk); }
 .dun-ceza { margin: 0 var(--kenar) 10px; font-size: 14px; color: var(--soluk); }
 
 /* ---- Şimdi satırı ---- */
