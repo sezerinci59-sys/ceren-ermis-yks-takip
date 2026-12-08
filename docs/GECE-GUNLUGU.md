@@ -91,3 +91,30 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
   - **Silinen otomatik taslak geri gelmiyor:** her hafta için bir kez üretiliyor (Ayarlar'da işaret). Aktarılan bloklar gelecek haftayı "dolu" saydırmıyor. Test edildi.
   - Koç özetinde yüzde "%75" biçiminde; rapor satırında yapılmayan süre ve ceza puanı birlikte; Videolar arama kutusu ve "Raporu kopyala" 44 px; plan bloklarında yarım kesilen satır yok.
 - Apps Script: öğrenci "oto_taslak_" ayarını yazabiliyor (Code.gs güncellendi).
+
+## Sabah özeti (8 Aralık, 07.30 TR)
+
+**Not:** Oturumun sunucusu gece yenilendi; 03.31'den (TR) sonraki zamanlanmış turlar çalışmadı. Son iş 03.31'de yayınlanmıştı, kayıp yok.
+
+### Gece bitenler (hepsi yayında)
+- Tanışma ekranı, öğrenci ayarları ve istekler, koç İstekler sayfası
+- Gece video bloğu (21.30–23.00), gün sonu ceza ve yapılmayanları aktarma (haksız ceza ve çığ düzeltildi)
+- **281 konuya 835 Türkçe konu anlatımı videosu** (izlenme × beğeni × alaka), Videolar ekranı, uygulama içinde izleme
+- Konu listesi kontrolü: eksik ders/ünite yok; 3 konu alt başlıklara ayrıldı (272 → 281)
+- Bugün'de "Şimdi" satırı, plansız gün önerileri, yanlış eklerken o anki bloğun konusu seçili
+- Pazar günü otomatik taslak hafta, koç özetinde "Raporu kopyala"
+- KULLANIM.md (Ceren için), puanlama cetveli
+
+### Puan geçmişi (bağımsız denetçi, docs/PUANLAMA-GECMISI.md)
+74 → 91 → **92/100** (hedef 92). Son turun bulguları da düzeltildi; yeniden ölçülmedi.
+Son canlı ölçüm (07.30): Lighthouse telefon **performans 99, erişilebilirlik 100, en iyi uygulamalar 100, SEO 90**; öğrenci ve koç ekranlarının hepsi hatasız açılıyor.
+
+### Doğrulanamayanlar
+- Gerçek iPhone/iPad'de dokunmatik kaydırma, uzun basma, titreşim, kamera.
+- YouTube oynatma ve küçük resimler (bu sunucudan erişilemiyor); videoların içeriği izlenerek kontrol edilmedi.
+- Gerçek Apps Script ve Drive (kurulum bekliyor).
+
+### Senin kararın gerekenler
+1. **Kurulum:** KURULUM.md 1–2. adımlar (Apps Script). Code.gs gece değişti, en güncelini yapıştır.
+2. **Tek kaynaklı 6 konu önerisi** (docs/KONU-TAMLIK-KONTROLU.md): eklensin mi?
+3. **El yazısında "r"** MEB bitişik yazısındaki gibi "n"ye benziyor; font kalsın mı?
