@@ -91,3 +91,4 @@
 .oz-ceza-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 90px; gap: 12px; align-items: center; min-height: 40px; }
 .oz-ceza-konu { font-weight: 500; }
 @media (max-width: 1100px) { .oz-ceza { grid-template-columns: 1fr; gap: 14px; } }
+.oz-kopyala { margin-left: 14px; min-height: 40px; font-size: 14px; }

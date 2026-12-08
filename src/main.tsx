@@ -12,9 +12,12 @@ import { MotionConfig } from 'motion/react'
 import App from './App'
 import { baslat, tazelemeKuraliEkle } from './lib/depo'
 import { gunSonuDegisiklikleri } from './lib/devir'
+import { pazarTaslagi } from './lib/otoplan'
 
 // Gün sonu: yapılmayan bloklara ceza, bekleyenleri ertesi güne aktar
 tazelemeKuraliEkle((v) => gunSonuDegisiklikleri(v))
+// Pazar: gelecek hafta boşsa taslak hafta (yayınlamak koçta)
+tazelemeKuraliEkle((v) => pazarTaslagi(v))
 baslat()
 
 createRoot(document.getElementById('root')!).render(

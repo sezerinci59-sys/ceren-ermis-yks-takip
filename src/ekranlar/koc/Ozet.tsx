@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
 import { netYaz } from '../../lib/hesap'
@@ -132,6 +133,23 @@ export default function Ozet() {
     return { toplam, toplamOnce, once: once.length > 0, gunler, liste }
   }, [v.Cezalar, v.Plan, hafta, bit, oncekiBas, oncekiBit])
 
+  /* WhatsApp'a yapıştırılacak sade haftalık rapor */
+  function raporKopyala() {
+    const yuzde = (n: number | null) => (n === null ? '-' : `%${Math.round(n * 100)}`)
+    const sonDeneme = (tur: 'TYT' | 'AYT') => v.Denemeler.filter((d) => d.tur === tur && d.tarih <= bit).sort((x, y) => y.tarih.localeCompare(x.tarih))[0]
+    const satirlar = [
+      `Haftalık özet, ${haftaEtiketi(hafta)}`,
+      `Çalışma: ${sureMetin(o.t.sure)}${o.cOnceVar ? ` (geçen hafta ${sureMetin(o.to.sure)})` : ''}`,
+      `Çözülen soru: ${o.t.soru}, doğruluk ${yuzde(o.dogruluk)}`,
+      `Planın yapılan kısmı: ${yuzde(o.plan)}`,
+      `Yapılmayan saatler: ${ceza.toplam > 0 ? `${netYaz(Math.round(ceza.toplam * 10) / 10)} ceza puanı` : 'yok'}`,
+      enCok.length ? `En çok yanlış: ${enCok.slice(0, 3).map(([id, n]) => `${konular.get(id)?.konu ?? id} (${n})`).join(', ')}` : '',
+      ...(['TYT', 'AYT'] as const).map((t) => { const d = sonDeneme(t); return d ? `Son ${t} denemesi: ${netYaz(d.toplam_net)} net (${d.yayin || 'yayın yok'})` : '' }),
+    ].filter(Boolean)
+    const metin = satirlar.join('\n')
+    navigator.clipboard?.writeText(metin).then(() => toast('Rapor kopyalandı. WhatsApp\'a yapıştırabilirsin.'), () => toast('Kopyalanamadı.'))
+  }
+
   /* Sebep dağılımı */
   const sebepSayi = useMemo(() => {
     const m: Record<SebepAd, number> = { 'bilgi eksiği': 0, dikkatsizlik: 0, süre: 0, 'yanlış okuma': 0, belirtilmemiş: 0 }
@@ -192,6 +210,7 @@ export default function Ozet() {
           <span className="oz-hafta-ad">{haftaEtiketi(hafta)}</span>
           <Bas className="oz-ok" aria-label="Sonraki hafta" disabled={hafta >= buHafta} onClick={() => setHafta(gunEkle(hafta, 7))}>›</Bas>
           {hafta !== buHafta && <Bas className="oz-bu-hafta kucuk" onClick={() => setHafta(buHafta)}>bu hafta</Bas>}
+          <Bas className="dugme sade oz-kopyala" onClick={raporKopyala}>Raporu kopyala</Bas>
         </div>
       </div>
 

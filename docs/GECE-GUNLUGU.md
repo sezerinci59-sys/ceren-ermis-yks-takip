@@ -21,11 +21,11 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 - [ ] Türkçe kontrolü: tarih biçimi, gün/ay adları, İ/ı dönüşümleri (otomatik test)
 
 ### Verimlilik fikirleri (kendi değerlendirmem)
-1. **Yanlış eklerken konu otomatik seçilsin:** şu anki plan bloğunun konusu varsayılan gelsin. En sık işlemde 1 dokunuş kazanç.
+1. [x] **Yanlış eklerken konu otomatik seçilsin:** şu anki plan bloğunun konusu varsayılan gelsin. En sık işlemde 1 dokunuş kazanç.
 2. **Sayaç bitince blok kapanışı tek ekranda:** "Kaç soru çözdün?" panelinde "bloğu bitti say" varsayılan açık olsun.
-3. **"Şimdi" düğmesi:** Bugün ekranında şu anki bloğun yanında büyük "Başla"; panel açmadan sayaca gitsin.
-4. **Pazar gecesi taslak hafta:** koç girmese de Pazar akşamı gelecek hafta için taslak otomatik oluşsun (yayınlamak yine koçta).
-5. **Haftalık rapor metni:** koç özetinde "Metni kopyala" düğmesi: WhatsApp'a yapıştırılacak sade haftalık özet.
+3. [x] **"Şimdi" düğmesi:** Bugün ekranında şu anki bloğun yanında büyük "Başla"; panel açmadan sayaca gitsin.
+4. [x] **Pazar gecesi taslak hafta:** koç girmese de Pazar akşamı gelecek hafta için taslak otomatik oluşsun (yayınlamak yine koçta).
+5. [x] **Haftalık rapor metni:** koç özetinde "Metni kopyala" düğmesi: WhatsApp'a yapıştırılacak sade haftalık özet.
 6. **Yanlış tekrarında foto büyük gelsin:** tekrar zamanı gelen yanlışta önce soru, cevap gizli; "çözebildim/çözemedim" tek dokunuş.
 
 ## Tur kayıtları
@@ -65,3 +65,8 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
 - **Videolar tamam:** 281 konunun hepsine toplam 835 Türkçe konu anlatımı eşlendi (YouTube araması, izlenme × beğeni oranı × alaka; KPSS/ALES/DGS videoları elendi; emojiler temizlendi). Yöntem: docs/VIDEO-SECIMI.md, betik: araclar/yt_esle.py. Gerçek veriyle konu detayında doğrulandı. Video verisi ayrı parça (40 KB gzip), açılışı yavaşlatmıyor.
 - **Doğrulanamayan:** videoların içeriği izlenerek kontrol edilmedi (seçim başlık eşleşmesiyle); bu sunucudan YouTube küçük resim ve oynatıcı açılamıyor, telefonda görünmesi bekleniyor.
 - Puanlama tur 2 başlatıldı.
+
+### Tur 5 (8 Aralık, ~00.35 UTC)
+- Puanlama tur 2 sürüyor (Opus denetçi).
+- **Pazar taslağı:** Pazar günü gelecek hafta boşsa uygulama kendiliğinden taslak hafta hazırlıyor (47 blok; yayınlanmaz, koç yayınlar). Kimlikler sabit: iki cihaz aynı anda açsa aynı taslak çıkıyor, çift kayıt yok. Test: Pazar 47 blok, Pazartesi 0, hafta doluysa 0, iki çalıştırmada aynı kimlikler.
+- **Raporu kopyala:** koç haftalık özetinde tek düğmeyle WhatsApp'a yapıştırılacak sade rapor (çalışma süresi, soru ve doğruluk, plan oranı, ceza, en çok yanlış 3 konu, son TYT/AYT denemesi). Pano içeriği Playwright ile okunarak doğrulandı.

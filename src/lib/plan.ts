@@ -24,6 +24,8 @@ export interface PlanSecenek {
   haftaBasi: string // pazartesi, yyyy-aa-gg
   tytAytOrani?: number // 0..1, TYT bloklarının payı (varsayılan sınava kalan süreye göre)
   bugun?: string // test için; verilmezse bugünün tarihi
+  /** Verilirse kimlikler rastgele değil sabit olur (aynı veriyle iki cihaz aynı taslağı üretir, çift kayıt olmaz) */
+  sabitKimlik?: string
 }
 
 interface Aralik { bas: number; bit: number }
@@ -86,7 +88,9 @@ export function haftaOlustur(v: Veri, a: Ayarlar, oncelik: Map<string, OncelikDe
   const ekle = (tarih: string, bas: number, bit: number, tip: PlanTip, k?: Konu, serbest = '') => {
     const hedef = tip === 'soru' ? 40 : tip === 'konu' ? 20 : tip === 'tekrar' ? 15 : 0 // video bloğunda soru hedefi yok
     bloklar.push({
-      id: `p${tarih.replace(/-/g, '')}${String(++sira).padStart(3, '0')}${Math.random().toString(36).slice(2, 5)}`,
+      id: s.sabitKimlik
+        ? `${s.sabitKimlik}${tarih.replace(/-/g, '')}${String(++sira).padStart(3, '0')}`
+        : `p${tarih.replace(/-/g, '')}${String(++sira).padStart(3, '0')}${Math.random().toString(36).slice(2, 5)}`,
       tarih, baslangic_saati: saat(bas), bitis_saati: saat(bit), konu_id: k?.id || '', serbest_gorev: serbest,
       tip, hedef_soru: k?.id === paragraf?.id ? 25 : hedef, durum: 'bekliyor', yayinlandi: false, yayin_tarihi: '', sira,
     })
