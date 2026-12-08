@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Testler kırılırsa yayın yapılmaz
+      - run: npm test
       - run: npm run build
         env:
           # Repo ayarlarındaki "Variables" bölümünden gelir. Gizli değildir; PIN korur.
