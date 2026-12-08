@@ -15,6 +15,8 @@ Alttaki paylaş simgesine bas, sonra **Ana Ekrana Ekle**. Artık normal uygulama
 
 **Bugün** ekranı açılış sayfası. Üstte sınava kalan gün, koçundan not varsa sarı not kâğıdı (okuyunca dokun, kaybolur), altında günün planı.
 
+Plan listesinin üstünde **Şimdi** satırı var: şu an süren ya da sıradaki blok. Ona tek dokunuşla **Başla** dersin (video bloğunda **İzle**).
+
 Bir bloğa dokun:
 - **Başla**: odak sayacı açılır (50 dk çalışma, 10 dk mola). Telefonu kilitlesen de süre doğru sayılır.
 - **Yaptım**: kaç soru çözdün, kaçı doğru, kaçı yanlış; gir ve kaydet.
@@ -27,12 +29,12 @@ Bir bloğa dokun:
 ## Yanlış ekle (ortadaki kırmızı düğme)
 
 En çok kullanacağın yer.
-- **Hızlı:** konuyu seç, doğru / yanlış / boş sayısını yaz, kaydet. Son kullandığın konular hep üstte.
+- **Hızlı:** konuyu seç, doğru / yanlış / boş sayısını yaz, kaydet. Son kullandığın konular hep üstte. O an çalıştığın bloğun konusu (ya da son bir saatte bitirdiğin bloğun konusu) kendiliğinden seçili gelir.
 - **Detaylı:** yanlış sorunun fotoğrafını çek (birden fazla olabilir), konuyu ve neden yanlış yaptığını seç (bilgi eksiği, dikkatsizlik, süre, yanlış okuma), istersen not yaz. Fotoğraf arka planda yüklenir; beklemene gerek yok.
 
 Video en fazla 25 MB yüklenir. Daha büyükse Drive'a ya da YouTube'a yükleyip linkini yapıştır.
 
-Yanlış yaptığın sorular 3 ve 10 gün sonra **Tekrar zamanı** bölümüne geri gelir. Tekrar çöz: çözebildiysen "Çözebildim", çözemediysen "Çözemedim" (o zaman yine gelir).
+Yanlış yaptığın sorular 3 ve 10 gün sonra **Tekrar zamanı** bölümüne geri gelir. Tekrar sırasında önce soru görünür. Notu ve koç yorumunu görmek için **Notu ve koç yorumunu göster**'e dokun. Sonra çözebildiysen **Çözebildim**, çözemediysen **Çözemedim** de (o zaman yine gelir).
 
 ## Konular
 
@@ -41,6 +43,12 @@ Ders ders bütün konular. Bir konuyu bitirince satırı **sola kaydır** ya da 
 Konuya dokununca o konudaki çalışmaların, yanlış soru fotoğrafların, koçunun eklediği videolar ve notlar görünür.
 
 Renkler: **yeşil** bitti ya da yapıldı, **sarı** tekrar zamanı, **kırmızı** yanlış ya da çözülmedi.
+
+## Videolar
+
+**Bugün** ve **Konular** ekranlarının üstündeki **videolar** bağlantısına dokun. Her konu için en fazla 3 Türkçe konu anlatımı var. Konuyu aç, videoyu izle, bitince **İzledim**'e bas. İzlediğin videolar işaretlenir.
+
+Bloğun videosunu izlersen video kaydedilir. Sonra çıkan soruda **Bloğu bitti say**'a basarsan blok da biter; hemen basmak istemezsen **Şimdi değil**.
 
 ## Denemeler
 

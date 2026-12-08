@@ -66,6 +66,10 @@ Kısaca yapı şu: Uygulama GitHub Pages'te durur (ücretsiz web sitesi). Verile
 4. 1–2 dakika sonra yeşil tik çıkar. Uygulama şu adreste açılır:
    `https://sezerinci59-sys.github.io/ceren-ermis-yks-takip/`
 
+Koç paneli aynı sitede `#/koc` ile açılır:
+`https://sezerinci59-sys.github.io/ceren-ermis-yks-takip/#/koc`
+Koç girişi için `KOC_PIN` gerekir.
+
 ---
 
 ## 4. Telefonda ana ekrana ekle
@@ -81,7 +85,17 @@ Artık normal bir uygulama gibi açılır. İnternet yokken de açılır, girile
 
 **PIN değiştirmek:** Apps Script → Proje Ayarları → Komut dosyası özellikleri → değeri değiştir → kaydet. Eski oturumları da kapatmak istersen fonksiyon listesinden `tumOturumlariKapat`'ı seçip çalıştır. Herkes yeni PIN ile tekrar giriş yapar.
 
-**Code.gs'yi güncellemek:** yeni kodu yapıştır, kaydet. Sonra **Dağıt** → **Dağıtımları yönet** → kalem simgesi → Sürüm: **Yeni sürüm** → **Dağıt**. Böylece URL değişmez. "Yeni dağıtım" dersen URL değişir ve 2. adımı tekrar yapman gerekir.
+### Code.gs güncellenince
+
+Kod gece değişti. Yeni sekmeler: **Cezalar** ve **Istekler**. (Sekme, Google E-Tablolar'daki bir sayfadır.) Yeni sütunlar: **Konular.seviye**, **Konular.baslangic_basari** ve **Plan.yayin_tarihi**. (Sütun, bir sayfadaki başlıklı kolondur.)
+
+1. `apps-script/Code.gs`'nin en güncel halini Apps Script'e yapıştır, kaydet.
+2. Fonksiyon listesinden `kurulum`'u seç ve **Çalıştır**'a bas. Bu adım yeni sekme ve sütun başlıklarını ekler. Veriye dokunmaz.
+3. **Dağıt** → **Dağıtımları yönet** → kalem simgesi → Sürüm: **Yeni sürüm** → **Dağıt**. Böylece URL değişmez. "Yeni dağıtım" dersen URL değişir ve 2. adımı tekrar yapman gerekir.
+
+### Yayın testlerle korunur
+
+GitHub'a her yüklemede (main dalına gönderimde) önce otomatik testler çalışır. Testler kırılırsa site güncellenmez; eski sürüm yayında kalır. Actions sekmesinde kırmızı çarpı görürsen haber ver.
 
 **Dosya gizliliği:** Yüklenen fotoğraf ve PDF'ler "bağlantıya sahip olan görüntüleyebilir" olarak ayarlanır. Uygulamanın küçük resimleri hızlı göstermesi için bu gerekli. Dosya adresleri tahmin edilemeyecek kadar uzundur ama adresi bilen biri dosyayı görebilir. Daha gizli bir yol da var: her görsel Apps Script üzerinden çekilir. Bu yolda her görsel yaklaşık 1–2 saniye geç açılır.
 
