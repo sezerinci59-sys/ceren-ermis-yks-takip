@@ -50,6 +50,8 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
     // 2) Bekleyen blok: "yapılmadı" olarak kapat, ertesi güne (ya da bugüne) aktar
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
     if (!a.devir_acik) continue
+    // Bir blok en fazla bir kez aktarılır: aktarılmış blok yine yapılmazsa ceza alır ama tekrar taşınmaz (çığ olmasın)
+    if (p.id.endsWith('-d')) continue
     const yeniId = `${p.id}-d`
     if (planIdler.has(yeniId)) continue
     const ilkGun = gunEkle(p.tarih, 1) < gun ? gun : gunEkle(p.tarih, 1)

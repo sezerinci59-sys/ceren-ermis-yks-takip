@@ -59,3 +59,4 @@
 
 /* Dokunma alanı en az 44 px (puanlama tur 2) */
 .vd-geri { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; }
+.vd-ara input { min-height: 44px; }

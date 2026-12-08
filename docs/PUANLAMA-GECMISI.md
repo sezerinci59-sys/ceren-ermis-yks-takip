@@ -180,3 +180,107 @@ En çok puan kaybettiren sorunlar:
    - Düzeltme:
      - Damga animasyonu sırasında toast'u ve yeniden çizimi bir kare sonraya ertele (requestIdleCallback ya da çift rAF).
      - Ayrıca giriş ekranında LineChart'ı önden yükleme (modulepreload listesinden çıkar).
+
+### Tur 3, 2026-12-08 00:30 UTC
+Toplam: 92/100  (1: 19/20, 2: 17/20, 3: 13/15, 4: 15/15, 5: 9/10, 6: 9/10, 7: 10/10). 2. tura göre +1 (91'den 92'ye). Hedef 92'ye ulaşıldı, pay yok.
+Alan alan değişim: 1: +1, 2: 0, 3: −1, 4: 0, 5: 0, 6: 0, 7: +1.
+
+Ölçülen sürüm: canlı site, d7b93eb yayını ("completed success") sonrası, index-DjMzYapz.js. Saat gerektiren testler Playwright `clock.install` ile yapıldı (Europe/Istanbul). Betikler, loglar ve ekran görüntüleri /tmp/claude-0/s/147428197107/scratchpad/denetci3/ (ekran/ altında). YouTube küçük resmi ve oynatıcısının açılmaması ortam kısıtı, puan kırılmadı. Mutlu fontunda "r" glifi, kullanıcı kararıyla tek başına ihlal sayılmadı.
+
+**2. tur sorunlarının durumu**
+1. Ceza toplamı: **düzelmedi**.
+   - Çarşamba açılışında (devir.log, devir1.png) ekranda "Dün 5,7 saat yapılmadı, 5,6 ceza puanı" yazıyor. Saat başına 1 puanla 340 dk, 5,67 puan eder; ekranda 5,7 görünmeli.
+   - Sebep: Bugun.tsx `oran = Σpuan / dk`, sonra `dk × oran`. Bu işlem yine Σpuan'ı veriyor, yani düzeltme matematikte etkisiz.
+   - Bloklar hâlâ tek tek yuvarlanıyor (50 dk = 0,83). Toplam 5,65 çıkıyor ve kayan nokta hatasıyla 5,6'ya yuvarlanıyor.
+2. Aktarma mesajı: **düzeldi**. Ekranda "Yapılmayanlar aktarıldı: 4 blok bugüne, 3 blok Perşembe gününe." yazıyor ve veriyle tutuyor (4 blok 09.12'de, 3 blok 10.12'de).
+3. Gün sonu sınırı: **düzeldi**.
+   - Aktarılan bloklar 17.30, 18.40, 19.40 ve 20.40–21.30'a kondu. Gece videosu 21.30'da başlıyor.
+   - Perşembe günü 17.30, 18.30 ve 19.30–21.00 (video) aldı. 23.00'te ya da sonrasında aktarılan blok yok. 6 günde üst üste binen blok yok.
+4. "Dünden kaldı": **düzeldi**. Rengi `--soluk`, kırmızı değil (devir1.png).
+5. 44 px: **kısmen düzeldi**.
+   - Konular'daki "Konu ara" 346x44 ve Videolar'daki "‹ geri" 44x44 oldu.
+   - Videolar'daki "Konu ara" hâlâ **346x40**. Düzeltme yalnız `.konu-ara input` için yapılmış, `.vd-ara input` atlanmış.
+6. Grafik paketi girişte: **düzeldi**.
+   - Oturum açılmamış giriş ekranında yalnız index-DjMzYapz.js ve registerSW.js iniyor; modulepreload yok.
+   - Lighthouse ağ listesinde de yalnız bu iki dosya var.
+7. Damga anındaki uzun kareler: **kısmen düzeldi**. 4x yavaşlatmada iki ölçüm yapıldı. 34 ms'yi aşan kare 1 (2. turda 2), en uzun kare 50 ms. 50 ms'yi aşan görev yok.
+
+**Yeni özellikler**
+- Pazar taslağı **çalışıyor** (pazar2.log):
+  - Cumartesi 12.12'de gelecek hafta için blok oluşmadı.
+  - Pazar 13.12'de 47 blok oluştu, hepsi `yayinlandi: false`. Kimlikler sabit (o20261214001…). Üç yeniden yüklemede de çift kayıt yok (95/95).
+  - Taslakta her gün matematik ve paragraf var, Çarşamba TYT ve Cumartesi AYT denemesi ile analizleri var, Pazar yarım gün.
+  - Koç planda "Yayınla (47)" görünüyor, bloklar kesik kenarlı (pazar-koc-plan.png).
+  - Pazartesi öğrenci taslağı görmüyor; yalnız aktarılan 3 blok var ve bunlar taslağın 17.20 bitişinden sonraya, 17.30'a kondu.
+  - Kusur 1: Koç Pazar günü "Taslağı sil" deyince 47 blok 0'a iniyor. Yeniden yüklemede yine 47 oluyor (sil.cjs). Koç o gün taslaktan kurtulamıyor.
+  - Kusur 2: Öğrenci birkaç gün hiç çalışmazsa aktarılan bloklar gelecek haftaya taşıyor. Cumartesi açılışında 29 blok 6 güne yayıldı: "3 blok bugüne, 7 blok Pazar gününe, 6 blok Pazartesi gününe…". O zaman gelecek hafta dolu sayılıyor ve Pazar taslağı hiç oluşmuyor (pazar.log).
+- "Raporu kopyala" **çalışıyor** (rapor.cjs).
+  - Toast: "Rapor kopyalandı. WhatsApp'a yapıştırabilirsin."
+  - Pano 7 satır, Türkçe ve doğru: "Çözülen soru: 100, doğruluk %75", "Planın yapılan kısmı: %4", "Yapılmayan saatler: 6,7 ceza puanı", "En çok yanlış: Türev (4)", "Son TYT denemesi: 57 net (yayın yok)".
+  - Küçük kusurlar: Etiket "Yapılmayan saatler" ama değer saat değil puan. Düğme 1440 px genişlikte 137x40 (`.oz-kopyala { min-height: 40px }`).
+
+Kanıtlar:
+- **1 Tasarım (19):**
+  - Hesaplanmış stillerde gradyan yalnız kareli doku ve fosfor. backdrop-filter yok, emoji yok. Tek gölge koç notunda 1 px. Fontlar Plex Sans, Mutlu ve Fraunces.
+  - Telefonda Bugün, Videolar ve plansız gün; masaüstünde koç özeti ve plan haftası incelendi. Defter kimliği tutarlı.
+  - Bugün'de kırmızı artık yalnız süren blokta ("Şimdi", saat ve sol çizgi) ve + düğmesinde var.
+  - −1: Koç plan haftasında blokların ikinci satırı yarıdan kesik görünüyor ("AYT Türk Dili ve Edebiyatı", "TYT Matematik, 20 soru"; pazar-koc-plan.png). Plansız gündeki öneri listesinde ders adı bazen sağa, bazen sola yaslı kırılıyor (a-18b). İkisi de özensiz duruyor.
+- **2 İşlev (17):** Şu akışlar uçtan uca çalıştı (akis.log, koc.log, c.log, devir.log):
+  - Giriş ve tanışma (15 ders; 41 iyi, 79 biraz, 53 bilmiyorum).
+  - Kaydırarak bitirme: damga, ilk tekrar 09.12.2026, Geri al.
+  - Hızlı kayıt: 7D 3Y, net 6,25.
+  - Fotolu yanlış: dosya ve "dikkatsizlik" kaydedildi.
+  - TYT deneme: 57 net, doğru.
+  - Koç planı: 39 blok yayınlanınca öğrencide 8 blok ve not göründü.
+  - Haksız ceza yok: pGEC atlandı ve cezasız kaldı, pZAM 1 puan aldı.
+  - Aktarma çakışmasız.
+  - Çevrimdışı: "1 kayıt bekliyor", çevrimdışı yeniden yükleme açıldı, senkron sonrası 3/3 benzersiz.
+  - Pazar taslağı ve rapor çalışıyor.
+  - −3: Ceza toplamı saatle tutmuyor (5,7 saat, 5,6 puan). 2. turdan kalan yanlış hesap.
+  - Not: Türev için koç özeti "4 yanlış", öğrenci konu detayı "3 yanlış" diyor. Tanım farkı sürüyor.
+- **3 Kullanım (13):**
+  - Aktarma mesajı artık doğru. Bir sonraki adım "Şimdi/Sıradaki" satırıyla belli. Plansız günde öneri ve dökümü var. Video 2 dokunuşta.
+  - −1: Birkaç gün boş geçince aktarılan bloklar çığ gibi büyüyor (29 blok 6 güne). Her akşam 21.30'a kadar doluyor; hem uygulanamaz bir plan çıkıyor hem Pazar taslağını engelliyor.
+  - −1: Koç Pazar günü taslağı silemiyor. Silince her tazelemede geri geliyor; "boş bırakılmış hafta" seçeneği yok.
+- **4 Performans (15):** Lighthouse mobil, canlı giriş ekranı, iki ölçüm. İkisinde de performans 99, LCP 1,9 s, TBT 20 ve 10 ms, CLS 0,001. Erişilebilirlik 100, en iyi uygulamalar 100, SEO 90 (meta description yok).
+- **5 Akıcılık (9):**
+  - transition-property yalnız transform. reduced-motion için CSS ve sonner kuralı var.
+  - Kaydırmada (tekerlek ve dokunma) uzun görev 0, en uzun kare 17–33 ms.
+  - −1: Damgada 1 kare 50 ms.
+- **6 Türkçe/erişilebilirlik (9):**
+  - axe (wcag2a/aa/21aa) 8 öğrenci ekranında temiz. Tarihler doğru: "Çarşamba, 9 Aralık", 09.12.2026.
+  - −1: Videolar'daki "Konu ara" 40 px.
+  - −1: Koç özetinde yüzde "75 %" biçiminde (büyük rakam + küçük "%"). Türkçede "%75" olmalı; aynı ekranın sebep tablosunda "(%100)" yazıyor, yani ekran kendi içinde de tutarsız.
+  - Yarım puanlar 9'a yuvarlandı.
+- **7 Veri (10):**
+  - Konu sürüm güncellemesi bu turda ölçüldü (surum.cjs):
+    - Hazırlık: konu_surumu 0 yapıldı, k050 silindi, k001'in adı ve sırası bozuldu.
+    - Sonuç: 281 konu, 281 benzersiz. k050 geri geldi, k001'in adı ve sırası düzeldi.
+    - Durum, seviye, tekrar_asamasi ve sonraki_tekrar diğer 172 konuda aynı kaldı; tek fark silinen k050.
+    - Yanlislar 1 ve Calismalar 3 korundu.
+  - Gerçek PIN kodda yok. Çift kayıt yok.
+
+En çok puan kaybettiren sorunlar:
+1. **Ceza toplamı hâlâ saatle tutmuyor** (alan 2, +3).
+   - Belirti: "Dün 5,7 saat yapılmadı, 5,6 ceza puanı" (1 puan/saat).
+   - Yer: src/ekranlar/ogrenci/Bugun.tsx `dunCeza`; src/lib/devir.ts puan yuvarlaması.
+   - Düzeltme:
+     - Ekranda puanı saklı puanlardan değil, `Math.round(dk / 60 * a.ceza_puan_saat * 10) / 10` ile hesapla (ayar useAyarlar'dan).
+     - Ya da devir.ts'de puanı yuvarlamadan sakla. Koç özeti ve rapor da toplam dakikadan hesaplasın.
+2. **Aktarma çığı ve Pazar taslağını engellemesi** (alan 3, +1).
+   - Belirti: 3 gün boş geçince 29 blok 6 güne yayıldı, gelecek hafta "dolu" sayıldı, taslak oluşmadı.
+   - Yer: src/lib/devir.ts (7 gün ileri arama, `-d-d` zinciri), src/lib/otoplan.ts (`v.Plan.some(...)`).
+   - Düzeltme:
+     - Bir blok en fazla bir kez aktarılsın; `-d` ile biten blok yeniden aktarılmasın, cezası yazılıp kapansın.
+     - Aktarma hedefi yalnız ertesi gün ve içinde bulunulan hafta olsun; sığmayanlar koça "yerleşmeyenler" listesi olarak gitsin.
+     - otoplan "hafta boş mu" kontrolünde aktarılan (`-d`) blokları saymasın.
+3. **Pazar taslağı silinince geri geliyor** (alan 3, +1).
+   - Yer: src/lib/otoplan.ts, PlanDuzenleyici.tsx `taslagiSil`.
+   - Düzeltme:
+     - Taslak üretilince Ayarlar'a `oto_taslak_<haftaBasi>` işareti yaz ve aynı hafta için bir daha üretme.
+     - Ya da "Taslağı sil" bu işareti koysun.
+4. **Videolar'daki arama 40 px, koç özetinde "75 %"** (alan 6, +1).
+   - Yer: src/stiller/videolar.css (`.vd-ara input { min-height: 44px }` ekle), src/ekranlar/koc/Ozet.tsx satır 224 ve 227 (`<small>%</small>` sayının önüne), koc-ozet.css `.oz-kopyala` min-height 44px.
+5. **Koç plan bloklarında kesik ikinci satır** (alan 1, +1).
+   - Yer: koc-plan.css blok içi.
+   - Düzeltme: 50 dk'lık blokta ikinci satırı tek satıra sığdırıp `text-overflow: ellipsis` ile kes ya da yalnız "20 soru" yaz. Satırın yarısı görünmesin.

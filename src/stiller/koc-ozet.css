@@ -92,3 +92,4 @@
 .oz-ceza-konu { font-weight: 500; }
 @media (max-width: 1100px) { .oz-ceza { grid-template-columns: 1fr; gap: 14px; } }
 .oz-kopyala { margin-left: 14px; min-height: 40px; font-size: 14px; }
+.oz-kopyala { min-height: 44px; }

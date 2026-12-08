@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
-import { netYaz } from '../../lib/hesap'
+import { cezaPuani, netYaz, useAyarlar } from '../../lib/hesap'
 import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
 import type { Calisma, PlanBlok } from '../../lib/tipler'
 import '../../stiller/koc-ozet.css'
@@ -90,6 +90,7 @@ export default function Ozet() {
   const oncekiBas = gunEkle(hafta, -7)
   const oncekiBit = gunEkle(hafta, -1)
 
+  const ayar = useAyarlar()
   const konular = useMemo(() => new Map(v.Konular.map((k) => [k.id, k])), [v.Konular])
 
   const o = useMemo(() => {
@@ -121,17 +122,17 @@ export default function Ozet() {
     const planlar = new Map(v.Plan.map((p) => [p.id, p]))
     const bu = v.Cezalar.filter((c) => aralikta(c.tarih, hafta, bit))
     const once = v.Cezalar.filter((c) => aralikta(c.tarih, oncekiBas, oncekiBit))
-    const toplam = bu.reduce((t, c) => t + c.puan, 0)
-    const toplamOnce = once.reduce((t, c) => t + c.puan, 0)
+    const toplam = cezaPuani(bu, ayar)
+    const toplamOnce = cezaPuani(once, ayar)
     const gunler = Array.from({ length: 7 }, (_, i) => {
       const g = gunEkle(hafta, i)
       const l = bu.filter((c) => c.tarih === g)
-      return { g, dk: l.reduce((t, c) => t + c.dk, 0), puan: l.reduce((t, c) => t + c.puan, 0) }
+      return { g, dk: l.reduce((t, c) => t + c.dk, 0), puan: cezaPuani(l, ayar) }
     })
     const liste = bu.slice().sort((a, b) => (a.tarih === b.tarih ? (planlar.get(a.plan_id)?.baslangic_saati || '').localeCompare(planlar.get(b.plan_id)?.baslangic_saati || '') : a.tarih.localeCompare(b.tarih)))
       .map((c) => ({ c, p: planlar.get(c.plan_id) }))
     return { toplam, toplamOnce, once: once.length > 0, gunler, liste }
-  }, [v.Cezalar, v.Plan, hafta, bit, oncekiBas, oncekiBit])
+  }, [v.Cezalar, v.Plan, hafta, bit, oncekiBas, oncekiBit, ayar])
 
   /* WhatsApp'a yapıştırılacak sade haftalık rapor */
   function raporKopyala() {
@@ -142,7 +143,7 @@ export default function Ozet() {
       `Çalışma: ${sureMetin(o.t.sure)}${o.cOnceVar ? ` (geçen hafta ${sureMetin(o.to.sure)})` : ''}`,
       `Çözülen soru: ${o.t.soru}, doğruluk ${yuzde(o.dogruluk)}`,
       `Planın yapılan kısmı: ${yuzde(o.plan)}`,
-      `Yapılmayan saatler: ${ceza.toplam > 0 ? `${netYaz(Math.round(ceza.toplam * 10) / 10)} ceza puanı` : 'yok'}`,
+      `Yapılmayan saatler: ${ceza.toplam > 0 ? `${sureMetin(ceza.gunler.reduce((t, g) => t + g.dk, 0))}, ${netYaz(ceza.toplam)} ceza puanı` : 'yok'}`,
       enCok.length ? `En çok yanlış: ${enCok.slice(0, 3).map(([id, n]) => `${konular.get(id)?.konu ?? id} (${n})`).join(', ')}` : '',
       ...(['TYT', 'AYT'] as const).map((t) => { const d = sonDeneme(t); return d ? `Son ${t} denemesi: ${netYaz(d.toplam_net)} net (${d.yayin || 'yayın yok'})` : '' }),
     ].filter(Boolean)
@@ -221,10 +222,10 @@ export default function Ozet() {
         </Sayi>
         <Sayi etiket="çözülen soru" fark={f.soru}>{o.t.soru}</Sayi>
         <Sayi etiket="doğruluk" fark={f.dogruluk}>
-          {o.dogruluk === null ? '—' : <>{Math.round(o.dogruluk * 100)}<small>%</small></>}
+          {o.dogruluk === null ? '—' : <><small>%</small>{Math.round(o.dogruluk * 100)}</>}
         </Sayi>
         <Sayi etiket="planın yapılan kısmı" fark={f.plan}>
-          {o.plan === null ? '—' : <>{Math.round(o.plan * 100)}<small>%</small></>}
+          {o.plan === null ? '—' : <><small>%</small>{Math.round(o.plan * 100)}</>}
         </Sayi>
       </div>
 

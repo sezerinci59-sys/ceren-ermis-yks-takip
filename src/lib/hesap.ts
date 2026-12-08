@@ -229,6 +229,12 @@ export function tanismaDogrulugu(k: Konu): number | null {
   return null
 }
 
+/** Ceza puanı her yerde aynı hesaplanır: toplam yapılmayan dakika / 60 × saat başı ceza (blok blok yuvarlama yok) */
+export function cezaPuani(cezalar: { dk: number }[], a: Pick<Ayarlar, 'ceza_puan_saat'>): number {
+  const dk = cezalar.reduce((t, c) => t + c.dk, 0)
+  return Math.round((dk / 60) * a.ceza_puan_saat * 10) / 10
+}
+
 export const SEVIYE_ADI = ['bilmiyorum', 'biraz', 'iyiyim'] as const
 
 export function useOncelik() {

@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, useVeri, yeniId } from '../../lib/depo'
-import { acikKonu, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
+import { acikKonu, cezaPuani, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
 import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, isoGun, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
@@ -108,10 +108,8 @@ export default function Bugun() {
   const dunCeza = useMemo(() => {
     const dun = v.Cezalar.filter((c) => c.tarih === gunEkle(bugunStr, -1))
     const dk = dun.reduce((t, c) => t + c.dk, 0)
-    // Puan toplam dakikadan hesaplanır (blok blok yuvarlama toplamı kaydırmasın)
-    const oran = dun.length ? dun.reduce((t, c) => t + c.puan, 0) / Math.max(1, dk) : 0
-    return { dk, puan: Math.round(dk * oran * 10) / 10, n: dun.length }
-  }, [v.Cezalar, bugunStr])
+    return { dk, puan: cezaPuani(dun, a), n: dun.length }
+  }, [v.Cezalar, bugunStr, a])
   /* Dünden aktarılan bloklar nereye gitti: "2'si bugüne, 1'i Perşembe'ye" */
   const devirMetni = useMemo(() => {
     const dun = gunEkle(bugunStr, -1)

@@ -186,7 +186,7 @@ function yaz(rol, degisiklikler) {
     degisiklikler.forEach(function (d) {
       if (!SEMA[d.sekme]) throw new Error('bilinmeyen sekme: ' + d.sekme);
       if (rol !== 'koc' && OGRENCI_YAZMA.indexOf(d.sekme) < 0) throw new Error('yetki yok: ' + d.sekme);
-      if (rol !== 'koc' && d.sekme === 'Ayarlar' && OGRENCI_AYAR.indexOf(String(d.satir.anahtar)) < 0) throw new Error('yetki yok: ayar');
+      if (rol !== 'koc' && d.sekme === 'Ayarlar' && OGRENCI_AYAR.indexOf(String(d.satir.anahtar)) < 0 && String(d.satir.anahtar).indexOf('oto_taslak_') !== 0) throw new Error('yetki yok: ayar');
       (gruplar[d.sekme] = gruplar[d.sekme] || []).push(d);
     });
 

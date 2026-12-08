@@ -82,3 +82,12 @@ Durum: [ ] bekliyor, [~] sürüyor, [x] bitti
   - **Giriş ekranında grafik paketi inmiyor:** arka plan ön yüklemesi sadece giriş yapılmışsa, grafik (Denemeler) sadece açılınca.
 - **Düzeltilmeyen, bilinçli:** el yazısında "r" harfinin "n"ye benzemesi. Arşivdeki üç Mutlu sürümünde de aynı; bu, MEB bitişik eğik yazısının standart "r"si. Fontu kullanıcı seçti, değiştirilmedi.
 - Not: yerel testte görünen 3 istek hatası i.ytimg.com (YouTube küçük resimleri) — bu sunucunun ağ kısıtı, telefonda sorun değil.
+
+### Tur 7 (8 Aralık, ~01.10 UTC)
+- **Puanlama tur 3: 92/100 — hedefe ulaşıldı** (tasarım 19, işlev 17, kullanım 13, performans 15, akıcılık 9, Türkçe/erişilebilirlik 9, veri 10). Lighthouse telefon performans 99.
+- Payı sıfır olduğu için tur 3 bulguları da kapatıldı:
+  - **Ceza toplamı** artık her yerde (Bugün, koç özeti, rapor) tek fonksiyondan: toplam yapılmayan dakika / 60 × saat başı ceza. Test: 7 × 50 dk = 5,8.
+  - **Aktarma çığı yok:** bir blok en fazla bir kez aktarılıyor; aktarılan blok yine yapılmazsa ceza alır ama tekrar taşınmaz. Test edildi.
+  - **Silinen otomatik taslak geri gelmiyor:** her hafta için bir kez üretiliyor (Ayarlar'da işaret). Aktarılan bloklar gelecek haftayı "dolu" saydırmıyor. Test edildi.
+  - Koç özetinde yüzde "%75" biçiminde; rapor satırında yapılmayan süre ve ceza puanı birlikte; Videolar arama kutusu ve "Raporu kopyala" 44 px; plan bloklarında yarım kesilen satır yok.
+- Apps Script: öğrenci "oto_taslak_" ayarını yazabiliyor (Code.gs güncellendi).

@@ -144,3 +144,7 @@
 .pz-ustu-cizili { text-decoration: line-through; text-decoration-thickness: 1px; }
 .pz-aktarildi { font-style: normal; margin-right: 5px; padding: 0 3px; border: 1px solid var(--soluk); font-size: 9.5px; }
 .pz-ceza { font-size: 11px; margin-left: auto; white-space: nowrap; }
+
+/* Kısa blokta satırlar yarım kesilmesin: satır yüksekliği sabit, sığmayan alt satır tamamen gizlenir */
+.pz-blok-ic { line-height: 1.25; }
+.pz-blok-ic .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
