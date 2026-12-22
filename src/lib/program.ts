@@ -9,6 +9,7 @@
 //  çarşamba     18.45'te yarım saat felsefe ya da din (ek konu)
 // Konu zorsa tek başına, değilse aynı dersten iki konu birlikte verilir. Sonuç taslaktır; koç yayınlar.
 
+import { guncelPlan } from './bekleyen'
 import { AGIR_KONULAR } from '../veri/agirKonular'
 import { acikKonu, type Ayarlar } from './hesap'
 import { bugun, gunden, gunEkle, gunAdi, gunFarki, haftaBasi } from './tarih'
@@ -244,7 +245,7 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
 
 /** Bu düzen aksamadan sürerse bütün konular hangi gün bitmiş olur (yyyy-aa-gg). Sınava kadar bitmiyorsa null. */
 export function bitisTahmini(v: Veri, a: Ayarlar, gun = bugun()): string | null {
-  let plan = v.Plan.map((b) => (b.tarih < gun && b.durum === 'bekliyor' ? { ...b, durum: 'atlandi' as const } : b))
+  let plan = guncelPlan(v.Plan).map((b) => (b.tarih < gun && b.durum === 'bekliyor' ? { ...b, durum: 'atlandi' as const } : b))
   let son = gun
   for (let pzt = haftaBasi(gun); pzt < a.tyt_tarihi; pzt = gunEkle(pzt, 7)) {
     // Zaten planlı haftalar olduğu gibi sayılır
@@ -269,6 +270,7 @@ const dakikaCakisir = (x: PlanBlok, y: PlanBlok) => x.tarih === y.tarih && dk(x.
  * dokunulmamış taslakları son duruma (kaymalar, kırmızılar) göre yeniden dizer. Yalnız değişen satırlar döner.
  */
 export function tumProgram(v: Veri, a: Ayarlar, s: { bugun?: string; simdiDk?: number; ilkHafta?: string } = {}): { degisiklikler: Degisiklik[]; son: string; blok: number } {
+  v = { ...v, Plan: guncelPlan(v.Plan) } // bekleyen değişiklik satırlarına dokunma
   const gun = s.bugun ?? bugun()
   const ilk = s.ilkHafta ?? haftaBasi(gun)
   const eski = v.Plan.filter((b) => otoBlok(b) && b.tarih >= gun && b.tarih >= ilk)

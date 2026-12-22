@@ -20,6 +20,8 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Felsefe ve din ana sıraya girmez; haftada bir kısa ek konu, cezasız.
 - Paragraf: Pzt, Sal, Per 16.30-17.00'de 20 soru; 16.30 bloğunun içinden, günün süresi uzamaz.
 - Program konular bitene kadar bütün haftalar için taslak durur (`tumProgram`). Koç Plan'da "Sonuna kadar planla" ile, uygulama her pazar kendiliğinden, son duruma göre yeniden dizer. Yayınlanmış haftalara ve koçun elle değiştirdiği işlere (kimliği `o<tarih>` olmayanlar) dokunulmaz.
+- Yayındaki bir iş değişince ya da silinince değişiklik bekler (`src/lib/bekleyen.ts`: `d~<id>` yeni hâli, `s~<id>` silinecek; ikisi de yayınlanmamış satır). "Değişiklikleri yayınla" asıl satıra işler, öğrencinin işareti (`durum`) korunur. Plan'ı koç gözüyle okurken `guncelPlan` kullan.
+- Paragrafın kendi saati var (Pzt/Sal/Per 16.30); soru tekrarına ayrıca konmaz.
 - Konular sınavdan 50 gün önce (30 Nisan 2027) bitmeli. Koçun Plan sayfası tahmini gösterir.
 - Öğrencinin "iyiyim" dediği konu anlatıma değil soruya konur. Zorluk listesi: `src/veri/agirKonular.ts`.
 

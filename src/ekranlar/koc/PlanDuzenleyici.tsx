@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AltPanel, Bas, YAY } from '../../bilesenler/ortak'
+import { bekleyenMi, degistir, guncelPlan, silmeyiBeklet, yayinla as yayinSatirlari } from '../../lib/bekleyen'
 import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
 import { cezaPuani, useAyarlar } from '../../lib/hesap'
 import { simdiDakika } from '../../lib/otoplan'
@@ -38,9 +39,16 @@ function useSorgu(q: string) {
   return e
 }
 
-/** Koçun değiştirdiği taslak artık onundur: yeni kimlik alır, program yeniden dizilirken korunur */
+/** Yayındaki iş: değişiklik "Değişiklikleri yayınla"ya kadar bekler.
+ *  Koçun değiştirdiği taslak artık onundur: yeni kimlik alır, program yeniden dizilirken korunur */
 function blokYaz(b: PlanBlok) {
-  const eski = durumAl().veri.Plan.find((x) => x.id === b.id)
+  const plan = durumAl().veri.Plan
+  const eski = plan.find((x) => x.id === b.id)
+  if (eski?.yayinlandi) {
+    const d = degistir(plan, b)
+    if (d.length) coklu(d)
+    return
+  }
   if (!eski || !otoBlok(eski)) { kaydet('Plan', { ...b }); return }
   coklu([
     { tip: 'sil', sekme: 'Plan', satir: { id: b.id } },
@@ -49,7 +57,9 @@ function blokYaz(b: PlanBlok) {
 }
 
 export default function PlanDuzenleyici() {
-  const v = useVeri()
+  const ham = useVeri()
+  // Ekranda bekleyen değişiklikler uygulanmış hâliyle görünür
+  const v = useMemo(() => ({ ...ham, Plan: guncelPlan(ham.Plan, true) }), [ham])
   const a = useAyarlar()
   const bugunStr = bugun()
 
@@ -59,7 +69,7 @@ export default function PlanDuzenleyici() {
   const altta = useSorgu('(max-width: 1180px)')
   const sonPanel = useRef<BlokTaslak | null>(null)
   if (panel) sonPanel.current = panel
-  const [onay, setOnay] = useState<'olustur' | 'sil' | 'hepsi' | null>(null)
+  const [onay, setOnay] = useState<'olustur' | 'sil' | 'hepsi' | 'geri' | null>(null)
   const [anim, setAnim] = useState<Map<string, number>>(() => new Map())
 
   useEffect(() => { yaz('koc-plan-gorunum', gorunum) }, [gorunum])
@@ -86,7 +96,9 @@ export default function PlanDuzenleyici() {
     return new Map([...gunluk.entries()].map(([t, l]) => [t, cezaPuani(l, a)]))
   }, [v.Cezalar, a])
   const haftaBloklari = useMemo(() => v.Plan.filter((b) => b.tarih >= hb && b.tarih <= hSon), [v.Plan, hb, hSon])
-  const taslaklar = useMemo(() => haftaBloklari.filter((b) => !b.yayinlandi), [haftaBloklari])
+  const bekleyenler = useMemo(() => ham.Plan.filter(bekleyenMi), [ham.Plan])
+  const yayindaki = useMemo(() => new Set(ham.Plan.filter((b) => b.yayinlandi).map((b) => b.id)), [ham.Plan])
+  const taslaklar = useMemo(() => haftaBloklari.filter((b) => !b.yayinlandi && !yayindaki.has(b.id)), [haftaBloklari, yayindaki])
 
   const ozet = useMemo(() => {
     let dak = 0, tyt = 0, ayt = 0, deneme = 0
@@ -102,7 +114,7 @@ export default function PlanDuzenleyici() {
     return { saat: Math.round(dak / 6) / 10, tytYuzde: top ? Math.round((tyt / top) * 100) : 0, aytYuzde: top ? 100 - Math.round((tyt / top) * 100) : 0, deneme, bos: top === 0 }
   }, [haftaBloklari, konular])
 
-  const bitis = useMemo(() => (v.Konular.length ? bitisTahmini(v, a) : undefined), [v.Konular, v.Plan, a]) // eslint-disable-line react-hooks/exhaustive-deps
+  const bitis = useMemo(() => (v.Konular.length ? bitisTahmini(ham, a) : undefined), [ham.Konular, ham.Plan, a]) // eslint-disable-line react-hooks/exhaustive-deps
   const hedefGun = konuBitisHedefi(a)
 
   /* ---- Öğrencinin değişiklik istekleri ---- */
@@ -127,7 +139,7 @@ export default function PlanDuzenleyici() {
 
   /* ---- Blok işlemleri ---- */
   const tasi = useCallback((id: string, t: string, bas: number, bit: number) => {
-    const b = durumAl().veri.Plan.find((x) => x.id === id)
+    const b = guncelPlan(durumAl().veri.Plan).find((x) => x.id === id)
     if (b) blokYaz({ ...b, tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit) })
   }, [])
   const ac = useCallback((b: PlanBlok) => setPanel({ blok: b, yeni: false }), [])
@@ -147,13 +159,20 @@ export default function PlanDuzenleyici() {
     } else blokYaz(b)
     setPanel(null)
   }, [])
-  const formSil = useCallback((id: string) => { sil('Plan', id); setPanel(null); toast('Blok silindi.') }, [])
+  const formSil = useCallback((id: string) => {
+    const plan = durumAl().veri.Plan
+    const asil = plan.find((b) => b.id === id)
+    if (asil?.yayinlandi) coklu(silmeyiBeklet(plan, asil))
+    else sil('Plan', id)
+    setPanel(null)
+    toast(asil?.yayinlandi ? 'Blok silindi. Yayınlayınca öğrenciden de kalkar.' : 'Blok silindi.')
+  }, [])
 
   /* ---- Araç çubuğu ---- */
   const olustur = () => {
     if (taslaklar.length && onay !== 'olustur') { setOnay('olustur'); return }
     setOnay(null)
-    const yayinli = v.Plan.filter((b) => b.yayinlandi && b.tarih >= hb && b.tarih <= hSon)
+    const yayinli = v.Plan.filter((b) => yayindaki.has(b.id) && b.tarih >= hb && b.tarih <= hSon)
     const uretilen = programHaftasi({ ...v, Plan: v.Plan.filter((b) => !taslaklar.includes(b)) }, a, { haftaBasi: hb, simdiDk: simdiDakika(), ...(yayinli.length ? {} : { onEk: OTO_EK }) })
     const yeniler = uretilen.filter((n) => !yayinli.some((y) => cakisir(n, y)))
     const atlanan = uretilen.length - yeniler.length
@@ -166,22 +185,36 @@ export default function PlanDuzenleyici() {
     toast(yeniler.length ? `${yeniler.length} blok taslak olarak eklendi${atlanan ? `, ${atlanan} blok yayınlanmışlarla çakıştığı için atlandı` : ''}.` : 'Bu hafta için eklenecek blok çıkmadı.')
   }
   const sonunaKadar = () => {
-    const { degisiklikler, son, blok } = tumProgram(v, a, { simdiDk: simdiDakika() })
+    const { degisiklikler, son, blok } = tumProgram(ham, a, { simdiDk: simdiDakika() })
     if (degisiklikler.length) coklu(degisiklikler)
     setGorunum('ay')
     toast(!blok ? 'Planlanacak konu kalmadı.' : degisiklikler.length ? `Konuların bittiği ${gunAy(son)} gününe kadar taslak hazır.` : 'Program zaten güncel.')
   }
   const yayinla = () => {
     if (!taslaklar.length) return
-    coklu(taslaklar.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true, yayin_tarihi: bugun() } })))
+    coklu(yayinSatirlari(ham.Plan, taslaklar))
     toast(`${taslaklar.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
   }
-  const tumTaslak = useMemo(() => v.Plan.filter((b) => !b.yayinlandi && b.tarih >= bugunStr), [v.Plan, bugunStr])
+  const tumTaslak = useMemo(() => ham.Plan.filter((b) => !b.yayinlandi && !bekleyenMi(b) && b.tarih >= bugunStr), [ham.Plan, bugunStr])
+  const otoVar = tumTaslak.some(otoBlok)
+  // Koçun kendi eliyle yaptıkları: değiştirdiği, sildiği, eklediği işler (programın taslakları değil)
+  const degisenler = useMemo(() => [...bekleyenler, ...tumTaslak.filter((b) => !otoBlok(b))], [bekleyenler, tumTaslak])
+  const degisenleriYayinla = () => {
+    if (!degisenler.length) return
+    coklu(yayinSatirlari(ham.Plan, degisenler))
+    toast(`${degisenler.length} değişiklik yayınlandı. Öğrenci ekranı kendiliğinden güncellenir.`)
+  }
+  const degisenleriGeriAl = () => {
+    if (onay !== 'geri') { setOnay('geri'); return }
+    setOnay(null)
+    coklu(bekleyenler.map((b) => ({ tip: 'sil' as const, sekme: 'Plan' as const, satir: { id: b.id } })))
+    toast('Yayındaki işler eski hâline döndü.')
+  }
   const hepsiniYayinla = () => {
     if (!tumTaslak.length) return
     if (onay !== 'hepsi') { setOnay('hepsi'); return }
     setOnay(null)
-    coklu(tumTaslak.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true, yayin_tarihi: bugun() } })))
+    coklu(yayinSatirlari(ham.Plan, tumTaslak))
     toast(`${tumTaslak.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
   }
   const taslagiSil = () => {
@@ -222,8 +255,10 @@ export default function PlanDuzenleyici() {
           <Bas className={`dugme ${onay === 'olustur' ? 'kirmizi' : 'dolu'}`} onClick={olustur}>{onay === 'olustur' ? 'Taslağın üstüne yaz?' : 'Haftayı oluştur'}</Bas>
           {onay === 'olustur' && <Bas className="dugme sade" onClick={() => setOnay(null)}>Vazgeç</Bas>}
           </>}
+          <Bas className={`dugme ${degisenler.length ? 'dolu' : 'sade'}`} disabled={!degisenler.length} onClick={degisenleriYayinla}>Değişiklikleri yayınla ({degisenler.length})</Bas>
+          {bekleyenler.length > 0 && <Bas className={`dugme ${onay === 'geri' ? 'kirmizi' : 'sade'}`} onClick={degisenleriGeriAl}>{onay === 'geri' ? 'Evet, geri al' : 'Geri al'}</Bas>}
           <Bas className="dugme sade" onClick={sonunaKadar}>Sonuna kadar planla</Bas>
-          {gorunum === 'ay' && <Bas className={`dugme ${onay === 'hepsi' ? 'kirmizi' : 'sade'}`} disabled={!tumTaslak.length} onClick={hepsiniYayinla}>{onay === 'hepsi' ? 'Evet, hepsini yayınla' : `Hepsini yayınla (${tumTaslak.length})`}</Bas>}
+          {gorunum === 'ay' && otoVar && <Bas className={`dugme ${onay === 'hepsi' ? 'kirmizi' : 'sade'}`} disabled={!tumTaslak.length} onClick={hepsiniYayinla}>{onay === 'hepsi' ? 'Evet, hepsini yayınla' : `Hepsini yayınla (${tumTaslak.length})`}</Bas>}
           {gorunum !== 'ay' && <>
           <Bas className="dugme sade" disabled={!taslaklar.length} onClick={yayinla}>Yayınla ({taslaklar.length})</Bas>
           <Bas className={`dugme ${onay === 'sil' ? 'kirmizi' : 'sade'}`} disabled={!taslaklar.length} onClick={taslagiSil}>{onay === 'sil' ? 'Evet, taslağı sil' : 'Taslağı sil'}</Bas>
@@ -247,7 +282,7 @@ export default function PlanDuzenleyici() {
 
       {gorunum === 'ay' && <p className="kucuk pz-ipucu">Güne dokun, işlerini gör. Tek hafta yayınlamak için Hafta görünümüne geç.</p>}
       {gorunum !== 'ay' && (
-        <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>
+        <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak; Değişiklikleri yayınla deyince öğrenciye geçer.</p>
       )}
 
       <AnimatePresence mode="wait" initial={false}>
