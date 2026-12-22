@@ -1,5 +1,6 @@
 // Koç paneli: plan düzenleyici (Gün / Hafta / Ay). Taslak hafta oluşturma, sürükle-bırak, yayınlama.
 import '../../stiller/koc-plan.css'
+import '../../stiller/program.css'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -7,9 +8,10 @@ import { AltPanel, Bas, YAY } from '../../bilesenler/ortak'
 import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
 import { cezaPuani, useAyarlar } from '../../lib/hesap'
 import { simdiDakika } from '../../lib/otoplan'
+import { planIstekAcik, planIstekYeri } from '../../lib/planIstek'
 import { bitisTahmini, konuBitisHedefi, programHaftasi } from '../../lib/program'
 import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
-import type { PlanBlok } from '../../lib/tipler'
+import type { Istek, PlanBlok } from '../../lib/tipler'
 import AyGorunum from './plan/AyGorunum'
 import BlokForm, { type BlokTaslak } from './plan/BlokForm'
 import GunNotu from './plan/GunNotu'
@@ -91,6 +93,19 @@ export default function PlanDuzenleyici() {
 
   const bitis = useMemo(() => (v.Konular.length ? bitisTahmini(v, a) : undefined), [v.Konular, v.Plan, a]) // eslint-disable-line react-hooks/exhaustive-deps
   const hedefGun = konuBitisHedefi(a)
+
+  /* ---- Öğrencinin değişiklik istekleri ---- */
+  const istekler = useMemo(() => v.Istekler.filter(planIstekAcik).sort((x, y) => (x.tarih < y.tarih ? -1 : 1)), [v.Istekler])
+  const istekli = useMemo(() => new Set(istekler.map((i) => planIstekYeri(i).hedef)), [istekler])
+  const istegeGit = (i: Istek) => {
+    const { tarih: t, hedef } = planIstekYeri(i)
+    const blok = v.Plan.find((b) => b.id === hedef)
+    setTarih(blok?.tarih || t)
+    if (gorunum === 'ay') setGorunum('hafta')
+    if (blok) setPanel({ blok, yeni: false })
+    else if (hedef.includes(':')) yeni(t, dk(hedef))
+    else toast('Bu iş artık planda yok.')
+  }
 
   /* ---- Gezinme ---- */
   const git = (yon: -1 | 1) => {
@@ -197,6 +212,21 @@ export default function PlanDuzenleyici() {
         </p>
       )}
 
+      {istekler.length > 0 && (
+        <ul className="cizgili pz-istekler" aria-label="Değişiklik istekleri">
+          {istekler.map((i) => (
+            <li key={i.id}>
+              <p><b>Değişiklik isteği:</b> {i.metin}</p>
+              <span className="pz-istek-dugme">
+                <Bas onClick={() => istegeGit(i)}>Düzenle</Bas>
+                <Bas onClick={() => { kaydet('Istekler', { id: i.id, durum: 'yapildi' }); toast('Öğrencine "değişti" görünecek.') }}>Değiştirdim</Bas>
+                <Bas onClick={() => { kaydet('Istekler', { id: i.id, durum: 'olmaz' }); toast('Öğrencine "olmadı" görünecek.') }}>Olmaz</Bas>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {gorunum !== 'ay' && (
         <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>
       )}
@@ -204,11 +234,11 @@ export default function PlanDuzenleyici() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={gorunum} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
           {gorunum === 'hafta' && (
-            <Zaman gunler={haftaGunleri} ceza={cezaGun} bloklar={haftaBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
+            <Zaman gunler={haftaGunleri} ceza={cezaGun} bloklar={haftaBloklari} konular={konular} bugun={bugunStr} anim={anim} istekli={istekli} ac={ac} yeni={yeni} tasi={tasi} />
           )}
           {gorunum === 'gun' && (
             <div className="pz-gun-duzen">
-              <Zaman gunler={[tarih]} bloklar={gunBloklari} konular={konular} bugun={bugunStr} anim={anim} ac={ac} yeni={yeni} tasi={tasi} />
+              <Zaman gunler={[tarih]} bloklar={gunBloklari} konular={konular} bugun={bugunStr} anim={anim} istekli={istekli} ac={ac} yeni={yeni} tasi={tasi} />
               <GunNotu tarih={tarih} />
             </div>
           )}

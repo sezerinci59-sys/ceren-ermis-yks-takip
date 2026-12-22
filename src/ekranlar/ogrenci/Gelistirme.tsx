@@ -5,6 +5,7 @@ import { Bas } from '../../bilesenler/ortak'
 import { EkKucuk } from '../../bilesenler/EkOnizleme'
 import { dosyaKuyrugaEkle, kaydet, useDurum, useVeri, yeniId } from '../../lib/depo'
 import { kucult } from '../../lib/gorsel'
+import { planIstegi } from '../../lib/planIstek'
 import { goreceli } from '../../lib/tarih'
 import type { Ek, Istek } from '../../lib/tipler'
 import '../../stiller/ogrenci-ayarlar.css'
@@ -29,7 +30,7 @@ export default function Gelistirme() {
   const girdi = useRef<HTMLInputElement>(null)
   const adresler = useRef<string[]>([])
   useEffect(() => () => adresler.current.forEach((a) => URL.revokeObjectURL(a)), [])
-  const istekler = useMemo(() => [...v.Istekler].sort((x, y) => (x.tarih < y.tarih ? 1 : -1)), [v.Istekler])
+  const istekler = useMemo(() => v.Istekler.filter((i) => !planIstegi(i)).sort((x, y) => (x.tarih < y.tarih ? 1 : -1)), [v.Istekler])
 
   function sec(liste: FileList | null) {
     setUyari('')

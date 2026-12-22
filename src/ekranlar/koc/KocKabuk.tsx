@@ -11,6 +11,7 @@ import Istekler from './Istekler'
 import Kaynaklar from './Kaynaklar'
 import KonuHaritasi from './KonuHaritasi'
 import Notlar from './Notlar'
+import { planIstegi, planIstekAcik } from '../../lib/planIstek'
 import Oncelik from './Oncelik'
 import Ozet from './Ozet'
 import PlanDuzenleyici from './PlanDuzenleyici'
@@ -34,7 +35,8 @@ const MENU = [
 export default function KocKabuk() {
   const d = useDurum()
   const okunmamisYanlis = d.veri.Yanlislar.filter((y) => !y.cozuldu && !y.koc_yorumu).length
-  const yeniIstek = d.veri.Istekler.filter((i) => i.durum === 'yeni').length
+  const yeniIstek = d.veri.Istekler.filter((i) => i.durum === 'yeni' && !planIstegi(i)).length
+  const planIstekleri = d.veri.Istekler.filter(planIstekAcik).length
   return (
     <div className="koc">
       <aside className="koc-menu">
@@ -50,6 +52,7 @@ export default function KocKabuk() {
                   {isActive && <motion.span layoutId="koc-menu-isaret" className="koc-menu-isaret" transition={YAY} />}
                   <span>{m.ad}</span>
                   {m.yol === 'yanlislar' && okunmamisYanlis > 0 && <span className="koc-menu-sayi">{okunmamisYanlis}</span>}
+                  {m.yol === 'plan' && planIstekleri > 0 && <span className="koc-menu-sayi">{planIstekleri}</span>}
                   {m.yol === 'istekler' && yeniIstek > 0 && <span className="koc-menu-sayi">{yeniIstek}</span>}
                 </>
               )}

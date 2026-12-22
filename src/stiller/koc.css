@@ -21,10 +21,11 @@
 
 /* iPad dikey ve telefon: sol menü üst şeride iner, plan ızgarasına yer kalır */
 @media (max-width: 900px) {
-  .koc { grid-template-columns: 1fr; }
+  .koc { grid-template-columns: minmax(0, 1fr); }
   .koc-menu { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--cizgi); padding: 14px 0 6px; }
   .koc-menu nav { flex-direction: row; overflow-x: auto; }
   .koc-menu nav a { white-space: nowrap; padding: 8px 12px; }
+  .koc-menu nav .koc-menu-sayi { margin-left: 6px; }
   .koc-menu-isaret { left: 12px; right: 12px; top: auto; bottom: 2px; width: auto; height: 2px; }
   .koc-menu-alt { flex-direction: row; padding-top: 8px; }
   .koc-sayfa { padding: 20px 18px 50px; }

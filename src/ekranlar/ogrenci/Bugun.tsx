@@ -111,6 +111,14 @@ export default function Bugun() {
   const planToplam = plan.filter((b) => b.durum !== 'kaydirildi').length
   const planYapilan = plan.filter((b) => b.durum === 'yapildi').length
 
+  /* Bugün iş yoksa ya da hepsi bittiyse sıradaki günün planı da görünür */
+  const siradaki = useMemo(() => {
+    if (plan.some((b) => b.durum === 'bekliyor')) return []
+    const ileri = v.Plan.filter((b) => b.tarih > bugunStr && b.yayinlandi && b.durum === 'bekliyor')
+    const gun = ileri.reduce((t, b) => (!t || b.tarih < t ? b.tarih : t), '')
+    return ileri.filter((b) => b.tarih === gun).sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati) || x.sira - y.sira)
+  }, [plan, v.Plan, bugunStr])
+
   /* Dünün cezası */
   const dunCeza = useMemo(() => {
     const dun = v.Cezalar.filter((c) => c.tarih === gunEkle(bugunStr, -1))
@@ -245,9 +253,9 @@ export default function Bugun() {
       )}
       {plan.length === 0 ? (
         <>
-          <p className="bos-cumle">{izin ? 'Bugün izinlisin.' : 'Bugün için plan yok. Koçun yayınlayınca burada görünecek.'}</p>
+          <p className="bos-cumle">{izin ? 'Bugün izinlisin.' : siradaki.length ? 'Bugün için iş yok.' : 'Bugün için plan yok. Koçun yayınlayınca burada görünecek.'}</p>
           {tekrarSayi > 0 && <p className="oneri-cumle">Tekrar zamanı gelenler aşağıda, onlarla başlayabilirsin.</p>}
-          {!izin && oneriler.length > 0 && (
+          {!izin && !siradaki.length && oneriler.length > 0 && (
             <>
               <p className="oneri-cumle">Şunlardan biriyle başlayabilirsin</p>
               <ul className="cizgili oneri">
@@ -297,6 +305,29 @@ export default function Bugun() {
             )
           })}
         </ul>
+      )}
+
+      {siradaki.length > 0 && (
+        <>
+          <div className="bolum">
+            <h2>{siradaki[0].tarih === gunEkle(bugunStr, 1) ? 'Yarının planı' : `${gunAdi(siradaki[0].tarih)} planı`}</h2>
+            <small>{gunAy(siradaki[0].tarih)}</small>
+          </div>
+          <ul className="cizgili plan-sonraki">
+            {siradaki.map((b) => {
+              const konu = konular.get(b.konu_id)
+              return (
+                <li key={b.id} className="plan-satir">
+                  <span className="saat">{b.tip === 'video' ? 'gece' : saatYaz(b.baslangic_saati)}</span>
+                  <span className="plan-orta">
+                    <span className="plan-baslik">{blokBaslik(b, konu)}</span>
+                    {konu && <span className="plan-alt">{dersAdi(konu)}</span>}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </>
       )}
 
       {bugunOzet && <p className="bugun-ozet">{bugunOzet}</p>}

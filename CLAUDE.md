@@ -21,6 +21,11 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Konular sınavdan 50 gün önce (30 Nisan 2027) bitmeli. Koçun Plan sayfası tahmini gösterir.
 - Öğrencinin "iyiyim" dediği konu anlatıma değil soruya konur. Zorluk listesi: `src/veri/agirKonular.ts`.
 
+## Program sekmesi (öğrenci)
+- Koçun hafta çizelgesinin salt okunur hâli (`Zaman` `saltOku`). Öğrenci işe ya da boş saate dokunup değişiklik ister; planı yalnız koç değiştirir.
+- İstek `Istekler`'de `pr~` ile başlayan kimlikle durur (`src/lib/planIstek.ts`); koç Plan sayfasında görür. Bunlar uygulama geliştirme isteği değildir.
+- Bugün iş yoksa ya da bittiyse Bugün ekranı sıradaki günün planını gösterir.
+
 ## İşaretler ve ceza
 - Yapıldı yeşil, yapılamadı kırmızı. Kırmızıda sebep zorunlu; koç "Gün gün durum"da görür.
 - Sebep, `Calismalar`'da `y-<plan id>` kimliğiyle süresiz kayıt olarak durur (tabloya sütun eklememek için).

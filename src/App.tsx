@@ -15,6 +15,7 @@ const Denemeler = lazy(() => import('./ekranlar/ogrenci/Denemeler'))
 // Bugün dışındaki öğrenci ekranları ayrı dosyalarda: telefonda ilk açılış hızlı olsun.
 // Açılıştan sonra boşta kalınca hepsi arka planda yüklenir; sekme geçişinde bekleme olmaz.
 const yukleyiciler = {
+  Program: () => import('./ekranlar/ogrenci/Program'),
   Konular: () => import('./ekranlar/ogrenci/Konular'),
   KonuDetay: () => import('./ekranlar/ogrenci/KonuDetay'),
   YanlisEkle: () => import('./ekranlar/ogrenci/YanlisEkle'),
@@ -25,6 +26,7 @@ const yukleyiciler = {
   Denemeler: () => import('./ekranlar/ogrenci/Denemeler'),
   Videolar: () => import('./ekranlar/ogrenci/Videolar'),
 }
+const Program = lazy(yukleyiciler.Program)
 const Konular = lazy(yukleyiciler.Konular)
 const KonuDetay = lazy(yukleyiciler.KonuDetay)
 const YanlisEkle = lazy(yukleyiciler.YanlisEkle)
@@ -72,7 +74,7 @@ function OgrenciKabuk() {
   // Tanışma bitmeden öğrenci başka ekrana geçemez (sunucudan ilk veri gelene kadar bekler)
   if (!kocGorunumu && !a.tanisma_tamam && d.sonTazeleme > 0 && anahtar !== 'tanisma') return <Navigate key={konum.key} to="/tanisma" replace />
   return (
-    <div className="ogrenci-kabuk">
+    <div className={`ogrenci-kabuk ${anahtar === 'program' ? 'genis' : ''}`}>
       {kocGorunumu && (
         <button className="koc-don kucuk" onClick={() => { sessionStorage.removeItem('koc-ogrenci-gorunumu'); location.hash = '#/koc' }}>
           Koç paneline dön
@@ -99,6 +101,7 @@ const SayfaAlani = memo(function SayfaAlani({ konum, anahtar }: { konum: ReturnT
         <Suspense fallback={null}>
         <Routes location={konum}>
           <Route path="/" element={<Bugun />} />
+          <Route path="/program" element={<Program />} />
           <Route path="/konular" element={<Konular />} />
           <Route path="/konular/:id" element={<KonuDetay />} />
           <Route path="/ekle" element={<YanlisEkle />} />
@@ -118,6 +121,7 @@ const SayfaAlani = memo(function SayfaAlani({ konum, anahtar }: { konum: ReturnT
 
 const SEKMELER = [
   { yol: '/', ad: 'Bugün' },
+  { yol: '/program', ad: 'Program' },
   { yol: '/konular', ad: 'Konular' },
   null, // ortadaki ekle düğmesi
   { yol: '/denemeler', ad: 'Denemeler' },

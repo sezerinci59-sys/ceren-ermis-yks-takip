@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bas } from '../../bilesenler/ortak'
 import { EkBuyuk } from '../../bilesenler/EkOnizleme'
 import { kaydet, useVeri } from '../../lib/depo'
+import { planIstegi } from '../../lib/planIstek'
 import { goreceli } from '../../lib/tarih'
 import type { Istek, IstekDurum } from '../../lib/tipler'
 import '../../stiller/koc-istekler.css'
@@ -31,7 +32,7 @@ function Cevap({ istek }: { istek: Istek }) {
 
 export default function Istekler() {
   const v = useVeri()
-  const liste = useMemo(() => v.Istekler.slice().sort((a, b) => (a.tarih < b.tarih ? 1 : -1)), [v.Istekler])
+  const liste = useMemo(() => v.Istekler.filter((i) => !planIstegi(i)).sort((a, b) => (a.tarih < b.tarih ? 1 : -1)), [v.Istekler])
   return (
     <div className="koc-sayfa ks ks-dar is">
       <div className="koc-baslik">

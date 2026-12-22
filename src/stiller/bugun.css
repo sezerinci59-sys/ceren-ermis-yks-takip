@@ -29,13 +29,13 @@
 
 /* ---- Plan ---- */
 .bos-cumle { margin: 0 var(--kenar); padding: 14px 0; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); color: var(--soluk); }
-.plan, .tekrar, .koc-kaynak { margin: 0 var(--kenar); }
+.plan, .plan-sonraki, .tekrar, .koc-kaynak { margin: 0 var(--kenar); }
 .plan > li { position: relative; }
 .plan-satir {
   display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: start;
   width: 100%; min-height: 48px; padding: 12px 0;
 }
-.plan .saat { font-size: 13px; color: var(--soluk); padding-top: 2px; }
+.plan .saat, .plan-sonraki .saat { font-size: 13px; color: var(--soluk); padding-top: 2px; }
 .plan-orta { display: flex; flex-direction: column; min-width: 0; }
 .plan-baslik { font-weight: 500; }
 .plan-alt { font-size: 13px; color: var(--soluk); }

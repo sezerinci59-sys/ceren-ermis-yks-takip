@@ -58,6 +58,10 @@ Deneme bitince **Deneme ekle**: yayın adı, her ders için doğru / yanlış / 
 
 İşe dokun: bitirdiysen **Yaptım** (yeşil), olmadıysa **Yapamadım** de ve sebebini seç (kırmızı). Gün gece 03.00'te kapanır. Yatmadan önceki iş "gece" diye yazar: ertesi gün 14.00'te çalışacağın konunun videosu ya da defteri.
 
+## Program
+
+Haftanın tamamı burada. Değişmesini istediğin işe ya da boş bir saate dokun, ne istediğini seç ve gönder. Koçun onaylayınca program değişir.
+
 ## Geliştir
 
 Alt menüdeki **Geliştir**: uygulamada eksik gördüğün ya da değişmesini istediğin şeyi yaz, istersen fotoğraf ya da kısa video ekle (video en fazla 25 MB). Koçunun cevabı aynı yerde görünür.

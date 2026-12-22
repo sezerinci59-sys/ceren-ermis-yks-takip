@@ -1,0 +1,22 @@
+/* Öğrenci: haftalık program (çizelgenin kendisi koc-plan.css'te) */
+.program .ust { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; padding: calc(env(safe-area-inset-top) + 16px) var(--kenar) 8px; border-bottom: 1px solid var(--cizgi); }
+.program-hafta { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.program-ipucu { margin: 10px var(--kenar); }
+.program .pz-boyut { display: none; }
+.program .pz-blok { cursor: pointer; }
+.program .bolum + .program-istekler { margin: 0 var(--kenar); }
+.program-istekler > li { padding: 10px 0; }
+.pz-istek { font-style: normal; font-weight: 500; color: var(--murekkep); }
+@media (max-width: 900px) {
+  .program .pz-kaydir { max-height: calc(100dvh - var(--menu-h) - 170px); min-height: 360px; }
+}
+@media (min-width: 901px) {
+  .ogrenci-kabuk.genis { max-width: 1180px; }
+}
+
+/* Koç: programdaki değişiklik istekleri */
+.pz-istekler { margin: 12px 0 4px; }
+.pz-istekler > li { display: flex; align-items: center; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; padding: 6px 0; }
+.pz-istekler p { flex: 1 1 260px; min-width: 0; }
+.pz-istek-dugme { display: flex; gap: 6px; }
+.pz-istek-dugme button { min-height: 44px; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; }

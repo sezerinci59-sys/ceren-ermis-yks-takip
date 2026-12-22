@@ -20,9 +20,9 @@ const dersAdi = (k?: Konu) => (k ? (k.ders.startsWith(k.sinav) ? k.ders : `${k.s
 
 /* ---------- Tek blok ---------- */
 
-interface BlokProps { blok: PlanBlok; konu?: Konu; yer: Yer; kontrol: Kontrol; gecikme?: number; genis: boolean }
+interface BlokProps { blok: PlanBlok; konu?: Konu; yer: Yer; kontrol: Kontrol; gecikme?: number; genis: boolean; saltOku?: boolean; istendi?: boolean }
 
-const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, genis }: BlokProps) {
+const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, genis, saltOku, istendi }: BlokProps) {
   const kap = useRef<HTMLDivElement>(null)
   // Konum değişince sürükleme sırasında verilen geçici transform temizlensin (boyama öncesi)
   useLayoutEffect(() => { if (kap.current) { kap.current.style.transform = ''; kap.current.style.transition = '' } }, [blok.tarih, blok.baslangic_saati, blok.bitis_saati])
@@ -50,8 +50,9 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
         transition={{ ...YAY, delay: gecikme === undefined ? 0 : Math.min(gecikme, 40) * 0.035 }}
         role="button"
         tabIndex={0}
-        aria-label={`${saatYaz(blok.baslangic_saati)} ${saatYaz(blok.bitis_saati)}, ${baslik}, ${TIP_ETIKET[blok.tip]}, ${blok.yayinlandi ? 'yayında' : 'taslak'}${durumYazi ? `, ${durumYazi}` : ''}${aktarildi ? ', aktarıldı' : ''}`}
-        onPointerDown={(e) => kontrol.basla(e, blok, 'tasi')}
+        aria-label={`${saatYaz(blok.baslangic_saati)} ${saatYaz(blok.bitis_saati)}, ${baslik}, ${TIP_ETIKET[blok.tip]}, ${blok.yayinlandi ? 'yayında' : 'taslak'}${durumYazi ? `, ${durumYazi}` : ''}${aktarildi ? ', aktarıldı' : ''}${istendi ? ', değişiklik istendi' : ''}`}
+        onPointerDown={saltOku ? undefined : (e) => kontrol.basla(e, blok, 'tasi')}
+        onClick={saltOku ? () => kontrol.ac(blok) : undefined}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kontrol.ac(blok) } }}
       >
         <span className="pz-blok-ust">
@@ -59,9 +60,9 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
           <span className="pz-tip">{TIP_ETIKET[blok.tip]}</span>
         </span>
         <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : blok.durum === 'yapilamadi' ? 'fos kirmizi' : ''} ${blok.durum === 'atlandi' ? 'pz-ustu-cizili' : ''}`}>{baslik}</span>
-        {(alt || durumYazi || aktarildi) && <span className="pz-alt">{aktarildi && <em className="pz-aktarildi">aktarıldı</em>}{durumYazi || alt}</span>}
+        {(alt || durumYazi || aktarildi || istendi) && <span className="pz-alt">{istendi && <em className="pz-istek">değişiklik istendi </em>}{aktarildi && <em className="pz-aktarildi">aktarıldı</em>}{durumYazi || alt}</span>}
       </motion.div>
-      <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />
+      {!saltOku && <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />}
     </div>
   )
 })
@@ -70,10 +71,10 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
 
 interface SutunProps {
   tarih: string; bloklar: PlanBlok[]; konular: Map<string, Konu>; kontrol: Kontrol; anim: Map<string, number>
-  yeni(tarih: string, dakika: number): void; genis: boolean; bugun: boolean
+  yeni(tarih: string, dakika: number): void; genis: boolean; bugun: boolean; saltOku?: boolean; istekli?: Set<string>
 }
 
-const Sutun = memo(function Sutun({ tarih, bloklar, konular, kontrol, anim, yeni, genis, bugun }: SutunProps) {
+const Sutun = memo(function Sutun({ tarih, bloklar, konular, kontrol, anim, yeni, genis, bugun, saltOku, istekli }: SutunProps) {
   const yerler = useMemo(() => yerlesim(bloklar), [bloklar])
   const kap = useRef<HTMLDivElement>(null)
   const basma = useRef<{ t: ReturnType<typeof setTimeout>; x: number; y: number } | null>(null)
@@ -89,10 +90,11 @@ const Sutun = memo(function Sutun({ tarih, bloklar, konular, kontrol, anim, yeni
       ref={kap}
       className={`pz-sutun ${bugun ? 'bugun' : ''}`}
       data-tarih={tarih}
-      onDoubleClick={(e) => { if (e.target === e.currentTarget) yeni(tarih, dakikaAl(e.clientY)) }}
+      onClick={(e) => { if (saltOku && e.target === e.currentTarget) yeni(tarih, dakikaAl(e.clientY)) }}
+      onDoubleClick={(e) => { if (!saltOku && e.target === e.currentTarget) yeni(tarih, dakikaAl(e.clientY)) }}
       onPointerDown={(e) => {
         // iPad: boş alana uzun basınca yeni blok
-        if (e.pointerType !== 'touch' || e.target !== e.currentTarget) return
+        if (saltOku || e.pointerType !== 'touch' || e.target !== e.currentTarget) return
         const y = e.clientY
         basma.current = { x: e.clientX, y, t: setTimeout(() => { basma.current = null; yeni(tarih, dakikaAl(y)) }, 520) }
       }}
@@ -102,7 +104,7 @@ const Sutun = memo(function Sutun({ tarih, bloklar, konular, kontrol, anim, yeni
       onContextMenu={(e) => { if (basma.current) e.preventDefault() }}
     >
       {bloklar.map((b) => (
-        <BlokKutu key={b.id} blok={b} konu={konular.get(b.konu_id)} yer={yerler.get(b.id) || { kol: 0, say: 1 }} kontrol={kontrol} gecikme={anim.get(b.id)} genis={genis} />
+        <BlokKutu key={b.id} blok={b} konu={konular.get(b.konu_id)} yer={yerler.get(b.id) || { kol: 0, say: 1 }} kontrol={kontrol} gecikme={anim.get(b.id)} genis={genis} saltOku={saltOku} istendi={istekli?.has(b.id)} />
       ))}
     </div>
   )
@@ -137,9 +139,13 @@ export interface ZamanProps {
   yeni(tarih: string, dakika: number): void
   tasi(id: string, tarih: string, bas: number, bit: number): void
   ceza?: Map<string, number>
+  /** Öğrenci görünümü: sürükleme yok, dokununca ac/yeni; telafi günü belirtilmez */
+  saltOku?: boolean
+  /** Değişiklik istenen blokların kimlikleri */
+  istekli?: Set<string>
 }
 
-function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: ZamanProps) {
+function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza, saltOku, istekli }: ZamanProps) {
   const sutunlarRef = useRef<HTMLDivElement>(null)
   const kaydirRef = useRef<HTMLDivElement>(null)
   const golgeAyar = useRef<(g: Golge | null) => void>(() => {})
@@ -268,6 +274,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
   const ilkGun = gunler[0]
   useLayoutEffect(() => {
     const sc = kaydirRef.current, su = sutunlarRef.current
+    if (sc && saltOku && getComputedStyle(sc).overflowY !== 'visible') sc.scrollTop = (9.5 * 60 - BAS_DK) * PX // gün 10.00'da başlıyor
     if (!sc || !su || gunler.length < 2 || sc.scrollWidth <= sc.clientWidth) return
     sc.scrollLeft = Math.max(gunler.indexOf(bugun), 0) * (su.getBoundingClientRect().width / gunler.length)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -286,7 +293,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
           {gunler.map((g) => (
             <div key={g} className={`pz-gun-baslik ${g === bugun ? 'bugun' : ''}`}>
               <span className="el pz-gun-ad">{genis ? gunden(g).toLocaleDateString('tr-TR', { weekday: 'long' }) : KISA_GUN[gunNo(g)]}</span>
-              <span className="pz-gun-tarih">{gunAyKisa(g)}{telafiGunu(g) ? ', telafi' : ''}</span>
+              <span className="pz-gun-tarih">{gunAyKisa(g)}{!saltOku && telafiGunu(g) ? ', telafi' : ''}</span>
               {(ceza?.get(g) ?? 0) > 0 && <span className="pz-ceza fos kirmizi" title="Yapılmayan saatlerin ceza puanı">{netYaz(ceza!.get(g)!)} ceza</span>}
             </div>
           ))}
@@ -298,7 +305,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
         </div>
         <div className="pz-sutunlar" ref={sutunlarRef} style={sablon}>
           {gunler.map((g) => (
-            <Sutun key={g} tarih={g} bloklar={gunBloklari.get(g) || []} konular={konular} kontrol={kontrol} anim={anim} yeni={yeni} genis={genis} bugun={g === bugun} />
+            <Sutun key={g} tarih={g} bloklar={gunBloklari.get(g) || []} konular={konular} kontrol={kontrol} anim={anim} yeni={yeni} genis={genis} bugun={g === bugun} saltOku={saltOku} istekli={istekli} />
           ))}
           <GolgeKutu n={gunler.length} kaydol={kaydol} />
         </div>
