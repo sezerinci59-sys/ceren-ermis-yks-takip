@@ -116,3 +116,5 @@
 .koc-don { position: fixed; left: 12px; top: calc(env(safe-area-inset-top) + 8px); z-index: 30; background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 12px; padding: 3px 10px; }
 .giris-aciklama { margin-top: 18px; line-height: 1.5; }
 .giris-koc { margin-top: 26px; min-height: 44px; display: inline-flex; align-items: center; }
+.giris-link { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.giris-form .giris-link input { font-size: 16px; letter-spacing: 0; min-height: 44px; }

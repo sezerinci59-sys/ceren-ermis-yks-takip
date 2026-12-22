@@ -34,13 +34,26 @@ export default function Giris() {
 }
 
 function BagliDegil() {
+  const [link, setLink] = useState('')
+  const [hata, setHata] = useState('')
+  function baglan(e: React.FormEvent) {
+    e.preventDefault()
+    const kod = link.match(/baglan\/([0-9a-z]+)/i)?.[1]
+    if (!kod) { setHata('Bu bir bağlantı linkine benzemiyor. Linkin tamamını yapıştır.'); return }
+    location.hash = `#/baglan/${kod}`
+  }
   return (
     <div className="giris kareli">
       <motion.div className="giris-form" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="el giris-baslik">yks defteri</h1>
         <p className="giris-aciklama">
-          Bu telefon henüz bağlı değil. Koçundan bağlantı linkini iste ve linki bu telefonda bir kez aç; uygulama kendiliğinden açılır.
+          Bu cihaz henüz bağlı değil. Koçunun gönderdiği bağlantı linkini kopyalayıp buraya yapıştır. Daha önce bu cihazda girdiklerin duruyor, bağlanınca kaydedilir.
         </p>
+        <form className="giris-link" onSubmit={baglan}>
+          <input aria-label="Bağlantı linki" placeholder="Linki yapıştır" autoComplete="off" value={link} onChange={(e) => setLink(e.target.value)} />
+          <p className="giris-hata" role="alert">{hata}</p>
+          <Bas type="submit" className="dugme dolu" disabled={!link}>Bağlan</Bas>
+        </form>
         <a className="kucuk giris-koc" href="#/koc">Koç girişi</a>
       </motion.div>
     </div>

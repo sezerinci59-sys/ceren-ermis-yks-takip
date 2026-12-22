@@ -4,7 +4,7 @@ Bu uygulama senin çalışma defterin. Ne çalıştığını, yanlışlarını v
 
 ## Telefona kur
 
-Koçun sana WhatsApp'tan bir **bağlantı linki** gönderir. Linki telefonunda Safari'de **bir kez** aç; uygulama kendiliğinden açılır, PIN yok. Sonra alttaki paylaş simgesine bas, **Ana Ekrana Ekle**. Artık normal uygulama gibi açılır.
+Koçun sana WhatsApp'tan bir **bağlantı linki** gönderir. Linki telefonunda **bir kez** aç (uygulama "bağlı değil" derse linki oradaki kutuya yapıştır); PIN yok. Sonra alttaki paylaş simgesine bas, **Ana Ekrana Ekle**. Artık normal uygulama gibi açılır.
 Link tek kullanımlık; başkasıyla paylaşma. Telefonun değişirse koçundan yeni link iste.
 
 ## İlk giriş: tanışma

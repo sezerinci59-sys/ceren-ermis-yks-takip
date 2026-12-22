@@ -7,6 +7,7 @@ import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 import { baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
+import { DENEME_KAYDI, tasimaDegisiklikleri } from './tasima'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
 
@@ -166,6 +167,7 @@ export function tazele(): Promise<void> {
       for (const d of durum.kuyruk) veri = uygula(veri, d)
       ayarla({ veri, sonTazeleme: Date.now() })
       konulariTohumla()
+      denemeVerisiniTasi()
       for (const kural of tazelemeKurallari) {
         const d = kural(durum.veri)
         if (d.length) coklu(d)
@@ -189,6 +191,27 @@ function oturumHatasiMi(e: unknown): boolean {
 }
 
 /** İlk açılışta konu listesini tabloya yazar. Kimlikler sabittir; iki cihaz aynı anda yazsa bile çift kayıt olmaz. */
+/** Sunucu bağlanmadan önce bu cihazda girilenleri (tanışma cevapları vb.) bir kez sunucuya taşır. Yerel kopya yedek kalır. */
+function denemeVerisiniTasi() {
+  if (denemeModu || durum.oturum?.rol !== 'ogrenci' || !durum.veri.Konular.length) return
+  const ham = localStorage.getItem(DENEME_KAYDI)
+  if (!ham) return
+  try {
+    const d = tasimaDegisiklikleri(JSON.parse(ham), durum.veri)
+    if (d.length) coklu(d)
+    for (const x of d) {
+      if (x.sekme !== 'Yanlislar') continue
+      for (const e of (x.satir.dosyalar as Ek[]) || []) {
+        if (e.drive_id || e.tip === 'link' || e.tip === 'youtube') continue
+        yerelDosya(e.id).then((b) => { if (b) dosyaKuyrugaEkle(b, { ekId: e.id, sekme: 'Yanlislar', satirId: String(x.satir.id), klasor: 'yanlislar', ad: e.ad || 'dosya' }) })
+      }
+    }
+    localStorage.setItem(DENEME_KAYDI + '-yedek', ham)
+    localStorage.removeItem(DENEME_KAYDI)
+    if (d.length) toast('Bu cihazda girdiklerin kaydedildi.')
+  } catch { /* bozuk kayıt: dokunma, yerinde kalsın */ }
+}
+
 /** Konu listesi sürümü: konular.json değişince artır; cihazlardaki listeler kendiliğinden güncellenir */
 export const KONU_SURUMU = 2
 
