@@ -223,3 +223,9 @@
   .pz-ay-liste { display: block; margin-top: 18px; }
   .pz-ay-liste > li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 0; }
 }
+/* Telefonda gün görünümü: saat ve konu adı sığsın, tür ve ders bloğa dokununca */
+@media (max-width: 760px) {
+  .pz-blok-ic.genis { gap: 10px; padding-left: 14px; }
+  .pz-blok-ic.genis .pz-blok-ust { width: 78px; }
+  .pz-blok-ic.genis .pz-tip, .pz-blok-ic.genis .pz-alt:not(:has(em)) { display: none; }
+}
