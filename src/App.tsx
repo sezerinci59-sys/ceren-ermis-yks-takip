@@ -20,6 +20,7 @@ const yukleyiciler = {
   YanlisEkle: () => import('./ekranlar/ogrenci/YanlisEkle'),
   Sayac: () => import('./ekranlar/ogrenci/Sayac'),
   Tanisma: () => import('./ekranlar/ogrenci/Tanisma'),
+  Gelistirme: () => import('./ekranlar/ogrenci/Gelistirme'),
   OgrenciAyarlar: () => import('./ekranlar/ogrenci/OgrenciAyarlar'),
   Denemeler: () => import('./ekranlar/ogrenci/Denemeler'),
   Videolar: () => import('./ekranlar/ogrenci/Videolar'),
@@ -29,13 +30,14 @@ const KonuDetay = lazy(yukleyiciler.KonuDetay)
 const YanlisEkle = lazy(yukleyiciler.YanlisEkle)
 const Sayac = lazy(yukleyiciler.Sayac)
 const Tanisma = lazy(yukleyiciler.Tanisma)
+const Gelistirme = lazy(yukleyiciler.Gelistirme)
 const OgrenciAyarlar = lazy(yukleyiciler.OgrenciAyarlar)
 const Videolar = lazy(yukleyiciler.Videolar)
 
 if (typeof window !== 'undefined') {
   // Giriş yapılmamışsa ön yükleme yok; grafik kütüphanesi (Denemeler) sadece açılınca iner
   const onYukle = () => {
-    if (!durumAl().oturum) return
+    if (!durumAl().oturum && location.hash.startsWith('#/koc')) return
     Object.entries(yukleyiciler).forEach(([ad, f]) => { if (ad !== 'Denemeler') f().catch(() => {}) })
   }
   const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback
@@ -104,6 +106,7 @@ const SayfaAlani = memo(function SayfaAlani({ konum, anahtar }: { konum: ReturnT
           <Route path="/sayac" element={<Sayac />} />
           <Route path="/tanisma" element={<Tanisma />} />
           <Route path="/videolar" element={<Videolar />} />
+          <Route path="/gelistirme" element={<Gelistirme />} />
           <Route path="/ayarlar" element={<OgrenciAyarlar />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -119,6 +122,7 @@ const SEKMELER = [
   null, // ortadaki ekle düğmesi
   { yol: '/denemeler', ad: 'Denemeler' },
   { yol: '/sayac', ad: 'Sayaç' },
+  { yol: '/gelistirme', ad: 'Geliştir' },
 ]
 
 function AltMenu() {

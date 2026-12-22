@@ -1,0 +1,7 @@
+.gr-simdi { font-size: 18px; margin: 6px 0 4px; }
+.gr-kaydir { overflow-x: auto; }
+.gr-tablo { width: 100%; border-collapse: collapse; }
+.gr-tablo th { text-align: left; font-weight: 400; font-size: 13px; color: var(--soluk); }
+.gr-tablo th, .gr-tablo td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--cizgi); white-space: nowrap; }
+.gr-tablo b, .gr-liste b { font-weight: 500; }
+.gr-liste li { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; padding: 10px 0; }

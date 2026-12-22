@@ -53,8 +53,7 @@ Telefon, tablet, ana ekran uygulaması: hepsi aynı defteri görür. Adresi bile
 ### Code.gs güncellenince
 Claude kodu değiştirirse sana haber verir. Yapman gereken:
 1. 1. bölümün 3–5. adımlarıyla yeni kodu yapıştır, kaydet.
-2. `kurulum`'u bir kez daha çalıştır (yeni sekme/sütun ekler, veriye dokunmaz).
-3. **Dağıt** → **Dağıtımları yönet** → kalem simgesi → Sürüm: **Yeni sürüm** → **Dağıt**. Böylece adres değişmez. ("Yeni dağıtım" dersen adres değişir; o zaman yeni adresi Claude'a gönder.)
+2. **Dağıt** → **Dağıtımları yönet** → kalem simgesi → Sürüm: **Yeni sürüm** → **Dağıt**. Böylece adres değişmez. ("Yeni dağıtım" dersen adres değişir; o zaman yeni adresi Claude'a gönder.)
 
 ### Yayın testlerle korunur
 GitHub'a her yüklemede önce 90'dan fazla otomatik test çalışır. Test kırılırsa site güncellenmez, eski sürüm yayında kalır.

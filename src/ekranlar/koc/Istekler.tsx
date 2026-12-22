@@ -1,6 +1,7 @@
 // Koç: öğrencinin uygulama için istekleri. Geliştirme listesi olarak da kullanılır.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bas } from '../../bilesenler/ortak'
+import { EkBuyuk } from '../../bilesenler/EkOnizleme'
 import { kaydet, useVeri } from '../../lib/depo'
 import { goreceli } from '../../lib/tarih'
 import type { Istek, IstekDurum } from '../../lib/tipler'
@@ -34,7 +35,7 @@ export default function Istekler() {
   return (
     <div className="koc-sayfa ks ks-dar is">
       <div className="koc-baslik">
-        <h1>İstekler</h1>
+        <h1>Geliştirme</h1>
         <span className="kucuk">Öğrencinin uygulama için istekleri. Geliştirme listesi olarak da kullanılır.</span>
       </div>
       {liste.length === 0 ? (
@@ -47,7 +48,8 @@ export default function Istekler() {
                 <span className="kucuk">{goreceli(i.tarih)}</span>
                 {i.durum === 'yeni' && <span className="fos kirmizi is-yeni">yeni</span>}
               </div>
-              <p className="is-metin">{i.metin}</p>
+              {i.metin && <p className="is-metin">{i.metin}</p>}
+              {i.dosyalar.length > 0 && <div className="is-ekler">{i.dosyalar.map((e) => <EkBuyuk key={e.id} ek={e} />)}</div>}
               <div className="secim" role="group" aria-label="Durum">
                 {DURUMLAR.map((d) => (
                   <Bas key={d.id} aria-pressed={i.durum === d.id} onClick={() => i.durum !== d.id && kaydet('Istekler', { id: i.id, durum: d.id })}>{d.ad}</Bas>

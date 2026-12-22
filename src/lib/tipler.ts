@@ -166,6 +166,17 @@ export interface Istek {
   metin: string
   durum: IstekDurum
   cevap: string
+  dosyalar: Ek[]
+}
+
+/** Öğrencinin uygulamayı açık tuttuğu bir oturma */
+export interface GirisKaydi {
+  id: string
+  cihaz_id: string
+  cihaz: string // iPhone, iPad, Bilgisayar...
+  baslangic: string // ISO zaman
+  bitis: string
+  sure_dk: number
 }
 
 export interface AyarSatir {
@@ -185,6 +196,7 @@ export interface Veri {
   DonemHedefleri: DonemHedefi[]
   Cezalar: Ceza[]
   Istekler: Istek[]
+  Girisler: GirisKaydi[]
   Ayarlar: AyarSatir[]
 }
 
@@ -199,5 +211,5 @@ export interface Degisiklik {
 
 export const BOS_VERI: Veri = {
   Konular: [], Calismalar: [], Yanlislar: [], Denemeler: [], Plan: [],
-  Kaynaklar: [], KocNotlari: [], Hedefler: [], DonemHedefleri: [], Cezalar: [], Istekler: [], Ayarlar: [],
+  Kaynaklar: [], KocNotlari: [], Hedefler: [], DonemHedefleri: [], Cezalar: [], Istekler: [], Girisler: [], Ayarlar: [],
 }

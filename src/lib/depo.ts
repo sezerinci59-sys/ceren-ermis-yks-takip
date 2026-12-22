@@ -6,7 +6,7 @@
 import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
-import { baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, ogrenciAcIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
+import { surumIstek, baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, ogrenciAcIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
 import { DENEME_KAYDI, tasimaDegisiklikleri } from './tasima'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
@@ -17,9 +17,9 @@ export interface Oturum { rol: Rol; anahtar: string; bitis: number }
 
 export interface Yukleme {
   ekId: string
-  sekme: 'Yanlislar' | 'Kaynaklar'
+  sekme: 'Yanlislar' | 'Kaynaklar' | 'Istekler'
   satirId: string
-  klasor: 'yanlislar' | 'kaynaklar' | 'denemeler'
+  klasor: 'yanlislar' | 'kaynaklar' | 'denemeler' | 'istekler'
   ad: string
   mime: string
   deneme: number
@@ -36,13 +36,15 @@ export interface Durum {
   senkron: SenkronDurum
   cevrimici: boolean
   sonTazeleme: number
+  /** Sunucudaki veri sürümü; eski sunucu kodunda null (eşleme ve giriş kaydı o zaman kapalı) */
+  surum: number | null
 }
 
 /* ---------- Durum ve dinleyiciler ---------- */
 
 let durum: Durum = {
   hazir: false, oturum: null, veri: BOS_VERI, kuyruk: [], yuklemeler: [],
-  senkron: 'tamam', cevrimici: typeof navigator === 'undefined' ? true : navigator.onLine, sonTazeleme: 0,
+  senkron: 'tamam', cevrimici: typeof navigator === 'undefined' ? true : navigator.onLine, sonTazeleme: 0, surum: null,
 }
 const dinleyiciler = new Set<() => void>()
 
@@ -111,11 +113,37 @@ export async function baslat() {
 
   window.addEventListener('online', () => { ayarla({ cevrimici: true }); gonder(); yuklemeleriIsle(); tazele() })
   window.addEventListener('offline', () => ayarla({ cevrimici: false }))
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - durum.sonTazeleme > 60_000) tazele()
-  })
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') yokla() })
+  for (const olay of ['pointerdown', 'keydown']) window.addEventListener(olay, () => { sonDokunma = Date.now() }, { passive: true })
+  yokla()
 
   if (oturum) { tazele(); gonder(); yuklemeleriIsle() }
+}
+
+/* ---------- Cihazlar arası eşleme ---------- */
+
+let sonDokunma = Date.now()
+let yoklaZamanlayici: ReturnType<typeof setTimeout> | undefined
+
+/**
+ * Ekran açıkken birkaç saniyede bir "veri değişti mi" diye sorar; değiştiyse hepsini tazeler.
+ * Üç dakika dokunulmazsa seyrekleşir. Tabloda elle yapılan değişiklikler için beş dakikada bir tam tazeleme.
+ */
+async function yokla() {
+  clearTimeout(yoklaZamanlayici)
+  if (document.visibilityState !== 'visible') return
+  if (durum.oturum && navigator.onLine) {
+    try {
+      if (durum.surum === null || Date.now() - durum.sonTazeleme > 300_000) {
+        if (Date.now() - durum.sonTazeleme > 60_000) await tazele()
+      } else if (!durum.kuyruk.length && !gonderimdekiSayi) {
+        const s = await surumIstek(durum.oturum.anahtar)
+        if (s !== null && s !== durum.surum && !durum.kuyruk.length) await tazele()
+      }
+    } catch (e) { oturumHatasiMi(e) }
+  }
+  clearTimeout(yoklaZamanlayici)
+  yoklaZamanlayici = setTimeout(yokla, Date.now() - sonDokunma > 180_000 ? 15_000 : 4_000)
 }
 
 /* ---------- Giriş / çıkış ---------- */
@@ -156,6 +184,8 @@ export async function cikisYap() {
 /* ---------- Sunucudan tazeleme ---------- */
 
 let tazeleniyor: Promise<void> | null = null
+/** Her başarılı gönderimde artar */
+let gonderimNo = 0
 
 /** Sunucudan taze veri gelince çalışacak kurallar (ör. gün sonu aktarma ve ceza). Döndürdükleri değişiklikler kaydedilir. */
 const tazelemeKurallari: ((v: Veri) => Degisiklik[])[] = []
@@ -166,11 +196,15 @@ export function tazele(): Promise<void> {
   if (tazeleniyor) return tazeleniyor
   tazeleniyor = (async () => {
     try {
-      const ham = await hepsiIstek(durum.oturum!.anahtar)
-      let veri = veriDuzelt(ham)
+      let no: number, cevap: Awaited<ReturnType<typeof hepsiIstek>>
+      do { // okuma sürerken bizim bir kaydımız gittiyse gelen veri eski olabilir: yeniden oku
+        no = gonderimNo
+        cevap = await hepsiIstek(durum.oturum!.anahtar)
+      } while (no !== gonderimNo)
+      let veri = veriDuzelt(cevap.veri)
       // Henüz sunucuya ulaşmamış değişiklikleri sunucu verisinin üzerine tekrar uygula
       for (const d of durum.kuyruk) veri = uygula(veri, d)
-      ayarla({ veri, sonTazeleme: Date.now() })
+      ayarla({ veri, sonTazeleme: Date.now(), surum: cevap.surum })
       konulariTohumla()
       denemeVerisiniTasi()
       for (const kural of tazelemeKurallari) {
@@ -330,7 +364,12 @@ export async function gonder() {
   gonderimdekiSayi = paket.length
   ayarla({ senkron: 'gonderiliyor' })
   try {
-    await yazIstek(durum.oturum.anahtar, paket)
+    const surum = await yazIstek(durum.oturum.anahtar, paket)
+    gonderimNo++
+    // Araya başka cihaz girmediyse sürüm bir artar; girdiyse eski sürümde kalıp bir sonraki yoklamada tazelenir
+    // (Giriş süresi kaydı sürümü artırmaz: o pakette dönen artış başka cihazındır, sahiplenilmez)
+    const artirdi = paket.some((x) => x.sekme !== 'Girisler')
+    if (artirdi && surum !== null && durum.surum !== null && surum === durum.surum + 1) durum = { ...durum, surum }
     gonderimdekiSayi = 0
     denemeSayisi = 0
     hataGosterildi = false
@@ -402,11 +441,11 @@ export async function yuklemeleriIsle() {
 }
 
 function ekGuncelle(y: Yukleme, driveId: string) {
-  if (y.sekme === 'Yanlislar') {
-    const satir = durum.veri.Yanlislar.find((r) => r.id === y.satirId)
+  if (y.sekme !== 'Kaynaklar') {
+    const satir = (durum.veri[y.sekme] as { id: string; dosyalar: Ek[] }[]).find((r) => r.id === y.satirId)
     if (!satir) return
     const dosyalar: Ek[] = satir.dosyalar.map((e) => (e.id === y.ekId ? { ...e, drive_id: driveId, yukleniyor: false } : e))
-    kaydet('Yanlislar', { id: y.satirId, dosyalar })
+    kaydet(y.sekme, { id: y.satirId, dosyalar })
   } else {
     kaydet('Kaynaklar', { id: y.satirId, dosya_id: driveId || `yerel:${y.ekId}` })
   }

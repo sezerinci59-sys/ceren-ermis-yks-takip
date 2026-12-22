@@ -11,3 +11,12 @@
 .o-blok { margin: 0 var(--kenar); display: flex; flex-direction: column; gap: 6px; }
 .o-baglanti { min-height: 44px; align-self: flex-start; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .o-cikis { margin-top: 34px; gap: 10px; align-items: flex-start; }
+
+/* Geliştirme kutusu */
+.o-gelistirme { margin-top: 18px; }
+.o-ekler { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; padding: 0; }
+.o-ekler li { width: 84px; text-align: center; }
+.o-ekler img, .o-ekler video { width: 84px; height: 84px; object-fit: cover; border: 1px solid var(--cizgi); display: block; }
+.o-ekler .ek-kucuk { width: 84px; }
+.o-ekler button { min-height: 44px; min-width: 44px; text-decoration: underline; }
+.o-uyari { color: var(--kirmizi); }

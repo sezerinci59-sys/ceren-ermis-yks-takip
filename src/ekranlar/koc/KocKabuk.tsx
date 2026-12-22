@@ -6,6 +6,7 @@ import { YAY } from '../../bilesenler/ortak'
 import { cikisYap, useDurum } from '../../lib/depo'
 import { denemeModu } from '../../lib/api'
 import DenemeHedef from './DenemeHedef'
+import Girisler from './Girisler'
 import Istekler from './Istekler'
 import Kaynaklar from './Kaynaklar'
 import KonuHaritasi from './KonuHaritasi'
@@ -25,7 +26,8 @@ const MENU = [
   { yol: 'denemeler', ad: 'Denemeler ve hedef' },
   { yol: 'notlar', ad: 'Notlar' },
   { yol: 'kaynaklar', ad: 'Kaynaklar' },
-  { yol: 'istekler', ad: 'İstekler' },
+  { yol: 'girisler', ad: 'Girişler' },
+  { yol: 'istekler', ad: 'Geliştirme' },
   { yol: 'ayarlar', ad: 'Ayarlar' },
 ]
 
@@ -70,6 +72,7 @@ export default function KocKabuk() {
           <Route path="notlar" element={<Notlar />} />
           <Route path="kaynaklar" element={<Kaynaklar />} />
           <Route path="istekler" element={<Istekler />} />
+          <Route path="girisler" element={<Girisler />} />
           <Route path="ayarlar" element={<Ayarlar />} />
           <Route path="*" element={<Navigate to="/koc" replace />} />
         </Routes>

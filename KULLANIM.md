@@ -54,9 +54,9 @@ Bloğun videosunu izlersen video kaydedilir. Sonra çıkan soruda **Bloğu bitti
 
 Deneme bitince **Deneme ekle**: yayın adı, her ders için doğru / yanlış / boş. Net kendiliğinden hesaplanır. İstersen yanlışların hangi konulardan olduğunu da işaretle; plan o konulara ağırlık verir. Grafikte gelişimin ve hedef netin (kesik çizgi) görünür.
 
-## İstek ve öneri
+## Geliştir
 
-Bugün ekranında sağ üstteki **ayarlar** > **İstek ve öneri**. Uygulamada eksik gördüğün, işini kolaylaştıracak her şeyi yaz. Koçun okuyup cevaplar.
+Alt menüdeki **Geliştir**: uygulamada eksik gördüğün ya da değişmesini istediğin şeyi yaz, istersen fotoğraf ya da kısa video ekle (video en fazla 25 MB). Koçunun cevabı aynı yerde görünür.
 
 ## İnternet yoksa
 

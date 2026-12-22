@@ -13,6 +13,9 @@ var OGRENCI_OTURUM_GUN = 365; // bağlanan öğrenci telefonu bir yıl boyunca a
 var BAGLANTI_GUN = 7; // bağlantı linkinin geçerlilik süresi (gün), tek kullanımlık
 var PIN_BELIRLEME_GUN = 7; // koç PIN'i kurulumdan sonra en fazla bu kadar gün içinde belirlenebilir
 
+// SEMA ya da KLASORLER değişince artır: yeni sekme, sütun ve klasörler ilk istekte kendiliğinden eklenir.
+var SEMA_SURUMU = 2;
+
 // Her sekme ve sütunları. Sıra önemli: Sheets'teki başlık satırı buna göre kurulur.
 var SEMA = {
   Konular: ['id', 'sinav', 'ders', 'konu', 'sira', 'ortalama_soru', 'durum', 'baslama_tarihi', 'bitis_tarihi', 'oncelik_puani', 'koc_agirlik_carpani', 'varsayilan_kapali', 'tekrar_asamasi', 'sonraki_tekrar', 'seviye', 'baslangic_basari'],
@@ -25,16 +28,17 @@ var SEMA = {
   Hedefler: ['id', 'sinav', 'ders', 'hedef_net', 'bolum_net'],
   DonemHedefleri: ['id', 'tarih', 'metin', 'tamam'],
   Cezalar: ['id', 'tarih', 'plan_id', 'dk', 'puan', 'aciklama'],
-  Istekler: ['id', 'tarih', 'metin', 'durum', 'cevap'],
+  Istekler: ['id', 'tarih', 'metin', 'durum', 'cevap', 'dosyalar'],
+  Girisler: ['id', 'cihaz_id', 'cihaz', 'baslangic', 'bitis', 'sure_dk'],
   Ayarlar: ['anahtar', 'deger']
 };
 
 // Öğrencinin yazabileceği sekmeler. Koç hepsine yazabilir.
-var OGRENCI_YAZMA = ['Konular', 'Calismalar', 'Yanlislar', 'Denemeler', 'Plan', 'Kaynaklar', 'KocNotlari', 'Cezalar', 'Istekler', 'Ayarlar'];
+var OGRENCI_YAZMA = ['Konular', 'Calismalar', 'Yanlislar', 'Denemeler', 'Plan', 'Kaynaklar', 'KocNotlari', 'Cezalar', 'Istekler', 'Girisler', 'Ayarlar'];
 // Öğrencinin Ayarlar'da yazabileceği anahtarlar (diğer ayarlar koçta)
 var OGRENCI_AYAR = ['tanisma_tamam', 'ogrenci_profili', 'konu_surumu'];
 
-var KLASORLER = ['yanlislar', 'kaynaklar', 'denemeler'];
+var KLASORLER = ['yanlislar', 'kaynaklar', 'denemeler', 'istekler'];
 
 /* ---------- Kurulum ---------- */
 
@@ -72,10 +76,45 @@ function kurulum() {
     }
   });
 
+  props.setProperty('SEMA_SURUMU', String(SEMA_SURUMU));
   if (!props.getProperty('KURULUM_ZAMANI')) props.setProperty('KURULUM_ZAMANI', String(Date.now()));
 
   Logger.log('Kurulum tamam. Tablo: ' + ss.getUrl());
   Logger.log('Şimdi Dağıt > Yeni dağıtım > Web uygulaması. Koç PIN\'ini uygulamanın koç sayfasından belirle.');
+}
+
+/** Kod güncellenince tabloyu yeni sürüme getirir (kurulum'u elle çalıştırmaya gerek kalmaz). */
+function semaHazirla() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('SEMA_SURUMU') === String(SEMA_SURUMU)) return;
+  var kilit = LockService.getScriptLock();
+  kilit.waitLock(30000);
+  try {
+    if (props.getProperty('SEMA_SURUMU') !== String(SEMA_SURUMU)) kurulum();
+  } finally {
+    kilit.releaseLock();
+  }
+}
+
+/* ---------- Veri sürümü: cihazlar birbirinin değişikliğini bununla fark eder ---------- */
+
+function surumOku() {
+  var cache = CacheService.getScriptCache();
+  var s = cache.get('surum');
+  if (s === null) {
+    s = PropertiesService.getScriptProperties().getProperty('SURUM') || '1';
+    cache.put('surum', s, 21600);
+  }
+  return Number(s);
+}
+
+/** Sadece yaz() kilidi içindeyken çağrılır. */
+function surumArtir() {
+  var props = PropertiesService.getScriptProperties();
+  var s = String(Number(props.getProperty('SURUM') || 1) + 1);
+  props.setProperty('SURUM', s);
+  CacheService.getScriptCache().put('surum', s, 21600);
+  return Number(s);
 }
 
 /* ---------- Giriş noktaları ---------- */
@@ -97,9 +136,13 @@ function doPost(e) {
 
     var rol = oturumRol(istek.anahtar);
     if (!rol) return cevap({ ok: false, hata: 'oturum' });
+    if (islem === 'surum') return cevap({ ok: true, surum: surumOku() });
+    semaHazirla();
 
     switch (islem) {
-      case 'hepsi': return cevap({ ok: true, rol: rol, veri: hepsiniOku() });
+      case 'hepsi':
+        var surum = surumOku(); // veriden önce okunur: arada yazılan bir şey kaçmasın
+        return cevap({ ok: true, rol: rol, surum: surum, veri: hepsiniOku(rol) });
       case 'yaz': return cevap(yaz(rol, istek.degisiklikler || []));
       case 'yukle': return cevap(yukle(istek));
       case 'cikis': return cevap(cikis(istek.anahtar));
@@ -270,13 +313,14 @@ function tablo() {
   return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
 }
 
-function hepsiniOku() {
+function hepsiniOku(rol) {
   var ss = tablo();
   var sonuc = {};
   Object.keys(SEMA).forEach(function (ad) {
     var sh = ss.getSheetByName(ad);
     var son = sh.getLastRow();
-    if (son < 2) { sonuc[ad] = []; return; }
+    // Giriş kayıtlarını sadece koç görür; son 400 kayıt yeter
+    if (son < 2 || (ad === 'Girisler' && rol !== 'koc')) { sonuc[ad] = []; return; }
     var degerler = sh.getRange(2, 1, son - 1, SEMA[ad].length).getValues();
     sonuc[ad] = degerler.filter(function (r) { return r[0] !== ''; }).map(function (r) {
       var o = {};
@@ -333,7 +377,9 @@ function yaz(rol, degisiklikler) {
       if (temiz.length + 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), temiz.length + 1 - sh.getMaxRows());
       if (temiz.length) sh.getRange(2, 1, temiz.length, sutun.length).setNumberFormat('@').setValues(temiz);
     });
-    return { ok: true };
+    // Giriş süresi kaydı diğer cihazları boşuna tazeletmesin
+    var sadeceGiris = Object.keys(gruplar).every(function (ad) { return ad === 'Girisler'; });
+    return { ok: true, surum: sadeceGiris ? surumOku() : surumArtir() };
   } finally {
     kilit.releaseLock();
   }

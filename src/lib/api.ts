@@ -92,11 +92,19 @@ export function baglantiLinki(kod: string): string {
 
 export async function hepsiIstek(anahtar: string) {
   const c = kontrol(await istek({ islem: 'hepsi', anahtar }))
-  return c.veri as Record<string, Record<string, unknown>[]>
+  return { veri: c.veri as Record<string, Record<string, unknown>[]>, surum: surumden(c) }
+}
+
+/** Eski sunucu kodu sürüm göndermez: null */
+const surumden = (c: Cevap) => (typeof c.surum === 'number' ? c.surum : null)
+
+/** Veri sürümü: başka bir cihaz bir şey değiştirdi mi? (çok hafif istek) */
+export async function surumIstek(anahtar: string): Promise<number | null> {
+  return surumden(kontrol(await istek({ islem: 'surum', anahtar })))
 }
 
 export async function yazIstek(anahtar: string, degisiklikler: Degisiklik[]) {
-  kontrol(await istek({ islem: 'yaz', anahtar, degisiklikler }))
+  return surumden(kontrol(await istek({ islem: 'yaz', anahtar, degisiklikler })))
 }
 
 export async function yukleIstek(anahtar: string, d: { klasor: string; ad: string; mime: string; base64: string }) {
@@ -121,6 +129,8 @@ function demoOku(): Record<string, Record<string, unknown>[]> {
   try { return JSON.parse(localStorage.getItem(DEMO_ANAHTAR) || '{}') } catch { return {} }
 }
 
+const demoSurum = () => Number(localStorage.getItem('yks-demo-surum') || 1)
+
 async function demoSunucu(g: Record<string, unknown>): Promise<Cevap> {
   await demoGecikme()
   if (!navigator.onLine) throw new SunucuHatasi('ag')
@@ -142,10 +152,11 @@ async function demoSunucu(g: Record<string, unknown>): Promise<Cevap> {
   const anahtar = String(g.anahtar || '')
   if (!anahtar.startsWith('demo-')) return { ok: false, hata: 'oturum' }
   const db = demoOku()
+  if (islem === 'surum') return { ok: true, surum: demoSurum() }
   if (islem === 'hepsi') {
     const v: Record<string, unknown[]> = {}
     for (const s of Object.keys(SEMA)) v[s] = db[s] || []
-    return { ok: true, veri: v }
+    return { ok: true, veri: v, surum: demoSurum() }
   }
   if (islem === 'yaz') {
     for (const d of g.degisiklikler as Degisiklik[]) {
@@ -157,7 +168,8 @@ async function demoSunucu(g: Record<string, unknown>): Promise<Cevap> {
       else liste.push({ ...d.satir })
     }
     localStorage.setItem(DEMO_ANAHTAR, JSON.stringify(db))
-    return { ok: true }
+    localStorage.setItem('yks-demo-surum', String(demoSurum() + 1))
+    return { ok: true, surum: demoSurum() }
   }
   if (islem === 'yukle') {
     // Deneme modunda dosya Drive'a gitmez; tarayıcıda kalır.

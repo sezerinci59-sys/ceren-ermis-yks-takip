@@ -5,3 +5,5 @@
 .is .secim button { min-height: 44px; }
 .is-cevap { display: flex; flex-direction: column; gap: 4px; }
 .is-cevap textarea { width: 100%; background: var(--not-kagidi); border: 0; padding: 10px 12px; resize: vertical; min-height: 64px; }
+
+.is-ekler { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 8px 0; align-items: start; }

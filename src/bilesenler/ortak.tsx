@@ -67,7 +67,7 @@ export function Damga({ goster, yazi = 'BİTTİ', animasyonlu = true, className 
 /** Küçük "senkron bekliyor" işareti. Her şey gönderildiyse hiçbir şey göstermez. */
 export function SenkronIsareti() {
   const d = useDurum()
-  const bekleyen = d.kuyruk.length + d.yuklemeler.length
+  const bekleyen = d.kuyruk.filter((k) => k.sekme !== 'Girisler').length + d.yuklemeler.length
   let yazi = ''
   if (!d.cevrimici && bekleyen) yazi = `çevrimdışı, ${bekleyen} kayıt bekliyor`
   else if (!d.cevrimici) yazi = 'çevrimdışı'

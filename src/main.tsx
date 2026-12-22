@@ -13,12 +13,14 @@ import App from './App'
 import { baslat, tazelemeKuraliEkle } from './lib/depo'
 import { gunSonuDegisiklikleri } from './lib/devir'
 import { pazarTaslagi } from './lib/otoplan'
+import { girisKaydiBaslat } from './lib/girisKaydi'
 
 // Gün sonu: yapılmayan bloklara ceza, bekleyenleri ertesi güne aktar
 tazelemeKuraliEkle((v) => gunSonuDegisiklikleri(v))
 // Pazar: gelecek hafta boşsa taslak hafta (yayınlamak koçta)
 tazelemeKuraliEkle((v) => pazarTaslagi(v))
 baslat()
+girisKaydiBaslat()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

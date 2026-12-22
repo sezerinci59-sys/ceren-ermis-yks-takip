@@ -16,7 +16,8 @@ export const SEMA: Record<Sekme, Record<string, Tur>> = {
   Hedefler: { id: 's', sinav: 's', ders: 's', hedef_net: 'n', bolum_net: 'n' },
   DonemHedefleri: { id: 's', tarih: 's', metin: 's', tamam: 'b' },
   Cezalar: { id: 's', tarih: 's', plan_id: 's', dk: 'n', puan: 'n', aciklama: 's' },
-  Istekler: { id: 's', tarih: 's', metin: 's', durum: 's', cevap: 's' },
+  Istekler: { id: 's', tarih: 's', metin: 's', durum: 's', cevap: 's', dosyalar: 'j' },
+  Girisler: { id: 's', cihaz_id: 's', cihaz: 's', baslangic: 's', bitis: 's', sure_dk: 'n' },
   Ayarlar: { anahtar: 's', deger: 's' },
 }
 
