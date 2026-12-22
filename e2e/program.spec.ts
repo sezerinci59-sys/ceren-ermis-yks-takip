@@ -153,4 +153,7 @@ test('sonuna kadar planla: taslak haftalar dolar, ay görünümünde konular yaz
   await page.getByRole('button', { name: 'Sonuna kadar planla' }).click()
   await page.waitForTimeout(1500)
   await sunucuBekle(page, 'Plan', (p) => p.some((b) => b.id === yeni.id) && p.filter((b) => b.tarih === '2026-12-14' && b.baslangic_saati === '14:00').length === 1, 'elle değişen korundu')
+  await page.getByRole('button', { name: /^Hepsini yayınla \(\d+\)$/ }).click()
+  await page.getByRole('button', { name: 'Evet, hepsini yayınla' }).click()
+  await sunucuBekle(page, 'Plan', (p) => p.length > 300 && p.every((b) => b.yayinlandi === true), 'hepsi yayında')
 })

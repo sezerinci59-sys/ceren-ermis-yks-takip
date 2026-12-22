@@ -167,7 +167,7 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
   function pekistir(tur: Tur, tarih: string): string[] {
     const plan = hepsi().filter((b) => verildi(b) && b.tarih < tarih && b.tarih >= gunEkle(tarih, -14))
     const sorulan = new Set(plan.filter((b) => b.tip === 'soru').map((b) => b.konu_id))
-    const l = plan.filter((b) => b.tip === 'konu' && b.baslangic_saati < '16:30' && !sorulan.has(b.konu_id) && turu(konular.get(b.konu_id)) === tur)
+    const l = plan.filter((b) => b.tip === 'konu' && b.baslangic_saati < '16:30' && b.konu_id !== paragraf && !sorulan.has(b.konu_id) && turu(konular.get(b.konu_id)) === tur)
       .sort((x, y) => (x.tarih + x.baslangic_saati).localeCompare(y.tarih + y.baslangic_saati))
     return [...new Set(l.filter((b) => b.tarih === l[0].tarih).map((b) => b.konu_id))].slice(0, 2)
   }
@@ -178,7 +178,7 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
     if (p.length) return p
     const iyi = sec(tur, 'iyi')
     if (iyi.length) return iyi
-    const plan = hepsi().filter((b) => verildi(b) && turu(konular.get(b.konu_id)) === tur)
+    const plan = hepsi().filter((b) => verildi(b) && b.konu_id !== paragraf && turu(konular.get(b.konu_id)) === tur) // paragrafın kendi saati var
     const sorulma = (id: string) => plan.filter((b) => b.konu_id === id && b.tip === 'soru').length
     return [...new Set(plan.map((b) => b.konu_id))].sort((x, y) => sorulma(x) - sorulma(y)).slice(0, 1)
   }

@@ -134,6 +134,7 @@ describe('sonuna kadar program', () => {
     }
     const par = plan.filter((b) => b.serbest_gorev === PARAGRAF)
     expect(par.length).toBe((gunler.length / 6) * 3)
+    expect(plan.filter((b) => b.konu_id === par[0].konu_id && b.tip === 'soru' && b.serbest_gorev !== PARAGRAF)).toEqual([])
     expect(par[0]).toMatchObject({ baslangic_saati: '16:30', bitis_saati: '17:00', hedef_soru: 20, tip: 'soru' })
   })
   it('yayınlanmış haftaya ve koçun elle değiştirdiğine dokunmaz; kırmızı kalan konu ileride yeniden gelir', () => {

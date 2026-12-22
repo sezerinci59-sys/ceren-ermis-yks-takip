@@ -59,7 +59,7 @@ export default function PlanDuzenleyici() {
   const altta = useSorgu('(max-width: 1180px)')
   const sonPanel = useRef<BlokTaslak | null>(null)
   if (panel) sonPanel.current = panel
-  const [onay, setOnay] = useState<'olustur' | 'sil' | null>(null)
+  const [onay, setOnay] = useState<'olustur' | 'sil' | 'hepsi' | null>(null)
   const [anim, setAnim] = useState<Map<string, number>>(() => new Map())
 
   useEffect(() => { yaz('koc-plan-gorunum', gorunum) }, [gorunum])
@@ -176,6 +176,14 @@ export default function PlanDuzenleyici() {
     coklu(taslaklar.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true, yayin_tarihi: bugun() } })))
     toast(`${taslaklar.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
   }
+  const tumTaslak = useMemo(() => v.Plan.filter((b) => !b.yayinlandi && b.tarih >= bugunStr), [v.Plan, bugunStr])
+  const hepsiniYayinla = () => {
+    if (!tumTaslak.length) return
+    if (onay !== 'hepsi') { setOnay('hepsi'); return }
+    setOnay(null)
+    coklu(tumTaslak.map((b) => ({ tip: 'kaydet' as const, sekme: 'Plan' as const, satir: { id: b.id, yayinlandi: true, yayin_tarihi: bugun() } })))
+    toast(`${tumTaslak.length} blok yayınlandı. Öğrenci ekranında görünecek.`)
+  }
   const taslagiSil = () => {
     if (!taslaklar.length) return
     if (onay !== 'sil') { setOnay('sil'); return }
@@ -215,6 +223,7 @@ export default function PlanDuzenleyici() {
           {onay === 'olustur' && <Bas className="dugme sade" onClick={() => setOnay(null)}>Vazgeç</Bas>}
           </>}
           <Bas className="dugme sade" onClick={sonunaKadar}>Sonuna kadar planla</Bas>
+          {gorunum === 'ay' && <Bas className={`dugme ${onay === 'hepsi' ? 'kirmizi' : 'sade'}`} disabled={!tumTaslak.length} onClick={hepsiniYayinla}>{onay === 'hepsi' ? 'Evet, hepsini yayınla' : `Hepsini yayınla (${tumTaslak.length})`}</Bas>}
           {gorunum !== 'ay' && <>
           <Bas className="dugme sade" disabled={!taslaklar.length} onClick={yayinla}>Yayınla ({taslaklar.length})</Bas>
           <Bas className={`dugme ${onay === 'sil' ? 'kirmizi' : 'sade'}`} disabled={!taslaklar.length} onClick={taslagiSil}>{onay === 'sil' ? 'Evet, taslağı sil' : 'Taslağı sil'}</Bas>
@@ -236,7 +245,7 @@ export default function PlanDuzenleyici() {
 
       <PlanIstekleri git={istegeGit} />
 
-      {gorunum === 'ay' && <p className="kucuk pz-ipucu">Güne dokun, işlerini gör. Yayınlamak için Hafta görünümüne geç.</p>}
+      {gorunum === 'ay' && <p className="kucuk pz-ipucu">Güne dokun, işlerini gör. Tek hafta yayınlamak için Hafta görünümüne geç.</p>}
       {gorunum !== 'ay' && (
         <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>
       )}
