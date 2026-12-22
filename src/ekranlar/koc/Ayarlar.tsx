@@ -188,19 +188,7 @@ export default function Ayarlar() {
       <div className="bolum"><h2>Haftalık düzen</h2></div>
       <ul className="cizgili ks-form">
         <li>
-          <div className="ks-et">Haftalık TYT denemesi</div>
-          <div className="secim" role="group" aria-label="Haftalık TYT deneme sayısı">
-            {[0, 1, 2, 3].map((n) => <Bas key={n} aria-pressed={a.haftalik_tyt_deneme === n} onClick={() => a.haftalik_tyt_deneme !== n && yaz('haftalik_tyt_deneme', n)}>{n}</Bas>)}
-          </div>
-        </li>
-        <li>
-          <div className="ks-et">Haftalık AYT denemesi</div>
-          <div className="secim" role="group" aria-label="Haftalık AYT deneme sayısı">
-            {[0, 1, 2, 3].map((n) => <Bas key={n} aria-pressed={a.haftalik_ayt_deneme === n} onClick={() => a.haftalik_ayt_deneme !== n && yaz('haftalik_ayt_deneme', n)}>{n}</Bas>)}
-          </div>
-        </li>
-        <li>
-          <div className="ks-et">Boş yarım gün<small>O günün öğleden sonrası plansız kalır.</small></div>
+          <div className="ks-et">Boş yarım gün<small>Yapılmayan işler bu güne aktarılmaz.</small></div>
           <div className="secim" role="group" aria-label="Boş yarım gün">
             {GUNLER.map((g, i) => <Bas key={g} aria-pressed={a.bos_yarim_gun === i} onClick={() => a.bos_yarim_gun !== i && yaz('bos_yarim_gun', i)}>{g}</Bas>)}
           </div>
@@ -210,7 +198,7 @@ export default function Ayarlar() {
       <div className="bolum"><h2>Gece bloğu</h2></div>
       <ul className="cizgili ks-form">
         <li>
-          <div className="ks-et">Gece bloğu<small>Her gece yatmadan önce video ile konu öğrenme ya da tekrar. Soru çözme değil. Haftayı oluştururken eklenir.</small></div>
+          <div className="ks-et">Gece bloğu<small>Yatmadan önce, yarın 14.00'te çalışılacak konunun videosu ya da defteri, 1 saat. Öğrenci saat görmez.</small></div>
           <AcikKapali etiket="Gece bloğu" deger={a.gece_blok.acik} degis={(b) => yaz('gece_blok', { ...a.gece_blok, acik: b })} />
         </li>
         <li>

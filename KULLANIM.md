@@ -54,6 +54,10 @@ Bloğun videosunu izlersen video kaydedilir. Sonra çıkan soruda **Bloğu bitti
 
 Deneme bitince **Deneme ekle**: yayın adı, her ders için doğru / yanlış / boş. Net kendiliğinden hesaplanır. İstersen yanlışların hangi konulardan olduğunu da işaretle; plan o konulara ağırlık verir. Grafikte gelişimin ve hedef netin (kesik çizgi) görünür.
 
+## Günlük plan
+
+İşe dokun: bitirdiysen **Yaptım** (yeşil), olmadıysa **Yapamadım** de ve sebebini seç (kırmızı). Gün gece 03.00'te kapanır. Yatmadan önceki iş "gece" diye yazar: ertesi gün 14.00'te çalışacağın konunun videosu ya da defteri.
+
 ## Geliştir
 
 Alt menüdeki **Geliştir**: uygulamada eksik gördüğün ya da değişmesini istediğin şeyi yaz, istersen fotoğraf ya da kısa video ekle (video en fazla 25 MB). Koçunun cevabı aynı yerde görünür.

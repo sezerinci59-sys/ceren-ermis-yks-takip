@@ -112,6 +112,9 @@ export function acikKonu(k: Konu, a: Ayarlar): boolean {
   return a.ayt_sosyal2_acik
 }
 
+/** "Neden yapamadın" cevabının Calismalar'daki kimliği (süre ve soru sayısı sıfır, sebep 'not' alanında) */
+export const sebepKimligi = (planId: string) => `y-${planId}`
+
 /* ---------- Net ---------- */
 
 export const net = (dogru: number, yanlis: number) => Math.round((dogru - yanlis / 4) * 100) / 100

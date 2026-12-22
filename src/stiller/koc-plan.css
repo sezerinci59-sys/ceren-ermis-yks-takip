@@ -208,3 +208,8 @@
   .pz-izgara:not(.tek) .pz-blok-ic.s2 .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
   .pz-izgara:not(.tek) .pz-blok-ic.s3 .pz-baslik { -webkit-line-clamp: 1; line-clamp: 1; }
 }
+
+.pz-bitis { margin: 10px 0 0; }
+/* Yarım saatlik bloklarda saat yerine konu adı görünsün */
+.pz-blok-ic.s1:not(.genis) .pz-blok-ust, .pz-blok-ic.s1:not(.genis) .pz-alt { display: none; }
+.pz-blok-ic.s1:not(.genis) { justify-content: center; }

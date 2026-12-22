@@ -10,7 +10,9 @@ export function isoGun(d: Date = new Date()): string {
   return `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`
 }
 
-export const bugun = () => isoGun()
+/** Gün 03.00'te döner: gece yarısından sonra yatmadan önceki işini işaretleyen öğrencinin günü hâlâ aynı gündür */
+export const gunuBul = (d: Date) => isoGun(new Date(d.getTime() - 3 * 3600_000))
+export const bugun = () => gunuBul(new Date())
 
 /** 'yyyy-aa-gg' -> yerel gece yarısı Date */
 export function gunden(s: string): Date {

@@ -1,10 +1,11 @@
-// Plan oluşturucu, gün sonu ceza/aktarma, Pazar taslağı
+// Plan oluşturucu, gün sonu ceza/aktarma, kendiliğinden taslak
 import { describe, expect, it } from 'vitest'
 import konular from '../src/veri/konular.json'
 import { gunSonuDegisiklikleri } from '../src/lib/devir'
-import { oncelikHesapla, VARSAYILAN_AYAR } from '../src/lib/hesap'
-import { pazarTaslagi } from '../src/lib/otoplan'
-import { haftaOlustur } from '../src/lib/plan'
+import { VARSAYILAN_AYAR } from '../src/lib/hesap'
+import { otoTaslak } from '../src/lib/otoplan'
+import { bitisTahmini, EK_KONU, programHaftasi, telafiDoldur, telafiGunu } from '../src/lib/program'
+import { gunEkle } from '../src/lib/tarih'
 import { veriDuzelt } from '../src/lib/sema'
 import type { PlanBlok } from '../src/lib/tipler'
 
@@ -13,35 +14,94 @@ const veri = (ek: Record<string, unknown[]> = {}) => veriDuzelt({ Konular: K, ..
 const P = (id: string, tarih: string, b: string, e: string, durum = 'bekliyor', yayin = '2026-12-01', tip = 'konu') =>
   ({ id, tarih, baslangic_saati: b, bitis_saati: e, konu_id: 'k001', tip, durum, yayinlandi: true, yayin_tarihi: yayin })
 
-describe('haftayı oluştur', () => {
+describe('haftalık program', () => {
   const v = veri()
-  const bloklar = haftaOlustur(v, VARSAYILAN_AYAR, oncelikHesapla(v, VARSAYILAN_AYAR, '2026-12-06'), { haftaBasi: '2026-12-07', bugun: '2026-12-07' })
-  const gunler = [...new Set(bloklar.map((b) => b.tarih))]
-  const konu = (b: PlanBlok) => v.Konular.find((k) => k.id === b.konu_id)
-  it('her açık günde matematik ve paragraf var', () => {
-    for (const g of gunler) {
-      const gb = bloklar.filter((b) => b.tarih === g)
-      expect(gb.some((b) => /Matematik|Geometri/.test(konu(b)?.ders ?? '')), g).toBe(true)
-      expect(gb.some((b) => /paragraf/i.test(konu(b)?.konu ?? '')), g).toBe(true)
+  const uret = (vv = v, gun = '2026-12-07', pzt = '2026-12-07', simdiDk = 0) => programHaftasi(vv, VARSAYILAN_AYAR, { haftaBasi: pzt, bugun: gun, simdiDk, onEk: 'o' })
+  const bloklar = uret()
+  const ders = (id: string) => v.Konular.find((k) => k.id === id)!.ders
+  const SAY = /Matematik|Geometri|Fizik|Kimya|Biyoloji/
+  const gunun = (l: PlanBlok[], g: number, bas: string, bit: string) => l.filter((b) => b.tarih === gunEkle('2026-12-07', g) && b.baslangic_saati >= bas && b.baslangic_saati < bit)
+  it('10-13 düzeni: beş deneme, cumartesi inceleme, pazar boş', () => {
+    const s = [0, 1, 2, 3, 4, 5].map((g) => gunun(bloklar, g, '10:00', '13:00'))
+    expect(s.every((x) => x.length === 1 && x[0].baslangic_saati === '10:00' && x[0].bitis_saati === '13:00')).toBe(true)
+    expect(s.map((x) => x[0].tip)).toEqual(['deneme', 'deneme', 'deneme', 'deneme', 'deneme', 'analiz'])
+    ;['Dershane', 'TYT sözel', 'AYT sayısal', 'AYT sözel', 'TYT sayısal', 'Dershane'].forEach((m, i) => expect(s[i][0].serbest_gorev).toContain(m))
+    expect(gunun(bloklar, 6, '00:00', '21:00')).toHaveLength(0)
+  })
+  it('gece konusu sıradaki iş gününün 14.00 konusudur; pazartesininki cumartesi gecesi', () => {
+    for (let g = 0; g < 5; g++) expect(gunun(bloklar, g, '21:00', '24:00').map((b) => b.konu_id)).toEqual(gunun(bloklar, g + 1, '14:00', '16:00').map((b) => b.konu_id))
+    expect(bloklar.some((b) => b.tarih === '2026-12-13')).toBe(false) // pazar izin
+    const iki = uret(veri({ Plan: bloklar }), '2026-12-13', '2026-12-14')
+    const cmt = gunun(bloklar, 5, '21:00', '24:00')
+    expect(cmt.length).toBeGreaterThan(0)
+    expect(gunun(iki, 7, '14:00', '16:00').map((b) => b.konu_id)).toEqual(cmt.map((b) => b.konu_id))
+  })
+  it('telafi cuması normal gün düzeninde ama yeni konu yok; kırmızı kalan konu o gün gelir', () => {
+    expect(['2027-01-01', '2027-01-08', '2027-01-15', '2026-12-25', '2026-12-11'].map(telafiGunu)).toEqual([true, false, true, false, false])
+    const l = uret(v, '2026-12-28', '2026-12-28').map((b) => ({ ...b, yayinlandi: true, durum: b.tarih < '2027-01-01' ? 'yapildi' as const : b.durum }))
+    const cuma = l.filter((b) => b.tarih === '2027-01-01')
+    expect([...new Set(cuma.map((b) => b.tip))].sort()).toEqual(['deneme', 'soru', 'video'])
+    expect(new Set(cuma.map((b) => b.baslangic_saati)).size).toBeGreaterThanOrEqual(4)
+    expect(cuma.some((b) => /telafi/i.test(b.serbest_gorev))).toBe(false)
+    expect(telafiDoldur(veri({ Plan: l }), '2027-01-01')).toHaveLength(0)
+    // salı 14.00 dersi kırmızı (videosu izlenmişti)
+    const kirik = l.filter((b) => b.tarih === '2026-12-29' && b.tip === 'konu' && b.baslangic_saati < '16:00').map((b) => b.id)
+    const vv = veri({ Plan: l.map((b) => (kirik.includes(b.id) ? { ...b, durum: 'atlandi' } : b)) })
+    // Salı konusunun 16.30 pekiştirmesi yapıldıysa konu zaten çalışılmış sayılır; onu da kaldır
+    const ids = l.filter((b) => kirik.includes(b.id)).map((b) => b.konu_id)
+    vv.Plan = vv.Plan.filter((b) => !(b.tip === 'soru' && ids.includes(b.konu_id)))
+    const d = telafiDoldur(vv, '2027-01-01')
+    expect(d.map((x) => x.satir.konu_id)).toEqual(ids)
+    expect(telafiDoldur(vv, '2027-01-08')).toHaveLength(0)
+    const sonra = veri({ Plan: vv.Plan.map((b) => ({ ...b, ...(d.find((x) => x.satir.id === b.id)?.satir ?? {}) })) })
+    expect(telafiDoldur(sonra, '2027-01-01')).toHaveLength(0)
+  })
+  it('16.30, 14.00 çalışmasının tersi; 1 ya da 2 konu', () => {
+    for (let g = 0; g < 6; g++) {
+      const o = gunun(bloklar, g, '14:00', '16:00'), i = gunun(bloklar, g, '16:30', '18:30')
+      for (const l of [o, i]) { expect([1, 2]).toContain(l.length); expect(new Set(l.map((b) => SAY.test(ders(b.konu_id)))).size).toBe(1) }
+      expect(SAY.test(ders(o[0].konu_id))).not.toBe(SAY.test(ders(i[0].konu_id)))
+      expect(o[o.length - 1].bitis_saati).toBe('16:00'); expect(i[i.length - 1].bitis_saati).toBe('18:30')
     }
   })
-  it('her gece video bloğu var', () => {
-    for (const g of gunler) expect(bloklar.some((b) => b.tarih === g && b.tip === 'video' && b.baslangic_saati === '21:30'), g).toBe(true)
+  it('iyiyim dediği konu anlatıma konmaz, soruya konur', () => {
+    const iyi = veri({ Konular: K.map((k, i) => ({ ...k, seviye: i % 3 === 0 ? 2 : 1 })) })
+    const l = uret(iyi), sev = (id: string) => iyi.Konular.find((k) => k.id === id)!.seviye
+    expect(l.filter((b) => b.tip === 'konu' || b.tip === 'video').every((b) => sev(b.konu_id) !== 2)).toBe(true)
+    expect(l.filter((b) => b.tip === 'soru').some((b) => sev(b.konu_id) === 2)).toBe(true)
   })
-  it('haftada 1 TYT + 1 AYT deneme ve analiz', () => {
-    expect(bloklar.filter((b) => b.tip === 'deneme').length).toBe(2)
-    expect(bloklar.filter((b) => b.tip === 'analiz').length).toBe(2)
+  it('kırmızı kalan konu yeniden programa girer, verilmiş konu girmez', () => {
+    const o = gunun(bloklar, 0, '14:00', '16:00')[0]
+    const sonraki = (durum: string) => uret(veri({ Plan: [{ ...o, durum }] }), '2026-12-08').filter((b) => b.tip === 'konu').map((b) => b.konu_id)
+    expect(sonraki('yapilamadi')).toContain(o.konu_id)
+    expect(sonraki('yapildi')).not.toContain(o.konu_id)
   })
-  it('taslak olarak çıkar, aynı gün aynı konu iki kez yok', () => {
-    expect(bloklar.every((b) => !b.yayinlandi)).toBe(true)
-    for (const g of gunler) {
-      const ids = bloklar.filter((b) => b.tarih === g && b.konu_id && b.tip !== 'video').map((b) => b.konu_id)
-      expect(new Set(ids).size, g).toBe(ids.length)
+  it('felsefe ve din ana sıraya girmez; haftada bir ek konu, ceza ve aktarma yok', () => {
+    const ekDers = bloklar.filter((b) => b.konu_id && /Felsefe|Din/.test(ders(b.konu_id)))
+    expect(ekDers).toHaveLength(1)
+    expect(ekDers[0]).toMatchObject({ serbest_gorev: EK_KONU, tarih: '2026-12-09' })
+    const d = gunSonuDegisiklikleri(veri({ Plan: [{ ...ekDers[0], yayinlandi: true, yayin_tarihi: '2026-12-01' }] }), '2026-12-10')
+    expect(d).toEqual([{ tip: 'kaydet', sekme: 'Plan', satir: { id: ekDers[0].id, durum: 'atlandi' } }])
+  })
+  it('geçmiş gün ve bugünün geçmiş saatleri yazılmaz', () => {
+    const l = uret(v, '2026-12-09', '2026-12-07', 20 * 60)
+    expect(l.some((b) => b.tarih < '2026-12-09')).toBe(false)
+    expect(l.filter((b) => b.tarih === '2026-12-09').every((b) => b.tip === 'video')).toBe(true)
+  })
+  it('hafta hafta gidince bütün konular sınavdan önce biter, konu iki kez anlatılmaz', () => {
+    let plan: PlanBlok[] = [], pzt = '2026-12-21'
+    for (; pzt < '2027-06-14'; pzt = gunEkle(pzt, 7)) {
+      const y = uret(veri({ Plan: plan }), pzt, pzt)
+      if (!y.some((b) => b.tip === 'konu' && b.serbest_gorev !== EK_KONU)) break
+      plan = [...plan, ...y.map((b) => ({ ...b, durum: 'yapildi' as const }))]
     }
-  })
-  it('geçmiş günlere plan yazılmaz', () => {
-    const ortadan = haftaOlustur(v, VARSAYILAN_AYAR, oncelikHesapla(v, VARSAYILAN_AYAR), { haftaBasi: '2026-12-07', bugun: '2026-12-09' })
-    expect(ortadan.some((b) => b.tarih < '2026-12-09')).toBe(false)
+    const ana = plan.filter((b) => b.tip === 'konu' && b.serbest_gorev !== EK_KONU).map((b) => b.konu_id)
+    expect(new Set(ana).size).toBe(ana.length)
+    const konu = [...ana, ...plan.filter((b) => b.serbest_gorev === EK_KONU).map((b) => b.konu_id)]
+    const eksik = v.Konular.filter((k) => !k.varsayilan_kapali && k.id !== 'k101' && !konu.includes(k.id))
+    expect(plan.filter((b) => b.tip === 'konu' && b.serbest_gorev !== EK_KONU).every((b) => b.tarih <= '2027-04-30')).toBe(true)
+    expect(bitisTahmini(v, VARSAYILAN_AYAR, '2026-12-21')! <= '2027-04-30').toBe(true)
+    expect(eksik.map((k) => k.konu)).toEqual([])
   })
 })
 
@@ -97,20 +157,31 @@ describe('gün sonu ceza ve aktarma', () => {
   })
 })
 
-describe('Pazar taslağı', () => {
-  it('sadece Pazar, yayınlanmamış, sabit kimlikli', () => {
-    const a = pazarTaslagi(veri(), '2026-12-13')
-    expect(a.filter((x) => x.sekme === 'Plan').length).toBeGreaterThan(30)
-    expect(a.some((x) => x.sekme === 'Plan' && x.satir.yayinlandi)).toBe(false)
-    expect(JSON.stringify(a)).toBe(JSON.stringify(pazarTaslagi(veri(), '2026-12-13')))
-    expect(pazarTaslagi(veri(), '2026-12-14')).toHaveLength(0)
+describe('kırmızı işaret', () => {
+  it('yapamadım: ceza alır, açıklaması ayrı, konu aktarılır; gece işi aktarılmaz', () => {
+    const d = gunSonuDegisiklikleri(veri({ Plan: [P('k', '2026-12-07', '14:00', '16:00', 'yapilamadi'), P('g', '2026-12-07', '21:30', '22:30', 'yapilamadi', '2026-12-01', 'video')] }), '2026-12-08')
+    expect(d.find((x) => x.satir.id === 'z-k')?.satir).toMatchObject({ puan: 2, aciklama: 'yapamadı' })
+    expect(d.some((x) => x.satir.id === 'k-d')).toBe(true)
+    expect(d.some((x) => x.satir.id === 'g-d')).toBe(false)
   })
-  it('haftada zaten duran bloklarla çakışan taslak üretilmez', () => {
-    const elle = { ...P('e', '2026-12-14', '09:00', '12:00'), yayinlandi: false }
-    const d = pazarTaslagi(veri({ Plan: [elle] }), '2026-12-13').filter((x) => x.sekme === 'Plan').map((x) => x.satir as unknown as PlanBlok)
-    expect(d.some((b) => b.tarih === '2026-12-14' && b.baslangic_saati < '12:00' && b.bitis_saati > '09:00')).toBe(false)
+})
+
+describe('kendiliğinden taslak', () => {
+  const tanis = [{ anahtar: 'tanisma_tamam', deger: 'true' }]
+  it('Pazar gelecek hafta; yayınlanmamış ve iki cihazda aynı', () => {
+    const a = otoTaslak(veri(), '2026-12-13', 600)
+    expect(a.filter((x) => x.sekme === 'Plan').length).toBeGreaterThan(20)
+    expect(a.some((x) => x.sekme === 'Plan' && (x.satir.yayinlandi || String(x.satir.tarih) < '2026-12-14'))).toBe(false)
+    expect(JSON.stringify(a)).toBe(JSON.stringify(otoTaslak(veri(), '2026-12-13', 600)))
   })
-  it('koç silmişse (işaret varsa) yeniden üretmez', () => {
-    expect(pazarTaslagi(veri({ Ayarlar: [{ anahtar: 'oto_taslak_2026-12-14', deger: 'true' }] }), '2026-12-13')).toHaveLength(0)
+  it('hafta içi yalnız tanışma bitince ve kalan günlere', () => {
+    expect(otoTaslak(veri(), '2026-12-15', 600)).toHaveLength(0)
+    const d = otoTaslak(veri({ Ayarlar: tanis }), '2026-12-15', 23 * 60).filter((x) => x.sekme === 'Plan')
+    expect(d.length).toBeGreaterThan(15)
+    expect(d.every((x) => String(x.satir.tarih) > '2026-12-15')).toBe(true)
+  })
+  it('dolu haftaya ya da koçun sildiği haftaya dokunmaz', () => {
+    expect(otoTaslak(veri({ Plan: [P('e', '2026-12-14', '09:00', '12:00')] }), '2026-12-13', 600)).toHaveLength(0)
+    expect(otoTaslak(veri({ Ayarlar: [{ anahtar: 'oto_taslak_2026-12-14', deger: 'true' }] }), '2026-12-13', 600)).toHaveLength(0)
   })
 })

@@ -4,6 +4,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type Po
 import { useState } from 'react'
 import { YAY } from '../../../bilesenler/ortak'
 import { netYaz } from '../../../lib/hesap'
+import { telafiGunu } from '../../../lib/program'
 import { gunden, saatYaz } from '../../../lib/tarih'
 import type { Konu, PlanBlok } from '../../../lib/tipler'
 import { ADIM, BAS_DK, KISA_GUN, PX, SON_DK, TIP_ETIKET, ZAMAN_YUKSEKLIK, dk, gunAyKisa, gunNo, saat, tut, yerlesim, type Yer } from './ortak'
@@ -35,7 +36,7 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
   const sure = bit - bas
   // Dar ekranda (iPad) hangi satırların sığacağı süreye göre seçilir: s1 yalnız konu, s2 saat+konu, s3 +tür, s4 +ders
   const satir = sure <= 40 ? 's1' : sure <= 55 ? 's2' : sure < 80 ? 's3' : 's4'
-  const durumYazi = blok.durum === 'atlandi' ? 'yapılmadı' : blok.durum === 'kaydirildi' ? 'kaydırıldı' : ''
+  const durumYazi = blok.durum === 'yapilamadi' ? 'yapamadı' : blok.durum === 'atlandi' ? 'yapılmadı' : blok.durum === 'kaydirildi' ? 'kaydırıldı' : ''
   return (
     <div
       ref={kap}
@@ -54,10 +55,10 @@ const BlokKutu = memo(function BlokKutu({ blok, konu, yer, kontrol, gecikme, gen
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kontrol.ac(blok) } }}
       >
         <span className="pz-blok-ust">
-          <span className="pz-saat">{saatYaz(blok.baslangic_saati)}-{saatYaz(blok.bitis_saati)}</span>
+          <span className="pz-saat">{blok.tip === 'video' ? 'gece' : `${saatYaz(blok.baslangic_saati)}-${saatYaz(blok.bitis_saati)}`}</span>
           <span className="pz-tip">{TIP_ETIKET[blok.tip]}</span>
         </span>
-        <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : ''} ${blok.durum === 'atlandi' ? 'pz-ustu-cizili' : ''}`}>{baslik}</span>
+        <span className={`pz-baslik ${blok.durum === 'yapildi' ? 'fos yesil' : blok.durum === 'yapilamadi' ? 'fos kirmizi' : ''} ${blok.durum === 'atlandi' ? 'pz-ustu-cizili' : ''}`}>{baslik}</span>
         {(alt || durumYazi || aktarildi) && <span className="pz-alt">{aktarildi && <em className="pz-aktarildi">aktarıldı</em>}{durumYazi || alt}</span>}
       </motion.div>
       <span className="pz-boyut" aria-hidden onPointerDown={(e) => { e.stopPropagation(); kontrol.basla(e, blok, 'boyut') }} />
@@ -285,7 +286,7 @@ function Zaman({ gunler, bloklar, konular, bugun, anim, ac, yeni, tasi, ceza }: 
           {gunler.map((g) => (
             <div key={g} className={`pz-gun-baslik ${g === bugun ? 'bugun' : ''}`}>
               <span className="el pz-gun-ad">{genis ? gunden(g).toLocaleDateString('tr-TR', { weekday: 'long' }) : KISA_GUN[gunNo(g)]}</span>
-              <span className="pz-gun-tarih">{gunAyKisa(g)}</span>
+              <span className="pz-gun-tarih">{gunAyKisa(g)}{telafiGunu(g) ? ', telafi' : ''}</span>
               {(ceza?.get(g) ?? 0) > 0 && <span className="pz-ceza fos kirmizi" title="Yapılmayan saatlerin ceza puanı">{netYaz(ceza!.get(g)!)} ceza</span>}
             </div>
           ))}

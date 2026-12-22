@@ -5,8 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AltPanel, Bas, YAY } from '../../bilesenler/ortak'
 import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
-import { cezaPuani, useAyarlar, useOncelik } from '../../lib/hesap'
-import { haftaOlustur } from '../../lib/plan'
+import { cezaPuani, useAyarlar } from '../../lib/hesap'
+import { simdiDakika } from '../../lib/otoplan'
+import { bitisTahmini, konuBitisHedefi, programHaftasi } from '../../lib/program'
 import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
 import type { PlanBlok } from '../../lib/tipler'
 import AyGorunum from './plan/AyGorunum'
@@ -37,7 +38,6 @@ function useSorgu(q: string) {
 export default function PlanDuzenleyici() {
   const v = useVeri()
   const a = useAyarlar()
-  const oncelik = useOncelik()
   const bugunStr = bugun()
 
   const [gorunum, setGorunum] = useState<Gorunum>(() => { const g = oku('koc-plan-gorunum'); return g === 'gun' || g === 'ay' ? g : 'hafta' })
@@ -89,6 +89,9 @@ export default function PlanDuzenleyici() {
     return { saat: Math.round(dak / 6) / 10, tytYuzde: top ? Math.round((tyt / top) * 100) : 0, aytYuzde: top ? 100 - Math.round((tyt / top) * 100) : 0, deneme, bos: top === 0 }
   }, [haftaBloklari, konular])
 
+  const bitis = useMemo(() => (v.Konular.length ? bitisTahmini(v, a) : undefined), [v.Konular, v.Plan, a]) // eslint-disable-line react-hooks/exhaustive-deps
+  const hedefGun = konuBitisHedefi(a)
+
   /* ---- Gezinme ---- */
   const git = (yon: -1 | 1) => {
     if (gorunum === 'gun') setTarih(gunEkle(tarih, yon))
@@ -125,7 +128,7 @@ export default function PlanDuzenleyici() {
     if (taslaklar.length && onay !== 'olustur') { setOnay('olustur'); return }
     setOnay(null)
     const yayinli = v.Plan.filter((b) => b.yayinlandi && b.tarih >= hb && b.tarih <= hSon)
-    const uretilen = haftaOlustur(v, a, oncelik, { haftaBasi: hb })
+    const uretilen = programHaftasi({ ...v, Plan: v.Plan.filter((b) => !taslaklar.includes(b)) }, a, { haftaBasi: hb, simdiDk: simdiDakika() })
     const yeniler = uretilen.filter((n) => !yayinli.some((y) => cakisir(n, y)))
     const atlanan = uretilen.length - yeniler.length
     coklu([
@@ -186,6 +189,13 @@ export default function PlanDuzenleyici() {
           <span><b>{ozet.deneme}</b> deneme</span>
         </p>
       </div>
+
+      {bitis !== undefined && (
+        <p className="pz-bitis">
+          Plan aksamazsa konular {bitis ? <b>{gunAy(bitis)}</b> : <b>sınava kadar bitmiyor</b>}{bitis ? ' günü biter' : ''}. Hedef {gunAy(hedefGun)}:{' '}
+          <span className={`fos ${bitis && bitis <= hedefGun ? 'yesil' : 'kirmizi'}`}>{bitis && bitis <= hedefGun ? 'yetişiyor' : 'yetişmiyor'}</span>
+        </p>
+      )}
 
       {gorunum !== 'ay' && (
         <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>

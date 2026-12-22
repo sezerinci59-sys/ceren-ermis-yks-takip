@@ -12,13 +12,16 @@ import { MotionConfig } from 'motion/react'
 import App from './App'
 import { baslat, tazelemeKuraliEkle } from './lib/depo'
 import { gunSonuDegisiklikleri } from './lib/devir'
-import { pazarTaslagi } from './lib/otoplan'
+import { otoTaslak } from './lib/otoplan'
+import { telafiDoldur } from './lib/program'
 import { girisKaydiBaslat } from './lib/girisKaydi'
 
 // Gün sonu: yapılmayan bloklara ceza, bekleyenleri ertesi güne aktar
 tazelemeKuraliEkle((v) => gunSonuDegisiklikleri(v))
-// Pazar: gelecek hafta boşsa taslak hafta (yayınlamak koçta)
-tazelemeKuraliEkle((v) => pazarTaslagi(v))
+// Hafta boşsa taslak program (yayınlamak koçta)
+tazelemeKuraliEkle((v) => otoTaslak(v))
+// Telafi cuması: yapılamayan konular günün soru tekrarlarının yerine
+tazelemeKuraliEkle((v) => telafiDoldur(v))
 baslat()
 girisKaydiBaslat()
 

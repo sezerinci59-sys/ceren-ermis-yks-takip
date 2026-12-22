@@ -92,7 +92,8 @@ export interface Deneme {
 }
 
 export type PlanTip = 'konu' | 'soru' | 'tekrar' | 'deneme' | 'analiz' | 'video' | 'serbest'
-export type PlanDurum = 'bekliyor' | 'yapildi' | 'kaydirildi' | 'atlandi'
+/** 'yapilamadi': öğrenci kendisi kırmızı işaretledi. 'atlandi': gün bitince sistem kapattı. */
+export type PlanDurum = 'bekliyor' | 'yapildi' | 'yapilamadi' | 'kaydirildi' | 'atlandi'
 
 export interface PlanBlok {
   id: string

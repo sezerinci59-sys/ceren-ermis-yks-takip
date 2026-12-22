@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
+import GunDurumu from './GunDurumu'
 import { useVeri } from '../../lib/depo'
 import { cezaPuani, konuYanlislari, netYaz, useAyarlar } from '../../lib/hesap'
 import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
@@ -218,6 +219,9 @@ export default function Ozet() {
         </div>
       </div>
 
+      <GunDurumu />
+
+      <div className="oz-bolum"><h2>Haftanın toplamı</h2></div>
       <div className="oz-sayilar">
         <Sayi etiket="çalışma süresi" fark={f.sure}>
           {sure.sa > 0 && <>{sure.sa}<small>sa</small> </>}

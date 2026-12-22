@@ -115,3 +115,7 @@
 /* Plansız gün önerileri: konu üstte, ders altında; uzun adda hizası bozulmasın */
 .oneri .tekrar-satir { flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
 .oneri .neden { text-align: left; white-space: normal; }
+
+/* Neden yapamadın */
+.sebep-secim { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.sebep-secim > * { min-height: 44px; }

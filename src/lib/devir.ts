@@ -1,12 +1,13 @@
 // Gün sonu muhasebesi: yayınlanmış plandan yapılmayan bloklar
 //  - ceza puanı yazar (yapılmayan her saat için ayarlardaki puan)
-//  - "bekliyor" kalanları ertesi güne aktarır (geçmişte birden çok gün kaldıysa bugüne; sığmazsa sonraki boş güne)
+//  - "bekliyor" ve kırmızı işaretli olanları ertesi güne aktarır (geçmişte birden çok gün kaldıysa bugüne; sığmazsa sonraki boş güne)
 // Kimlikler sabit (ceza: z-<plan id>, aktarılan: <plan id>-d) olduğu için iki cihaz aynı anda çalıştırsa da çift kayıt olmaz.
 //
 // Haksız ceza olmasın diye: kendi gününden SONRA yayınlanan blok (öğrenci o gün hiç görmedi) ceza almaz ve aktarılmaz;
 // sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
+import { cezasiz } from './program'
 import { bugun, gunden, gunEkle, haftaBasi } from './tarih'
 import type { Degisiklik, PlanBlok, Veri } from './tipler'
 
@@ -25,13 +26,18 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
   const geceBas = a.gece_blok?.acik ? dk(a.gece_blok.baslangic) : 24 * 60
 
   const gecmis = v.Plan
-    .filter((p) => p.yayinlandi && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'kaydirildi'))
+    .filter((p) => p.yayinlandi && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'yapilamadi' || p.durum === 'kaydirildi'))
     .sort((x, y) => (x.tarih + x.baslangic_saati).localeCompare(y.tarih + y.baslangic_saati))
 
   for (const p of gecmis) {
     // Kendi gününden sonra yayınlandıysa öğrenci o gün görmedi: ceza yok, aktarma yok
     if (p.yayin_tarihi && p.yayin_tarihi > p.tarih) {
-      if (p.durum === 'bekliyor') degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
+      if (p.durum !== 'kaydirildi') degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
+      continue
+    }
+    // Ek konu (felsefe, din): ceza yok, aktarma yok
+    if (cezasiz(p)) {
+      if (p.durum !== 'kaydirildi') degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
       continue
     }
     const dakika = sure(p)
@@ -41,13 +47,13 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
       const puan = Math.round((dakika / 60) * a.ceza_puan_saat * 100) / 100
       degisiklikler.push({
         tip: 'kaydet', sekme: 'Cezalar',
-        satir: { id: cezaId, tarih: p.tarih, plan_id: p.id, dk: dakika, puan, aciklama: p.durum === 'kaydirildi' ? 'kaydırıldı' : 'yapılmadı' },
+        satir: { id: cezaId, tarih: p.tarih, plan_id: p.id, dk: dakika, puan, aciklama: p.durum === 'kaydirildi' ? 'kaydırıldı' : p.durum === 'yapilamadi' ? 'yapamadı' : 'yapılmadı' },
       })
       cezaVar.add(cezaId)
     }
-    if (p.durum !== 'bekliyor') continue // kaydırılanın kopyası zaten var
-    // Deneme ve analiz aktarılmaz (3 saatlik blok günü bozar); yeni tarihini koç belirler
-    const aktarilabilir = p.tip !== 'deneme' && p.tip !== 'analiz'
+    if (p.durum === 'kaydirildi') continue // kaydırılanın kopyası zaten var
+    // Deneme ve analiz aktarılmaz (3 saatlik blok günü bozar), gece hazırlığı da: konusu ertesi gün zaten çalışılıyor
+    const aktarilabilir = p.tip !== 'deneme' && p.tip !== 'analiz' && p.tip !== 'video'
 
     // 2) Bekleyen blok: "yapılmadı" olarak kapat, ertesi güne (ya da bugüne) aktar
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })
