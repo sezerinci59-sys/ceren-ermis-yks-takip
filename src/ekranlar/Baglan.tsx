@@ -12,8 +12,8 @@ export default function Baglan() {
   useEffect(() => {
     if (basladi.current) return
     basladi.current = true
+    // Bağlanınca yönlendirmeyi App yapar (tanışma ya da Bugün); burada ikinci bir yönlendirme boş sayfaya yol açıyordu
     baglan(kod)
-      .then(() => { location.replace(location.pathname + '#/') })
       .catch((e) => {
         const k = e instanceof SunucuHatasi ? e.kod : 'ag'
         setHata(k === 'ag'

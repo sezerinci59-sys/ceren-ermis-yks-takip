@@ -68,7 +68,7 @@ function OgrenciKabuk() {
   const a = useAyarlar()
   const kocGorunumu = d.oturum?.rol === 'koc'
   // Tanışma bitmeden öğrenci başka ekrana geçemez (sunucudan ilk veri gelene kadar bekler)
-  if (!kocGorunumu && !a.tanisma_tamam && d.sonTazeleme > 0 && anahtar !== 'tanisma') return <Navigate to="/tanisma" replace />
+  if (!kocGorunumu && !a.tanisma_tamam && d.sonTazeleme > 0 && anahtar !== 'tanisma') return <Navigate key={konum.key} to="/tanisma" replace />
   return (
     <div className="ogrenci-kabuk">
       {kocGorunumu && (
