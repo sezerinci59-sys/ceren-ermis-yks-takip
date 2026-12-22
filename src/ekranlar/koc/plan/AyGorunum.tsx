@@ -2,8 +2,9 @@
 import { useMemo, useState } from 'react'
 import { Bas } from '../../../bilesenler/ortak'
 import { kaydet, sil, yeniId } from '../../../lib/depo'
+import { EK_KONU } from '../../../lib/program'
 import { gunEkle, gunden, haftaBasi, isoGun, noktali } from '../../../lib/tarih'
-import type { Deneme, DonemHedefi, PlanBlok } from '../../../lib/tipler'
+import type { Deneme, DonemHedefi, Konu, PlanBlok } from '../../../lib/tipler'
 import { KISA_GUN } from './ortak'
 
 /* ---------- Dönem hedefleri ---------- */
@@ -62,12 +63,13 @@ interface Props {
   ay: string // ayın herhangi bir günü
   bugun: string
   plan: PlanBlok[]
+  konular: Map<string, Konu>
   denemeler: Deneme[]
   hedefler: DonemHedefi[]
   git(gun: string): void
 }
 
-export default function AyGorunum({ ay, bugun, plan, denemeler, hedefler, git }: Props) {
+export default function AyGorunum({ ay, bugun, plan, konular, denemeler, hedefler, git }: Props) {
   const d = gunden(ay)
   const ayNo = d.getMonth()
   const ilk = haftaBasi(isoGun(new Date(d.getFullYear(), ayNo, 1)))
@@ -79,17 +81,20 @@ export default function AyGorunum({ ay, bugun, plan, denemeler, hedefler, git }:
   }, [ilk, ayNo, d])
 
   const ozet = useMemo(() => {
-    const m = new Map<string, { say: number; yapilan: number; deneme: Set<string> }>()
-    const al = (g: string) => { let x = m.get(g); if (!x) { x = { say: 0, yapilan: 0, deneme: new Set() }; m.set(g, x) } return x }
+    const m = new Map<string, { say: number; yapilan: number; deneme: Set<string>; konu: Set<string>; taslak: boolean }>()
+    const al = (g: string) => { let x = m.get(g); if (!x) { x = { say: 0, yapilan: 0, deneme: new Set(), konu: new Set(), taslak: false }; m.set(g, x) } return x }
     for (const b of plan) {
       const x = al(b.tarih)
       if (b.durum !== 'kaydirildi') x.say++
       if (b.durum === 'yapildi') x.yapilan++
+      if (!b.yayinlandi) x.taslak = true
+      const k = konular.get(b.konu_id)
+      if (k && b.tip === 'konu' && b.serbest_gorev !== EK_KONU && b.durum !== 'kaydirildi') x.konu.add(k.konu)
       if (b.tip === 'deneme') { const t = /^(TYT|AYT)/.exec(b.serbest_gorev); x.deneme.add(t ? t[1] : '') }
     }
     for (const n of denemeler) al(n.tarih).deneme.add(n.tur)
     return m
-  }, [plan, denemeler])
+  }, [plan, konular, denemeler])
   const hedefGunleri = useMemo(() => {
     const m = new Map<string, DonemHedefi[]>()
     hedefler.filter((h) => !h.tamam).forEach((h) => m.set(h.tarih, [...(m.get(h.tarih) || []), h]))
@@ -111,7 +116,7 @@ export default function AyGorunum({ ay, bugun, plan, denemeler, hedefler, git }:
               key={g}
               className={`pz-ay-hucre ${dis ? 'dis' : ''} ${g === bugun ? 'bugun' : ''}`}
               onClick={() => git(g)}
-              aria-label={`${noktali(g)}, ${o?.say || 0} blok${h ? ', dönem hedefi var' : ''}`}
+              aria-label={`${noktali(g)}, ${o?.say || 0} blok${o?.konu.size ? `, ${[...o.konu].join(', ')}` : ''}${h ? ', dönem hedefi var' : ''}`}
             >
               <span className="pz-ay-gun">
                 <span>{gunden(g).getDate()}</span>
@@ -119,7 +124,8 @@ export default function AyGorunum({ ay, bugun, plan, denemeler, hedefler, git }:
               </span>
               {o && o.say > 0 && (
                 <>
-                  <span className="kucuk">{o.say} blok{o.yapilan ? `, ${o.yapilan} yapıldı` : ''}</span>
+                  <span className="kucuk">{o.say} blok{o.yapilan ? `, ${o.yapilan} yapıldı` : ''}{o.taslak ? ', taslak' : ''}</span>
+                  {o.konu.size > 0 && <span className="pz-ay-konular">{[...o.konu].map((k) => <span key={k}>{k}</span>)}</span>}
                   <span className="pz-ay-cubuk" aria-hidden><span style={{ transform: `scaleX(${oran})` }} /></span>
                 </>
               )}
@@ -128,6 +134,11 @@ export default function AyGorunum({ ay, bugun, plan, denemeler, hedefler, git }:
           )
         })}
       </div>
+      <ul className="cizgili pz-ay-liste" aria-label="Ayın konuları">
+        {gunler.filter((g) => gunden(g).getMonth() === ayNo && !!ozet.get(g)?.konu.size).map((g) => (
+          <li key={g}><b>{gunden(g).getDate()} {KISA_GUN[(gunden(g).getDay() + 6) % 7]}</b><span>{[...ozet.get(g)!.konu].join(', ')}</span></li>
+        ))}
+      </ul>
     </div>
   )
 }

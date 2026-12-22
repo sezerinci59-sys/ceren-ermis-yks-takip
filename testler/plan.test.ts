@@ -4,7 +4,7 @@ import konular from '../src/veri/konular.json'
 import { gunSonuDegisiklikleri } from '../src/lib/devir'
 import { VARSAYILAN_AYAR } from '../src/lib/hesap'
 import { otoTaslak } from '../src/lib/otoplan'
-import { bitisTahmini, EK_KONU, programHaftasi, telafiDoldur, telafiGunu } from '../src/lib/program'
+import { bitisTahmini, EK_KONU, PARAGRAF, programHaftasi, tumProgram, telafiDoldur, telafiGunu } from '../src/lib/program'
 import { gunEkle } from '../src/lib/tarih'
 import { veriDuzelt } from '../src/lib/sema'
 import type { PlanBlok } from '../src/lib/tipler'
@@ -58,7 +58,7 @@ describe('haftalık program', () => {
   })
   it('16.30, 14.00 çalışmasının tersi; 1 ya da 2 konu', () => {
     for (let g = 0; g < 6; g++) {
-      const o = gunun(bloklar, g, '14:00', '16:00'), i = gunun(bloklar, g, '16:30', '18:30')
+      const o = gunun(bloklar, g, '14:00', '16:00'), i = gunun(bloklar, g, '16:30', '18:30').filter((b) => b.serbest_gorev !== PARAGRAF)
       for (const l of [o, i]) { expect([1, 2]).toContain(l.length); expect(new Set(l.map((b) => SAY.test(ders(b.konu_id)))).size).toBe(1) }
       expect(SAY.test(ders(o[0].konu_id))).not.toBe(SAY.test(ders(i[0].konu_id)))
       expect(o[o.length - 1].bitis_saati).toBe('16:00'); expect(i[i.length - 1].bitis_saati).toBe('18:30')
@@ -102,6 +102,59 @@ describe('haftalık program', () => {
     expect(plan.filter((b) => b.tip === 'konu' && b.serbest_gorev !== EK_KONU).every((b) => b.tarih <= '2027-04-30')).toBe(true)
     expect(bitisTahmini(v, VARSAYILAN_AYAR, '2026-12-21')! <= '2027-04-30').toBe(true)
     expect(eksik.map((k) => k.konu)).toEqual([])
+  })
+})
+
+describe('sonuna kadar program', () => {
+  const uygula = (plan: PlanBlok[], d: { tip: string; satir: Record<string, unknown> }[]) => {
+    const m = new Map(plan.map((b) => [b.id, b]))
+    for (const x of d) { if (x.tip === 'sil') m.delete(String(x.satir.id)); else m.set(String(x.satir.id), x.satir as unknown as PlanBlok) }
+    return [...m.values()]
+  }
+  const GUN = '2026-12-21'
+  const v0 = veri()
+  const ilk = tumProgram(v0, VARSAYILAN_AYAR, { bugun: GUN })
+  const plan = uygula([], ilk.degisiklikler)
+  it('bütün konular bir kez, hedeften önce; hepsi taslak; tekrar basınca değişiklik yok', () => {
+    const ana = plan.filter((b) => b.tip === 'konu' && b.serbest_gorev !== EK_KONU).map((b) => b.konu_id)
+    expect(new Set(ana).size).toBe(ana.length)
+    const hepsi = v0.Konular.filter((k) => !k.varsayilan_kapali && k.id !== 'k101' && !/Felsefe|Din/.test(k.ders))
+    expect(hepsi.filter((k) => !ana.includes(k.id)).map((k) => k.konu)).toEqual([])
+    expect(ilk.son <= '2027-04-30').toBe(true)
+    expect(plan.every((b) => !b.yayinlandi)).toBe(true)
+    expect(tumProgram(veri({ Plan: plan }), VARSAYILAN_AYAR, { bugun: GUN }).degisiklikler).toEqual([])
+  })
+  it('haftada üç paragraf; gün saatleri uzamaz, iş çakışmaz, 14.00 ve 16.30 hiç boş kalmaz', () => {
+    const gunler = [...new Set(plan.map((b) => b.tarih))]
+    for (const t of gunler) {
+      const l = plan.filter((b) => b.tarih === t && b.tip !== 'video').sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati))
+      for (let i = 1; i < l.length; i++) expect(l[i].baslangic_saati >= l[i - 1].bitis_saati, t).toBe(true)
+      expect(l.filter((b) => b.serbest_gorev !== EK_KONU).at(-1)!.bitis_saati, t).toBe('18:30')
+      expect(l.some((b) => b.baslangic_saati === '14:00') && l.some((b) => b.baslangic_saati === '16:30'), t).toBe(true)
+    }
+    const par = plan.filter((b) => b.serbest_gorev === PARAGRAF)
+    expect(par.length).toBe((gunler.length / 6) * 3)
+    expect(par[0]).toMatchObject({ baslangic_saati: '16:30', bitis_saati: '17:00', hedef_soru: 20, tip: 'soru' })
+  })
+  it('yayınlanmış haftaya ve koçun elle değiştirdiğine dokunmaz; kırmızı kalan konu ileride yeniden gelir', () => {
+    const yayin = plan.map((b) => (b.tarih <= '2026-12-27' ? { ...b, yayinlandi: true, yayin_tarihi: GUN, durum: 'yapildi' as const } : b))
+    const kirik = yayin.find((b) => b.tarih === '2026-12-24' && b.tip === 'konu')!
+    const elle = plan.find((b) => b.tarih === '2027-01-06' && b.tip === 'konu' && b.serbest_gorev === '')!
+    const p2 = yayin
+      .map((b) => (b.id === kirik.id ? { ...b, durum: 'atlandi' as const } : b.id === elle.id ? { ...b, id: 'pelle' } : b))
+      .filter((b) => !(b.konu_id === kirik.konu_id && b.id !== kirik.id && b.yayinlandi))
+    const d = tumProgram(veri({ Plan: p2 }), VARSAYILAN_AYAR, { bugun: '2026-12-27' }).degisiklikler
+    const son = uygula(p2, d)
+    expect(d.some((x) => String(x.satir.id) === 'pelle')).toBe(false)
+    expect(d.filter((x) => p2.some((b) => b.id === x.satir.id && b.yayinlandi))).toEqual([])
+    expect(son.filter((b) => b.konu_id === kirik.konu_id && b.tip === 'konu' && !b.yayinlandi)).toHaveLength(1)
+    expect(son.filter((b) => b.konu_id === elle.konu_id && b.tip === 'konu')).toHaveLength(1)
+  })
+  it('paragraf yapılmazsa ceza var, aktarma yok', () => {
+    const p = plan.find((b) => b.serbest_gorev === PARAGRAF)!
+    const d = gunSonuDegisiklikleri(veri({ Plan: [{ ...p, yayinlandi: true, yayin_tarihi: p.tarih }] }), gunEkle(p.tarih, 1))
+    expect(d.filter((x) => x.sekme === 'Cezalar')).toHaveLength(1)
+    expect(d.some((x) => String(x.satir.id).endsWith('-d'))).toBe(false)
   })
 })
 

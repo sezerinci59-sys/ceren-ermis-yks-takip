@@ -213,3 +213,13 @@
 /* Yarım saatlik bloklarda saat yerine konu adı görünsün */
 .pz-blok-ic.s1:not(.genis) .pz-blok-ust, .pz-blok-ic.s1:not(.genis) .pz-alt { display: none; }
 .pz-blok-ic.s1:not(.genis) { justify-content: center; }
+/* Ay görünümünde günün yeni konuları */
+.pz-ay-konular { display: flex; flex-direction: column; width: 100%; min-width: 0; font-size: 12.5px; line-height: 1.3; color: var(--murekkep); }
+.pz-ay-konular > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pz-ay-liste { display: none; }
+/* Telefonda hücreye sığmaz: konular takvimin altında gün gün */
+@media (max-width: 760px) {
+  .pz-ay-konular { display: none; }
+  .pz-ay-liste { display: block; margin-top: 18px; }
+  .pz-ay-liste > li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 0; }
+}

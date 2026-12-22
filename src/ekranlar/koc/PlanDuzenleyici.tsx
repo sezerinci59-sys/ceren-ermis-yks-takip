@@ -9,7 +9,7 @@ import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
 import { cezaPuani, useAyarlar } from '../../lib/hesap'
 import { simdiDakika } from '../../lib/otoplan'
 import { planIstekAcik, planIstekYeri } from '../../lib/planIstek'
-import { bitisTahmini, konuBitisHedefi, programHaftasi } from '../../lib/program'
+import { bitisTahmini, konuBitisHedefi, OTO_EK, otoBlok, programHaftasi, tumProgram } from '../../lib/program'
 import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
 import type { Istek, PlanBlok } from '../../lib/tipler'
 import AyGorunum from './plan/AyGorunum'
@@ -36,6 +36,16 @@ function useSorgu(q: string) {
     return () => m.removeEventListener('change', f)
   }, [q])
   return e
+}
+
+/** Koçun değiştirdiği taslak artık onundur: yeni kimlik alır, program yeniden dizilirken korunur */
+function blokYaz(b: PlanBlok) {
+  const eski = durumAl().veri.Plan.find((x) => x.id === b.id)
+  if (!eski || !otoBlok(eski)) { kaydet('Plan', { ...b }); return }
+  coklu([
+    { tip: 'sil', sekme: 'Plan', satir: { id: b.id } },
+    { tip: 'kaydet', sekme: 'Plan', satir: { ...b, id: yeniId('p') } as unknown as Record<string, unknown> },
+  ])
 }
 
 export default function PlanDuzenleyici() {
@@ -117,7 +127,8 @@ export default function PlanDuzenleyici() {
 
   /* ---- Blok işlemleri ---- */
   const tasi = useCallback((id: string, t: string, bas: number, bit: number) => {
-    kaydet('Plan', { id, tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit) })
+    const b = durumAl().veri.Plan.find((x) => x.id === id)
+    if (b) blokYaz({ ...b, tarih: t, baslangic_saati: saat(bas), bitis_saati: saat(bit) })
   }, [])
   const ac = useCallback((b: PlanBlok) => setPanel({ blok: b, yeni: false }), [])
   const yeni = useCallback((t: string, dakika: number) => {
@@ -133,7 +144,7 @@ export default function PlanDuzenleyici() {
     if (yeniMi) {
       const sira = Math.max(0, ...durumAl().veri.Plan.filter((x) => x.tarih === b.tarih).map((x) => x.sira)) + 1
       kaydet('Plan', { ...b, sira })
-    } else kaydet('Plan', { ...b })
+    } else blokYaz(b)
     setPanel(null)
   }, [])
   const formSil = useCallback((id: string) => { sil('Plan', id); setPanel(null); toast('Blok silindi.') }, [])
@@ -143,7 +154,7 @@ export default function PlanDuzenleyici() {
     if (taslaklar.length && onay !== 'olustur') { setOnay('olustur'); return }
     setOnay(null)
     const yayinli = v.Plan.filter((b) => b.yayinlandi && b.tarih >= hb && b.tarih <= hSon)
-    const uretilen = programHaftasi({ ...v, Plan: v.Plan.filter((b) => !taslaklar.includes(b)) }, a, { haftaBasi: hb, simdiDk: simdiDakika() })
+    const uretilen = programHaftasi({ ...v, Plan: v.Plan.filter((b) => !taslaklar.includes(b)) }, a, { haftaBasi: hb, simdiDk: simdiDakika(), ...(yayinli.length ? {} : { onEk: OTO_EK }) })
     const yeniler = uretilen.filter((n) => !yayinli.some((y) => cakisir(n, y)))
     const atlanan = uretilen.length - yeniler.length
     coklu([
@@ -153,6 +164,12 @@ export default function PlanDuzenleyici() {
     setAnim(new Map(yeniler.map((b, i) => [b.id, i])))
     if (gorunum === 'ay') setGorunum('hafta')
     toast(yeniler.length ? `${yeniler.length} blok taslak olarak eklendi${atlanan ? `, ${atlanan} blok yayınlanmışlarla çakıştığı için atlandı` : ''}.` : 'Bu hafta için eklenecek blok çıkmadı.')
+  }
+  const sonunaKadar = () => {
+    const { degisiklikler, son, blok } = tumProgram(v, a, { simdiDk: simdiDakika() })
+    if (degisiklikler.length) coklu(degisiklikler)
+    setGorunum('ay')
+    toast(!blok ? 'Planlanacak konu kalmadı.' : degisiklikler.length ? `Konuların bittiği ${gunAy(son)} gününe kadar taslak hazır.` : 'Program zaten güncel.')
   }
   const yayinla = () => {
     if (!taslaklar.length) return
@@ -193,10 +210,15 @@ export default function PlanDuzenleyici() {
 
       <div className="pz-arac">
         <div className="pz-arac-sol">
+          {gorunum !== 'ay' && <>
           <Bas className={`dugme ${onay === 'olustur' ? 'kirmizi' : 'dolu'}`} onClick={olustur}>{onay === 'olustur' ? 'Taslağın üstüne yaz?' : 'Haftayı oluştur'}</Bas>
           {onay === 'olustur' && <Bas className="dugme sade" onClick={() => setOnay(null)}>Vazgeç</Bas>}
+          </>}
+          <Bas className="dugme sade" onClick={sonunaKadar}>Sonuna kadar planla</Bas>
+          {gorunum !== 'ay' && <>
           <Bas className="dugme sade" disabled={!taslaklar.length} onClick={yayinla}>Yayınla ({taslaklar.length})</Bas>
           <Bas className={`dugme ${onay === 'sil' ? 'kirmizi' : 'sade'}`} disabled={!taslaklar.length} onClick={taslagiSil}>{onay === 'sil' ? 'Evet, taslağı sil' : 'Taslağı sil'}</Bas>
+          </>}
         </div>
         <p className="pz-ozet">
           <span><b>{ozet.saat.toLocaleString('tr-TR')}</b> saat</span>
@@ -214,6 +236,7 @@ export default function PlanDuzenleyici() {
 
       <PlanIstekleri git={istegeGit} />
 
+      {gorunum === 'ay' && <p className="kucuk pz-ipucu">Güne dokun, işlerini gör. Yayınlamak için Hafta görünümüne geç.</p>}
       {gorunum !== 'ay' && (
         <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>
       )}
@@ -230,7 +253,7 @@ export default function PlanDuzenleyici() {
             </div>
           )}
           {gorunum === 'ay' && (
-            <AyGorunum ay={tarih} bugun={bugunStr} plan={v.Plan} denemeler={v.Denemeler} hedefler={v.DonemHedefleri} git={(g) => { setTarih(g); setGorunum('gun') }} />
+            <AyGorunum konular={konular} ay={tarih} bugun={bugunStr} plan={v.Plan} denemeler={v.Denemeler} hedefler={v.DonemHedefleri} git={(g) => { setTarih(g); setGorunum('gun') }} />
           )}
         </motion.div>
       </AnimatePresence>

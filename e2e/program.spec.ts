@@ -11,7 +11,7 @@ test('program: taslak kendiliğinden gelir, koç yayınlar, öğrenci kırmızı
   await expect(page.locator('.pz-bitis')).toContainText('yetişiyor')
   await page.screenshot({ path: bilgi.outputPath('koc-plan.png'), fullPage: true })
   await page.getByRole('button', { name: /^Yayınla \(\d+\)$/ }).click()
-  await sunucuBekle(page, 'Plan', (p) => p.every((b) => b.yayinlandi === true) && p, 'yayınlandı')
+  await sunucuBekle(page, 'Plan', (p) => p.filter((b) => String(b.tarih) <= '2026-12-13').every((b) => b.yayinlandi === true) && p.some((b) => !b.yayinlandi) && p, 'yayınlandı')
   await page.getByRole('button', { name: 'Çıkış' }).click()
   await expect(page.locator('#pin')).toBeVisible()
 
@@ -129,4 +129,28 @@ test('Koçtan: isteğe verilen cevap Bugün ekranında görünür, okununca önc
   await expect(page.getByText('13 soru, 7 doğru, 5 yanlış, 1 boş')).toBeVisible()
   await page.goto('#/koc/notlar')
   await expect(page.getByText('Henüz not bırakmadın')).toBeVisible()
+})
+
+test('sonuna kadar planla: taslak haftalar dolar, ay görünümünde konular yazar, elle değişen iş korunur', async ({ page, context }, bilgi) => {
+  await tohumla(context)
+  await saatiSabitle(page)
+  await giris(page, PIN.koc, '#/koc/plan')
+  await sunucuBekle(page, 'Konular', (k) => k.length > 200 && k, 'Konular')
+  await page.getByRole('button', { name: 'Sonuna kadar planla' }).click()
+  await expect(page.getByText(/gününe kadar taslak hazır/)).toBeVisible()
+  const ilk = await sunucuBekle(page, 'Plan', (p) => p.some((b) => String(b.tarih) > '2027-03-01') && p.every((b) => !b.yayinlandi) && p, 'taslaklar')
+  expect(ilk.length).toBeGreaterThan(300)
+  await expect(page.locator('.pz-ay-hucre').filter({ hasText: 'taslak' }).first()).toBeVisible()
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: bilgi.outputPath('ay.png'), fullPage: true })
+  // 14 Aralık pazartesi 14.00 işini elle değiştir
+  const is = ilk.find((b) => b.tarih === '2026-12-14' && b.baslangic_saati === '14:00')!
+  await page.getByRole('button', { name: /^14 Aralık|^14\.12/ }).first().click()
+  await page.locator('.pz-blok-ic').nth(1).focus()
+  await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: 'Kaydet' }).last().click()
+  const yeni = await sunucuBekle(page, 'Plan', (p) => !p.some((b) => b.id === is.id) && p.find((b) => b.tarih === '2026-12-14' && b.baslangic_saati === '14:00' && String(b.id).startsWith('p')), 'yeni kimlik')
+  await page.getByRole('button', { name: 'Sonuna kadar planla' }).click()
+  await page.waitForTimeout(1500)
+  await sunucuBekle(page, 'Plan', (p) => p.some((b) => b.id === yeni.id) && p.filter((b) => b.tarih === '2026-12-14' && b.baslangic_saati === '14:00').length === 1, 'elle değişen korundu')
 })

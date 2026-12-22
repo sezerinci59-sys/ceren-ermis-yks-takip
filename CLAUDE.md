@@ -18,6 +18,8 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Pazar izin. Pazartesinin gece hazırlığı cumartesi gecesi.
 - İki haftada bir cuma telafi payı (ilki 1 Ocak 2027): yeni konu yok, yapılamayanlar ve soru tekrarı. **Öğrenci bunun telafi günü olduğunu görmez**, normal gün gibi görünür; koç görür.
 - Felsefe ve din ana sıraya girmez; haftada bir kısa ek konu, cezasız.
+- Paragraf: Pzt, Sal, Per 16.30-17.00'de 20 soru; 16.30 bloğunun içinden, günün süresi uzamaz.
+- Program konular bitene kadar bütün haftalar için taslak durur (`tumProgram`). Koç Plan'da "Sonuna kadar planla" ile, uygulama her pazar kendiliğinden, son duruma göre yeniden dizer. Yayınlanmış haftalara ve koçun elle değiştirdiği işlere (kimliği `o<tarih>` olmayanlar) dokunulmaz.
 - Konular sınavdan 50 gün önce (30 Nisan 2027) bitmeli. Koçun Plan sayfası tahmini gösterir.
 - Öğrencinin "iyiyim" dediği konu anlatıma değil soruya konur. Zorluk listesi: `src/veri/agirKonular.ts`.
 

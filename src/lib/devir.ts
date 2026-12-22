@@ -7,7 +7,7 @@
 // sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
-import { cezasiz } from './program'
+import { cezasiz, PARAGRAF } from './program'
 import { bugun, gunden, gunEkle, haftaBasi } from './tarih'
 import type { Degisiklik, PlanBlok, Veri } from './tipler'
 
@@ -53,7 +53,7 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
     }
     if (p.durum === 'kaydirildi') continue // kaydırılanın kopyası zaten var
     // Deneme ve analiz aktarılmaz (3 saatlik blok günü bozar), gece hazırlığı da: konusu ertesi gün zaten çalışılıyor
-    const aktarilabilir = p.tip !== 'deneme' && p.tip !== 'analiz' && p.tip !== 'video'
+    const aktarilabilir = p.tip !== 'deneme' && p.tip !== 'analiz' && p.tip !== 'video' && p.serbest_gorev !== PARAGRAF
 
     // 2) Bekleyen blok: "yapılmadı" olarak kapat, ertesi güne (ya da bugüne) aktar
     degisiklikler.push({ tip: 'kaydet', sekme: 'Plan', satir: { id: p.id, durum: 'atlandi' } })

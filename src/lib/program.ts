@@ -5,6 +5,7 @@
 //  gece         sıradaki iş gününün 14.00 konuları: 1 saat video ya da defter
 //  pazar        izin (pazartesinin videosu cumartesi gecesi)
 //  telafi       iki haftada bir cuma yeni konu yok: yapılamayanlar ve soru tekrarı. Öğrenciye normal gün gibi görünür.
+//  paragraf     Pzt, Sal, Per 16.30-17.00: 20 paragraf sorusu (16.30 bloğunun içinden, süre uzamaz)
 //  çarşamba     18.45'te yarım saat felsefe ya da din (ek konu)
 // Konu zorsa tek başına, değilse aynı dersten iki konu birlikte verilir. Sonuç taslaktır; koç yayınlar.
 
@@ -30,6 +31,9 @@ const EK_DERSLER = ['Felsefe', 'Din Kültürü']
 export const EK_KONU = 'Ek konu'
 const SORU_GOREVI = 'Soru çözümü, takılırsan konuya dön'
 const EK_GUN = 2 // çarşamba
+/** Düzenli paragraf sorusu: 16.30'un sözel olduğu günlerde ilk yarım saat. Konu takibine karışmaz, aktarılmaz (sıradaki zaten geliyor). */
+export const PARAGRAF = 'Paragraf çalışması'
+const PARAGRAF_GUNLERI = [0, 1, 3]
 /** AYT "Temel Kavramlar (TYT Konuları)": içeriği TYT konularının kendisi, ayrıca anlatılmaz */
 const ATLANAN = new Set(['k101'])
 /** Konular sınavdan bu kadar gün önce bitmiş olmalı */
@@ -48,13 +52,15 @@ function komsuIsGunu(t: string, yon: 1 | -1): string {
 }
 /** Ek konu: yapılmazsa ceza yok, ertesi güne aktarılmaz */
 export const cezasiz = (b: PlanBlok) => b.serbest_gorev === EK_KONU
+const konuTakibi = (b: PlanBlok) => b.serbest_gorev !== PARAGRAF
 
 // Yapılamayan (kırmızı ya da gün sonunda kapanan) konu verilmiş sayılmaz, yeniden programa girer
 const verildi = (b: PlanBlok) => b.durum !== 'atlandi' && b.durum !== 'yapilamadi' && b.durum !== 'kaydirildi'
 const zaman = (b: PlanBlok) => b.tarih + b.baslangic_saati
 
 /** Çalışılmış ya da sırası gelmiş konular. Sadece videosu izlenip dersi yapılamayan konu verilmiş sayılmaz. */
-function verilenKonular(plan: PlanBlok[]): Set<string> {
+function verilenKonular(tumu: PlanBlok[]): Set<string> {
+  const plan = tumu.filter(konuTakibi)
   const s = new Set(plan.filter((b) => verildi(b) && (b.tip === 'konu' || b.tip === 'soru')).map((b) => b.konu_id))
   const son = new Map<string, PlanBlok>()
   for (const b of plan) if (b.konu_id && b.tip !== 'tekrar' && zaman(b) > (son.has(b.konu_id) ? zaman(son.get(b.konu_id)!) : '')) son.set(b.konu_id, b)
@@ -72,7 +78,7 @@ function yapilamayanlar(plan: PlanBlok[]): string[] {
 /** Telafi cuması gelince: o güne kadar yapılamayan konular günün soru tekrarlarının yerine geçer */
 export function telafiDoldur(v: Veri, gun = bugun()): Degisiklik[] {
   if (!telafiGunu(gun)) return []
-  const yerler = v.Plan.filter((b) => b.tarih === gun && b.yayinlandi && b.tip === 'soru' && b.durum === 'bekliyor' && !b.id.endsWith('-d'))
+  const yerler = v.Plan.filter((b) => b.tarih === gun && b.yayinlandi && b.tip === 'soru' && konuTakibi(b) && b.durum === 'bekliyor' && !b.id.endsWith('-d'))
     .sort((x, y) => zaman(x).localeCompare(zaman(y)))
   const kalan = yapilamayanlar(v.Plan)
   return yerler.slice(0, kalan.length).map((b, i) => ({ tip: 'kaydet', sekme: 'Plan', satir: { id: b.id, konu_id: kalan[i], tip: 'konu', serbest_gorev: '' } }))
@@ -105,7 +111,8 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
   const zor = new Set(a.ogrenci_profili?.zor_dersler ?? [])
 
   const yeni: PlanBlok[] = []
-  const hepsi = () => [...v.Plan, ...yeni]
+  const hepsi = () => [...v.Plan, ...yeni].filter(konuTakibi)
+  const paragraf = v.Konular.find((k) => k.sinav === 'TYT' && k.ders === 'Türkçe' && k.konu === 'Paragraf')?.id
   const ekle = (tarih: string, yer: string, bas: number, bit: number, tip: PlanTip, konu_id: string, gorev: string, hedef = 0) => {
     if (tarih === ilkGun && bas < (s.simdiDk ?? 0)) return
     yeni.push({
@@ -192,10 +199,15 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
     const eski = secilen.get(tarih)
     if (eski) return eski
     const dunGece = v.Plan.filter((b) => b.tarih === komsuIsGunu(tarih, -1) && b.tip === 'video' && !b.id.endsWith('-d') && b.konu_id).map((b) => b.konu_id)
-    const ids = ogleKonulari(tarih).length ? ogleKonulari(tarih) : dunGece.length ? [...new Set(dunGece)].slice(0, 2) : telafiGunu(tarih) ? soruluk(GUNLER[gunNo(tarih)].ogle, tarih) : sec(GUNLER[gunNo(tarih)].ogle, 'yeni')
+    const ids = ogleKonulari(tarih).length ? ogleKonulari(tarih) : dunGece.length ? [...new Set(dunGece)].slice(0, 2) : telafiGunu(tarih) ? [] : sec(GUNLER[gunNo(tarih)].ogle, 'yeni')
+    // Telafi günü ya da bu türün konuları bittiyse soru tekrarı
+    if (!ids.length) ids.push(...soruluk(GUNLER[gunNo(tarih)].ogle, tarih))
     secilen.set(tarih, ids)
     return ids
   }
+
+  /** Daha önce anlatılmış ya da "iyiyim" denmiş konu 14.00'te soru olarak gelir */
+  const anlatildi = (id: string, tarih: string) => konular.get(id)?.seviye === 2 || hepsi().some((b) => b.konu_id === id && b.tip === 'konu' && b.tarih < tarih && verildi(b))
 
   for (let g = 0; g < 7; g++) {
     const tarih = gunEkle(s.haftaBasi, g)
@@ -209,12 +221,17 @@ export function programHaftasi(v: Veri, a: Ayarlar, s: ProgramSecenek): PlanBlok
     if (!gecti(14 * 60)) {
       const ids = ogle(tarih)
       tur = turu(konular.get(ids[0])) ?? tur
-      bol(tarih, 'b', 14 * 60, 16 * 60, telafi ? 'soru' : 'konu', ids, telafi ? SORU_GOREVI : '', 40)
+      const soru = telafi || (ids.length > 0 && ids.every((id) => anlatildi(id, tarih)))
+      bol(tarih, 'b', 14 * 60, 16 * 60, soru ? 'soru' : 'konu', ids, soru ? SORU_GOREVI : '', 40)
     }
     if (!gecti(16 * 60 + 30)) {
+      const par = PARAGRAF_GUNLERI.includes(g) && paragraf
+      const bas = par ? 17 * 60 : 16 * 60 + 30, bit = 18 * 60 + 30
       const p = telafi || !geride(ters(tur), tarih) ? soruluk(ters(tur), tarih) : []
-      if (p.length) bol(tarih, 'c', 16 * 60 + 30, 18 * 60 + 30, 'soru', p, SORU_GOREVI, 60)
-      else bol(tarih, 'c', 16 * 60 + 30, 18 * 60 + 30, 'konu', sec(ters(tur), 'yeni'), '', 40)
+      const y = p.length ? [] : sec(ters(tur), 'yeni')
+      if (par) ekle(tarih, 'p', 16 * 60 + 30, bas, 'soru', par, PARAGRAF, 20)
+      if (p.length) bol(tarih, 'c', bas, bit, 'soru', p, SORU_GOREVI, par ? 40 : 60)
+      else bol(tarih, 'c', bas, bit, 'konu', y, '', par ? 30 : 40)
     }
     const ek = g === EK_GUN ? ekKonu() : undefined
     if (ek) ekle(tarih, 'e', 18 * 60 + 45, 19 * 60 + 15, 'konu', ek, EK_KONU, 0)
@@ -239,4 +256,46 @@ export function bitisTahmini(v: Veri, a: Ayarlar, gun = bugun()): string | null 
     if (!dolu) plan = [...plan, ...y]
   }
   return null
+}
+
+/** Programın ürettiği ve koçun dokunmadığı taslak (koç değiştirince kimliği değişir) */
+export const OTO_EK = 'o'
+export const otoBlok = (b: PlanBlok) => !b.yayinlandi && /^o\d{8}/.test(b.id)
+
+const dakikaCakisir = (x: PlanBlok, y: PlanBlok) => x.tarih === y.tarih && dk(x.baslangic_saati) < dk(y.bitis_saati) && dk(y.baslangic_saati) < dk(x.bitis_saati)
+
+/**
+ * Bütün konular bitene kadar taslak program: yayınlanmış haftalara ve koçun elle değiştirdiği işlere dokunmaz,
+ * dokunulmamış taslakları son duruma (kaymalar, kırmızılar) göre yeniden dizer. Yalnız değişen satırlar döner.
+ */
+export function tumProgram(v: Veri, a: Ayarlar, s: { bugun?: string; simdiDk?: number; ilkHafta?: string } = {}): { degisiklikler: Degisiklik[]; son: string; blok: number } {
+  const gun = s.bugun ?? bugun()
+  const ilk = s.ilkHafta ?? haftaBasi(gun)
+  const eski = v.Plan.filter((b) => otoBlok(b) && b.tarih >= gun && b.tarih >= ilk)
+  const eskiId = new Map(eski.map((b) => [b.id, b]))
+  let plan = v.Plan.filter((b) => !eskiId.has(b.id))
+  const yeniler: PlanBlok[] = []
+  let son = ''
+  for (let pzt = ilk; pzt < a.tyt_tarihi; pzt = gunEkle(pzt, 7)) {
+    const hafta = plan.filter((b) => b.tarih >= pzt && b.tarih <= gunEkle(pzt, 6))
+    if (hafta.some((b) => b.yayinlandi && !b.id.endsWith('-d'))) continue
+    const kalan = hafta.filter((b) => b.durum !== 'atlandi' && b.durum !== 'kaydirildi')
+    const idler = new Set(plan.map((b) => b.id))
+    const y = programHaftasi({ ...v, Plan: plan }, a, { haftaBasi: pzt, bugun: gun, simdiDk: s.simdiDk, onEk: OTO_EK })
+      .filter((b) => !idler.has(b.id) && !kalan.some((m) => dakikaCakisir(m, b)))
+    const konu = [...y, ...kalan].filter((b) => b.tip === 'konu' && !cezasiz(b))
+    if (!konu.length) break
+    son = konu.reduce((t, b) => (b.tarih > t ? b.tarih : t), son)
+    plan = [...plan, ...y]
+    yeniler.push(...y)
+  }
+  const yeniId = new Set(yeniler.map((b) => b.id))
+  const ayni = (x: PlanBlok, y: PlanBlok) => (Object.keys(x) as (keyof PlanBlok)[]).every((k) => x[k] === y[k])
+  return {
+    son, blok: yeniler.length,
+    degisiklikler: [
+      ...eski.filter((b) => !yeniId.has(b.id)).map((b): Degisiklik => ({ tip: 'sil', sekme: 'Plan', satir: { id: b.id } })),
+      ...yeniler.filter((b) => { const e = eskiId.get(b.id); return !e || !ayni(b, e) }).map((b): Degisiklik => ({ tip: 'kaydet', sekme: 'Plan', satir: b as unknown as Record<string, unknown> })),
+    ],
+  }
 }
