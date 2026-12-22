@@ -6,7 +6,7 @@
 import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
-import { baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
+import { baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, ogrenciAcIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
 import { DENEME_KAYDI, tasimaDegisiklikleri } from './tasima'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
@@ -132,6 +132,11 @@ export async function girisYap(pin: string): Promise<Rol> {
   return oturumKur(await girisIstek(pin))
 }
 
+/** Öğrenci: PIN ve link olmadan gir */
+export async function ogrenciAc(): Promise<Rol> {
+  return oturumKur(await ogrenciAcIstek())
+}
+
 /** Öğrenci telefonu: koçun gönderdiği linkteki kodla bağlan */
 export async function baglan(kod: string): Promise<Rol> {
   return oturumKur(await baglanIstek(kod))
@@ -184,7 +189,7 @@ export function tazele(): Promise<void> {
 function oturumHatasiMi(e: unknown): boolean {
   if (e instanceof SunucuHatasi && e.kod === 'oturum') {
     ayarla({ oturum: null })
-    toast('Oturumun süresi doldu, PIN ile tekrar gir.')
+    toast('Oturum yenileniyor.')
     return true
   }
   return false

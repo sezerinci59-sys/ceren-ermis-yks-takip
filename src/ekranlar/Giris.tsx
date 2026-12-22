@@ -2,7 +2,7 @@ import { motion, useAnimate } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Bas } from '../bilesenler/ortak'
 import { DENEME_PIN, denemeModu, durumIstek, PIN_EN_AZ, SunucuHatasi } from '../lib/api'
-import { girisYap, kocPinBelirle, titret } from '../lib/depo'
+import { girisYap, kocPinBelirle, ogrenciAc, titret } from '../lib/depo'
 
 const HATALAR: Record<string, string> = {
   pin: 'PIN yanlış.',
@@ -15,7 +15,7 @@ const HATALAR: Record<string, string> = {
 
 /**
  * Giriş:
- * - Öğrenci PIN girmez; koçun gönderdiği bağlantı linkiyle telefon bağlanır (#/baglan/...).
+ * - Öğrenci PIN ya da link kullanmaz; adresi açınca girer.
  * - Koç #/koc adresinden PIN ile girer; PIN hiç belirlenmemişse burada bir kez belirler.
  * - Deneme modunda (sunucu bağlı değil) eskisi gibi deneme PIN'leri çalışır.
  */
@@ -28,34 +28,30 @@ export default function Giris() {
     durumIstek().then((d) => setPinYok(!d.kocPinVar)).catch(() => setPinYok(false))
   }, [kocGirisi])
 
-  if (!denemeModu && !kocGirisi) return <BagliDegil />
+  if (!denemeModu && !kocGirisi) return <OgrenciAcilis />
   if (pinYok === null) return <div className="giris kareli" />
   return pinYok ? <PinBelirle /> : <PinGiris kocGirisi={kocGirisi} />
 }
 
-function BagliDegil() {
-  const [link, setLink] = useState('')
-  const [hata, setHata] = useState('')
-  function baglan(e: React.FormEvent) {
-    e.preventDefault()
-    const kod = link.match(/baglan\/([0-9a-z]+)/i)?.[1]
-    if (!kod) { setHata('Bu bir bağlantı linkine benzemiyor. Linkin tamamını yapıştır.'); return }
-    location.hash = `#/baglan/${kod}`
+let aciliyor = false
+
+/** Öğrenci: adresi açınca kendiliğinden girer. İnternet yoksa tekrar deneme düğmesi çıkar. */
+function OgrenciAcilis() {
+  const [hata, setHata] = useState(false)
+  function ac() {
+    if (aciliyor) return
+    aciliyor = true
+    setHata(false)
+    ogrenciAc().catch(() => setHata(true)).finally(() => { aciliyor = false })
   }
+  useEffect(ac, [])
   return (
     <div className="giris kareli">
-      <motion.div className="giris-form" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <div className="giris-form">
         <h1 className="el giris-baslik">yks defteri</h1>
-        <p className="giris-aciklama">
-          Bu cihaz henüz bağlı değil. Koçunun gönderdiği bağlantı linkini kopyalayıp buraya yapıştır. Daha önce bu cihazda girdiklerin duruyor, bağlanınca kaydedilir.
-        </p>
-        <form className="giris-link" onSubmit={baglan}>
-          <input aria-label="Bağlantı linki" placeholder="Linki yapıştır" autoComplete="off" value={link} onChange={(e) => setLink(e.target.value)} />
-          <p className="giris-hata" role="alert">{hata}</p>
-          <Bas type="submit" className="dugme dolu" disabled={!link}>Bağlan</Bas>
-        </form>
-        <a className="kucuk giris-koc" href="#/koc">Koç girişi</a>
-      </motion.div>
+        <p className="giris-aciklama">{hata ? 'Şu an açılamadı. İnternetini kontrol edip tekrar dene. Yazdıkların bu cihazda duruyor.' : 'Açılıyor'}</p>
+        {hata && <Bas className="dugme dolu" onClick={ac}>Tekrar dene</Bas>}
+      </div>
     </div>
   )
 }

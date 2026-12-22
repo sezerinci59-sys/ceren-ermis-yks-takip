@@ -3,7 +3,8 @@
  *
  * Bu dosyanın tamamını script.google.com'daki projeye yapıştır.
  * PIN burada YAZMAZ. Koç PIN'i uygulamadan ilk açılışta bir kez belirlenir ve Script Properties'te (KOC_PIN) saklanır.
- * Öğrenci PIN kullanmaz: koç panelinden üretilen tek kullanımlık bağlantı linkiyle telefonu bağlanır.
+ * Öğrenci PIN ya da link kullanmaz: uygulama adresini açan cihaz öğrenci olarak girer (adresi bilen herkes açabilir).
+ * Koç işlemleri PIN ister.
  * İlk kurulumda "kurulum" fonksiyonunu bir kez çalıştır.
  */
 
@@ -91,6 +92,7 @@ function doPost(e) {
     if (islem === 'giris') return cevap(giris(istek.pin));
     if (islem === 'durum') return cevap(sunucuDurumu());
     if (islem === 'kocPinBelirle') return cevap(kocPinBelirle(istek.pin));
+    if (islem === 'ogrenciAc') return cevap(ogrenciAc());
     if (islem === 'baglan') return cevap(baglan(istek.baglanti));
 
     var rol = oturumRol(istek.anahtar);
@@ -177,6 +179,24 @@ function kocPinDegistir(eski, yeni) {
   return { ok: true };
 }
 
+/** Öğrenci adresi açınca girer. Tek ortak oturum kullanılır; her açılışta yeni kayıt birikmez. */
+function ogrenciAc() {
+  var kilit = LockService.getScriptLock();
+  kilit.waitLock(10000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var ortak = props.getProperty('OGRENCI_ORTAK');
+    if (ortak && oturumRol(ortak) === 'ogrenci') {
+      return { ok: true, rol: 'ogrenci', anahtar: ortak, bitis: JSON.parse(props.getProperty('OTURUM_' + ortak)).bitis };
+    }
+    var o = oturumAc('ogrenci', OGRENCI_OTURUM_GUN);
+    props.setProperty('OGRENCI_ORTAK', o.anahtar);
+    return o;
+  } finally {
+    kilit.releaseLock();
+  }
+}
+
 /** Koç, öğrencinin telefonu için tek kullanımlık bağlantı linki üretir. */
 function ogrenciBaglantisi() {
   var kod = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
@@ -225,6 +245,8 @@ function oturumRol(anahtar) {
 }
 
 function cikis(anahtar) {
+  // Ortak öğrenci oturumu bir cihazın çıkışıyla kapanmasın
+  if (anahtar === PropertiesService.getScriptProperties().getProperty('OGRENCI_ORTAK')) return { ok: true };
   PropertiesService.getScriptProperties().deleteProperty('OTURUM_' + anahtar);
   return { ok: true };
 }

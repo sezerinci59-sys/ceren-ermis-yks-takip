@@ -21,7 +21,7 @@ Toplam 15 dakika. Sırayla git. Kısaca yapı şu: uygulama GitHub Pages'te duru
    - Şu kullanıcı olarak yürüt: **Ben**
    - Erişimi olanlar: **Herkes**
    - **Dağıt**'a bas, çıkan **Web uygulaması URL'sini** kopyala (`https://script.google.com/macros/s/.../exec`).
-8. **Bu adresi Claude'a gönder.** Gizli değildir; veriyi koç PIN'i ve öğrenci bağlantı linki korur. Adresi uygulamaya Claude bağlar, sen bir şey yapıştırmazsın.
+8. **Bu adresi Claude'a gönder.** Gizli değildir; koç panelini PIN korur. Adresi uygulamaya Claude bağlar, sen bir şey yapıştırmazsın.
 
 ## 2. Koç PIN'ini belirle (bir kez)
 
@@ -30,17 +30,15 @@ Claude "bağladım" dedikten sonra:
 2. "İlk kurulum: koç PIN'ini belirle" ekranı gelir. En az 4 haneli PIN'ini iki kez yaz, **PIN'i kaydet ve gir**.
 3. PIN'i kimseyle paylaşma, Claude'a da yazma. Bu ekran kurulumdan sonra 7 gün açık kalır; sonra kimse PIN belirleyemez.
 
-## 3. Ceren'in telefonunu bağla (PIN yok)
+## 3. Ceren'in girişi (PIN ve link yok)
 
-1. Koç panelinde **Ayarlar** → **Öğrenci telefonu** → **Bağlantı linki üret** → **Gönder** (ya da linki kopyalayıp WhatsApp'tan yolla).
-2. Ceren linki **kendi telefonunda bir kez** açar; uygulama bağlanır ve bir yıl açık kalır.
-3. Link 7 gün geçerli ve **tek kullanımlık**. Yanlış kişiye giderse yenisini üret. Telefon değişirse ya da kaybolursa **Bağlı telefonları çıkar**, sonra yeni link.
+Ceren sadece uygulama adresini açar: https://sezerinci59-sys.github.io/ceren-ermis-yks-takip/
+Telefon, tablet, ana ekran uygulaması: hepsi aynı defteri görür. Adresi bilen herkes öğrenci ekranını açabilir; koç paneli PIN ister.
 
 ## 4. Telefonda ana ekrana ekle
 
 **iPhone (Safari):** linki Safari'de aç → alttaki paylaş simgesi → **Ana Ekrana Ekle**.
 **Android (Chrome):** üç nokta → **Ana ekrana ekle**.
-Ceren bağlantı linkini açtıktan sonra ana ekrana eklerse uygulama bağlı açılır.
 
 ---
 
@@ -50,7 +48,7 @@ Ceren bağlantı linkini açtıktan sonra ana ekrana eklerse uygulama bağlı a�
 
 **Koç PIN'ini unuttum:** Apps Script'i aç, fonksiyon listesinden `kocPiniSifirla`'yı seç, **Çalıştır**. Sonra koç adresini açıp yeni PIN belirle (7 gün içinde).
 
-**Herkesi çıkarmak (acil durum):** Apps Script'te `tumOturumlariKapat`'ı çalıştır. Koç PIN'le yeniden girer, Ceren'e yeni link gönderilir.
+**Herkesi çıkarmak (acil durum):** Apps Script'te `tumOturumlariKapat`'ı çalıştır. Koç PIN'le yeniden girer, Ceren'in cihazları kendiliğinden yeniden bağlanır.
 
 ### Code.gs güncellenince
 Claude kodu değiştirirse sana haber verir. Yapman gereken:

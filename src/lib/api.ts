@@ -59,6 +59,11 @@ export async function kocPinBelirleIstek(pin: string): Promise<OturumCevabi> {
   return oturumdan(kontrol(await istek({ islem: 'kocPinBelirle', pin: sunucuPini(pin) })))
 }
 
+/** Öğrenci: adresi açan cihaz doğrudan girer */
+export async function ogrenciAcIstek(): Promise<OturumCevabi> {
+  return oturumdan(kontrol(await istek({ islem: 'ogrenciAc' })))
+}
+
 /** Öğrenci telefonu: bağlantı linkindeki kodla oturum aç (tek kullanımlık) */
 export async function baglanIstek(baglanti: string): Promise<OturumCevabi> {
   return oturumdan(kontrol(await istek({ islem: 'baglan', baglanti })))
