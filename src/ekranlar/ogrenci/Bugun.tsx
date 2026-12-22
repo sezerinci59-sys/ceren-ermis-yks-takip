@@ -7,9 +7,10 @@ import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
 import { coklu, kaydet, titret, useVeri, yeniId } from '../../lib/depo'
-import { sebepKimligi, acikKonu, cezaPuani, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
+import { bosSay, sebepKimligi, acikKonu, cezaPuani, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
 import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, gunuBul, noktali, saatYaz, uzunGun } from '../../lib/tarih'
-import type { Calisma, CalismaTip, Ek, Kaynak, KocNotu, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
+import type { Calisma, CalismaTip, Ek, Kaynak, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
+import { koctanListesi, koctanOku, type Koctan } from '../../lib/koctan'
 import { EK_KONU } from '../../lib/program'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
 import { ilkIzlenmemis, useIzlenenler, useKonuVideolari } from '../../lib/videolar'
@@ -90,14 +91,8 @@ export default function Bugun() {
   const [hedefAd, hedefTarih] = a.tyt_tarihi >= bugunStr ? (['TYT', a.tyt_tarihi] as const) : (['AYT', a.ayt_tarihi] as const)
   const kalanGun = Math.max(0, gunFarki(bugunStr, hedefTarih))
 
-  /* Koç notları */
-  const notlar = useMemo(
-    () =>
-      v.KocNotlari
-        .filter((n) => !n.okundu_tarihi && (n.hedef_tip === 'genel' || (n.hedef_tip === 'gun' && n.hedef === bugunStr)))
-        .sort((x, y) => (x.tarih < y.tarih ? 1 : -1)),
-    [v.KocNotlari, bugunStr],
-  )
+  /* Koçtan: notlar ve isteklere cevaplar */
+  const koctan = useMemo(() => koctanListesi(v, bugunStr), [v.KocNotlari, v.Istekler, bugunStr]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Plan */
   const plan = useMemo(
@@ -173,8 +168,8 @@ export default function Bugun() {
   /* Bugün yapılanlar */
   const bugunOzet = useMemo(() => {
     const l = v.Calismalar.filter((c) => c.tarih === bugunStr)
-    const t = l.reduce((o, c) => ({ dk: o.dk + (c.sure_dk || 0), soru: o.soru + (c.cozulen || 0), dogru: o.dogru + (c.dogru || 0), yanlis: o.yanlis + (c.yanlis || 0) }), { dk: 0, soru: 0, dogru: 0, yanlis: 0 })
-    const parca = [t.dk > 0 ? sureMetni(t.dk) : '', t.soru > 0 ? `${t.soru} soru` : '', t.dogru > 0 ? `${t.dogru} doğru` : '', t.yanlis > 0 ? `${t.yanlis} yanlış` : ''].filter(Boolean)
+    const t = l.reduce((o, c) => ({ dk: o.dk + (c.sure_dk || 0), soru: o.soru + (c.cozulen || 0), dogru: o.dogru + (c.dogru || 0), yanlis: o.yanlis + (c.yanlis || 0), bos: o.bos + bosSay(c) }), { dk: 0, soru: 0, dogru: 0, yanlis: 0, bos: 0 })
+    const parca = [t.dk > 0 ? sureMetni(t.dk) : '', t.soru > 0 ? `${t.soru} soru` : '', t.dogru > 0 ? `${t.dogru} doğru` : '', t.yanlis > 0 ? `${t.yanlis} yanlış` : '', t.bos > 0 ? `${t.bos} boş` : ''].filter(Boolean)
     return parca.length ? `Bugün ${parca.join(', ')}` : ''
   }, [v.Calismalar, bugunStr])
 
@@ -225,7 +220,7 @@ export default function Bugun() {
         </div>
       </header>
 
-      <NotAlani notlar={notlar} />
+      <KoctanBolumu liste={koctan} />
 
       {simdiBlok && (
         <section className="simdi-satir" aria-label="Şimdi">
@@ -416,9 +411,35 @@ function FosIz({ children, animasyonlu }: { children: string; animasyonlu: boole
 
 /* ---------- Koç notu: bantlı sarı kâğıt ---------- */
 
-function NotAlani({ notlar }: { notlar: KocNotu[] }) {
+function KoctanBolumu({ liste }: { liste: Koctan[] }) {
+  const [acik, setAcik] = useState(false)
+  if (!liste.length) return null
+  const yeni = liste.filter((k) => !k.okundu)
+  const eski = liste.filter((k) => k.okundu).slice(0, 10)
+  return (
+    <section aria-label="Koçtan">
+      <div className="bolum koctan-baslik">
+        <h2>Koçtan</h2>
+        {eski.length > 0 && <Bas className="koctan-ac" aria-expanded={acik} onClick={() => setAcik(!acik)}>{acik ? 'Gizle' : 'Öncekiler'}</Bas>}
+      </div>
+      {yeni.length > 0 && <NotAlani notlar={yeni} />}
+      {acik && (
+        <ul className="cizgili koctan-eski">
+          {eski.map((k) => (
+            <li key={k.id}>
+              {k.baslik && <small className="kucuk">{k.baslik}</small>}
+              <p>{k.metin}</p>
+              <small className="kucuk">{goreceli(k.tarih)}</small>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function NotAlani({ notlar }: { notlar: Koctan[] }) {
   const ust = notlar[0]
-  const oku = (n: KocNotu) => kaydet('KocNotlari', { id: n.id, okundu_tarihi: new Date().toISOString() })
   return (
     <div className="not-alan">
       {notlar.length > 2 && <span className="not-arka n3" aria-hidden />}
@@ -429,15 +450,16 @@ function NotAlani({ notlar }: { notlar: KocNotu[] }) {
             key={ust.id}
             className="not"
             aria-label="Koçun notu, dokununca okundu olur"
-            onClick={() => oku(ust)}
+            onClick={() => koctanOku(ust)}
             initial={{ opacity: 0, y: 14, rotate: -2.4 }}
             animate={{ opacity: 1, y: 0, rotate: -1.2 }}
             exit={{ opacity: 0, scale: 0.6, y: -48, rotate: 7, transition: { type: 'spring', stiffness: 380, damping: 26 } }}
             transition={YAY}
           >
+            {ust.baslik && <span className="not-istek">İsteğin: {ust.baslik}</span>}
             <span className="not-metin">{ust.metin}</span>
             <small>
-              <span>Koç, {goreceli(ust.tarih)}</span>
+              <span>{ust.istek ? 'Okuyunca dokun' : `Koç, ${goreceli(ust.tarih)}`}</span>
               {notlar.length > 1 && <span>{notlar.length} not var</span>}
             </small>
           </Bas>

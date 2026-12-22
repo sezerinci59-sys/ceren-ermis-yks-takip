@@ -18,5 +18,8 @@
 .pz-istekler { margin: 12px 0 4px; }
 .pz-istekler > li { display: flex; align-items: center; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; padding: 6px 0; }
 .pz-istekler p { flex: 1 1 260px; min-width: 0; }
+.pz-istek-cevap { flex: 1 1 200px; min-width: 0; min-height: 44px; }
+.pz-biten { margin: 8px 0; }
+.pz-biten > li { padding: 4px 0; }
 .pz-istek-dugme { display: flex; gap: 6px; }
 .pz-istek-dugme button { min-height: 44px; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; }

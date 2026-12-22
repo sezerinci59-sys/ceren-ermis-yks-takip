@@ -60,7 +60,7 @@ Deneme bitince **Deneme ekle**: yayın adı, her ders için doğru / yanlış / 
 
 ## Program
 
-Haftanın tamamı burada. Değişmesini istediğin işe ya da boş bir saate dokun, ne istediğini seç ve gönder. Koçun onaylayınca program değişir.
+Haftanın tamamı burada. Değişmesini istediğin işe ya da boş bir saate dokun, ne istediğini seç ve gönder. Koçun onaylayınca program değişir. Cevabı Bugün ekranındaki **Koçtan** bölümünde çıkar; okuyunca dokun, sonra **Öncekiler** altında durur.
 
 ## Geliştir
 

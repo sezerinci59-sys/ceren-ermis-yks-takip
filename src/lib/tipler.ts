@@ -122,7 +122,7 @@ export interface Kaynak {
   tarih: string
 }
 
-export type NotHedef = 'genel' | 'konu' | 'gun'
+export type NotHedef = 'genel' | 'konu' | 'gun' | 'istek' // istek: görüldü işareti (lib/koctan.ts), not değil
 
 export interface KocNotu {
   id: string

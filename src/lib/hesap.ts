@@ -115,6 +115,9 @@ export function acikKonu(k: Konu, a: Ayarlar): boolean {
 /** "Neden yapamadın" cevabının Calismalar'daki kimliği (süre ve soru sayısı sıfır, sebep 'not' alanında) */
 export const sebepKimligi = (planId: string) => `y-${planId}`
 
+/** Boş soru: çözülen - doğru - yanlış. Doğru ve yanlış hiç girilmediyse bilinmiyor demektir, 0 döner. */
+export const bosSay = (c: { cozulen: number; dogru: number; yanlis: number }) => (c.dogru + c.yanlis > 0 ? Math.max(0, c.cozulen - c.dogru - c.yanlis) : 0)
+
 /* ---------- Net ---------- */
 
 export const net = (dogru: number, yanlis: number) => Math.round((dogru - yanlis / 4) * 100) / 100

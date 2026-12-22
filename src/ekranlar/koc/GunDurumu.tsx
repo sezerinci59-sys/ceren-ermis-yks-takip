@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
-import { sebepKimligi, cezaPuani, dersEtiket, netYaz, useAyarlar } from '../../lib/hesap'
+import { bosSay, sebepKimligi, cezaPuani, dersEtiket, netYaz, useAyarlar } from '../../lib/hesap'
 import { bugun, gunEkle, saatYaz, uzunGun } from '../../lib/tarih'
 import { cezasiz, EK_KONU, telafiGunu } from '../../lib/program'
 import type { Calisma, Ceza, PlanBlok, PlanTip } from '../../lib/tipler'
@@ -28,13 +28,13 @@ function durumu(b: PlanBlok, ceza: Ceza | undefined, bugunMu: boolean): Durum {
   }
 }
 
-/** "45 dk, 30 soru, 22 doğru, 8 yanlış" (sıfır olanlar yazılmaz) */
+/** "45 dk, 30 soru, 22 doğru, 6 yanlış, 2 boş" (sıfır olanlar yazılmaz) */
 function toplamYaz(l: Calisma[]): string {
   const t = l.reduce(
-    (x, c) => ({ dk: x.dk + c.sure_dk, soru: x.soru + c.cozulen, dogru: x.dogru + c.dogru, yanlis: x.yanlis + c.yanlis }),
-    { dk: 0, soru: 0, dogru: 0, yanlis: 0 },
+    (x, c) => ({ dk: x.dk + c.sure_dk, soru: x.soru + c.cozulen, dogru: x.dogru + c.dogru, yanlis: x.yanlis + c.yanlis, bos: x.bos + bosSay(c) }),
+    { dk: 0, soru: 0, dogru: 0, yanlis: 0, bos: 0 },
   )
-  return [t.dk && `${t.dk} dk`, t.soru && `${t.soru} soru`, t.dogru && `${t.dogru} doğru`, t.yanlis && `${t.yanlis} yanlış`].filter(Boolean).join(', ')
+  return [t.dk && `${t.dk} dk`, t.soru && `${t.soru} soru`, t.dogru && `${t.dogru} doğru`, t.yanlis && `${t.yanlis} yanlış`, t.bos && `${t.bos} boş`].filter(Boolean).join(', ')
 }
 
 export default function GunDurumu() {

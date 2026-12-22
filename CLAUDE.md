@@ -24,6 +24,7 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 ## Program sekmesi (öğrenci)
 - Koçun hafta çizelgesinin salt okunur hâli (`Zaman` `saltOku`). Öğrenci işe ya da boş saate dokunup değişiklik ister; planı yalnız koç değiştirir.
 - İstek `Istekler`'de `pr~` ile başlayan kimlikle durur (`src/lib/planIstek.ts`); koç Plan sayfasında görür. Bunlar uygulama geliştirme isteği değildir.
+- Koçun notları ve isteklere cevapları Bugün'de "Koçtan" bölümünde çıkar (`src/lib/koctan.ts`); görüldü işareti `KocNotlari`'nda `g~<istek id>`. Koç "gördü / henüz görmedi" bilgisini görür.
 - Bugün iş yoksa ya da bittiyse Bugün ekranı sıradaki günün planını gösterir.
 
 ## İşaretler ve ceza

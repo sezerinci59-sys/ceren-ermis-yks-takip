@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import { kaydet, sil, useVeri, yeniId } from '../../lib/depo'
 import { acikKonu, useAyarlar } from '../../lib/hesap'
+import { gercekNot } from '../../lib/koctan'
 import { aramaMetni, bugun, goreceli, uzunGun } from '../../lib/tarih'
 import type { Konu, KocNotu, NotHedef } from '../../lib/tipler'
 import '../../stiller/koc-sayfalar.css'
@@ -87,7 +88,7 @@ export default function Notlar() {
     toast('Not bırakıldı.')
   }
 
-  const liste = useMemo(() => [...v.KocNotlari].sort((a, b) => (a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0)), [v.KocNotlari])
+  const liste = useMemo(() => v.KocNotlari.filter(gercekNot).sort((a, b) => (a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0)), [v.KocNotlari])
   const okunmamis = liste.filter((n) => !n.okundu_tarihi).length
 
   return (

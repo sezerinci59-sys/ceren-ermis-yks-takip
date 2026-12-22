@@ -213,7 +213,7 @@ export default function YanlisEkle() {
     })
     if (konu.durum === 'baslanmadi') kaydet('Konular', { id: konu.id, durum: 'calisiliyor', baslama_tarihi: bugun() })
     titret(15)
-    toast(`Kaydedildi, ${dogru} doğru ${yanlis} yanlış`)
+    toast(`Kaydedildi, ${dogru} doğru ${yanlis} yanlış${bos ? ` ${bos} boş` : ''}`)
     formuSifirla()
     setTimeout(() => sayilarRef.current?.querySelector('input')?.focus(), 60)
   }

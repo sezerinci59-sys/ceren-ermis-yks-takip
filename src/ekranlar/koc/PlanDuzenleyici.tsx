@@ -16,6 +16,7 @@ import AyGorunum from './plan/AyGorunum'
 import BlokForm, { type BlokTaslak } from './plan/BlokForm'
 import GunNotu from './plan/GunNotu'
 import { ADIM, BAS_DK, SON_DK, ayYil, cakisir, dk, saat, tut } from './plan/ortak'
+import PlanIstekleri from './plan/PlanIstekleri'
 import Zaman from './plan/Zaman'
 
 type Gorunum = 'gun' | 'hafta' | 'ay'
@@ -95,8 +96,7 @@ export default function PlanDuzenleyici() {
   const hedefGun = konuBitisHedefi(a)
 
   /* ---- Öğrencinin değişiklik istekleri ---- */
-  const istekler = useMemo(() => v.Istekler.filter(planIstekAcik).sort((x, y) => (x.tarih < y.tarih ? -1 : 1)), [v.Istekler])
-  const istekli = useMemo(() => new Set(istekler.map((i) => planIstekYeri(i).hedef)), [istekler])
+  const istekli = useMemo(() => new Set(v.Istekler.filter(planIstekAcik).map((i) => planIstekYeri(i).hedef)), [v.Istekler])
   const istegeGit = (i: Istek) => {
     const { tarih: t, hedef } = planIstekYeri(i)
     const blok = v.Plan.find((b) => b.id === hedef)
@@ -212,20 +212,7 @@ export default function PlanDuzenleyici() {
         </p>
       )}
 
-      {istekler.length > 0 && (
-        <ul className="cizgili pz-istekler" aria-label="Değişiklik istekleri">
-          {istekler.map((i) => (
-            <li key={i.id}>
-              <p><b>Değişiklik isteği:</b> {i.metin}</p>
-              <span className="pz-istek-dugme">
-                <Bas onClick={() => istegeGit(i)}>Düzenle</Bas>
-                <Bas onClick={() => { kaydet('Istekler', { id: i.id, durum: 'yapildi' }); toast('Öğrencine "değişti" görünecek.') }}>Değiştirdim</Bas>
-                <Bas onClick={() => { kaydet('Istekler', { id: i.id, durum: 'olmaz' }); toast('Öğrencine "olmadı" görünecek.') }}>Olmaz</Bas>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <PlanIstekleri git={istegeGit} />
 
       {gorunum !== 'ay' && (
         <p className="kucuk pz-ipucu">Boş alana çift tıkla (iPad'de uzun bas), blok ekle. Sürükle, taşı. Alt kenarından çek, süreyi değiştir. Kesik kenarlı olanlar taslak.</p>

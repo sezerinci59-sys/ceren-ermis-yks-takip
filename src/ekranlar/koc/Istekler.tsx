@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bas } from '../../bilesenler/ortak'
 import { EkBuyuk } from '../../bilesenler/EkOnizleme'
 import { kaydet, useVeri } from '../../lib/depo'
+import { cevapGoruldu, cevaplandi } from '../../lib/koctan'
 import { planIstegi } from '../../lib/planIstek'
 import { goreceli } from '../../lib/tarih'
 import type { Istek, IstekDurum } from '../../lib/tipler'
@@ -48,6 +49,7 @@ export default function Istekler() {
               <div className="is-ust">
                 <span className="kucuk">{goreceli(i.tarih)}</span>
                 {i.durum === 'yeni' && <span className="fos kirmizi is-yeni">yeni</span>}
+                {cevaplandi(i) && <span className="kucuk">{cevapGoruldu(i, v.KocNotlari) ? 'cevabını gördü' : 'cevabını henüz görmedi'}</span>}
               </div>
               {i.metin && <p className="is-metin">{i.metin}</p>}
               {i.dosyalar.length > 0 && <div className="is-ekler">{i.dosyalar.map((e) => <EkBuyuk key={e.id} ek={e} />)}</div>}

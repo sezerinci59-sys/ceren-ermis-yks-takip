@@ -119,3 +119,11 @@
 /* Neden yapamadın */
 .sebep-secim { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .sebep-secim > * { min-height: 44px; }
+
+/* Koçtan: notlar ve isteklere cevaplar */
+.koctan-baslik { margin-bottom: 0; }
+.koctan-ac { min-height: 44px; min-width: 44px; font-size: 13px; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; }
+.koctan-eski { margin: 6px var(--kenar) 0; }
+.koctan-eski > li { padding: 10px 0; }
+.koctan-eski small { display: block; }
+.not-istek { display: block; font-size: 13px; margin-bottom: 4px; }
