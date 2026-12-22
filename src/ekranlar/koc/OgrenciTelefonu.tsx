@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
-import { baglantiLinki, kocPinDegistirIstek, ogrenciBaglantisiIstek, ogrenciCihazlariniCikarIstek, SunucuHatasi } from '../../lib/api'
+import { baglantiLinki, kocPinDegistirIstek, ogrenciBaglantisiIstek, ogrenciCihazlariniCikarIstek, PIN_EN_AZ, SunucuHatasi } from '../../lib/api'
 import { durumAl } from '../../lib/depo'
 import { noktali, isoGun } from '../../lib/tarih'
 
@@ -49,7 +49,7 @@ export default function OgrenciTelefonu() {
 
   async function pinDegistir(e: React.FormEvent) {
     e.preventDefault()
-    if (yeni.length < 6) { toast('Yeni PIN en az 6 haneli olmalı.'); return }
+    if (yeni.length < PIN_EN_AZ) { toast('Yeni PIN en az 4 haneli olmalı.'); return }
     try {
       await kocPinDegistirIstek(anahtar(), eski, yeni)
       toast('PIN değişti. Diğer cihazlarda yeni PIN ile gir.')
@@ -89,7 +89,7 @@ export default function OgrenciTelefonu() {
       <div className="bolum"><h2>Koç PIN'i</h2></div>
       <form className="ot-pin" onSubmit={pinDegistir}>
         <label><span className="kucuk">Şu anki PIN</span><input type="password" inputMode="numeric" autoComplete="current-password" value={eski} onChange={(e) => setEski(e.target.value)} /></label>
-        <label><span className="kucuk">Yeni PIN (en az 6 hane)</span><input type="password" inputMode="numeric" autoComplete="new-password" value={yeni} onChange={(e) => setYeni(e.target.value)} /></label>
+        <label><span className="kucuk">Yeni PIN (en az 4 hane)</span><input type="password" inputMode="numeric" autoComplete="new-password" value={yeni} onChange={(e) => setYeni(e.target.value)} /></label>
         <Bas type="submit" className="dugme sade" disabled={!eski || !yeni}>PIN'i değiştir</Bas>
       </form>
       <p className="kucuk ot-not">PIN'i unutursan: Apps Script'te <b>kocPiniSifirla</b> fonksiyonunu bir kez çalıştır, sonra koç sayfasından yeni PIN belirle.</p>

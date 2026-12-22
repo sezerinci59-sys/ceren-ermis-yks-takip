@@ -1,14 +1,14 @@
 import { motion, useAnimate } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Bas } from '../bilesenler/ortak'
-import { DENEME_PIN, denemeModu, durumIstek, SunucuHatasi } from '../lib/api'
+import { DENEME_PIN, denemeModu, durumIstek, PIN_EN_AZ, SunucuHatasi } from '../lib/api'
 import { girisYap, kocPinBelirle, titret } from '../lib/depo'
 
 const HATALAR: Record<string, string> = {
   pin: 'PIN yanlış.',
   cok_deneme: 'Çok fazla yanlış deneme oldu. 10 dakika sonra tekrar dene.',
   ag: 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.',
-  pin_kisa: 'PIN en az 6 haneli olmalı.',
+  pin_kisa: 'PIN en az 4 haneli olmalı.',
   pin_var: 'Koç PIN\'i zaten belirlenmiş. PIN ile giriş yap.',
   sure_doldu: 'PIN belirleme süresi doldu. Apps Script\'te kocPiniSifirla fonksiyonunu çalıştır.',
 }
@@ -98,7 +98,7 @@ function PinBelirle() {
 
   async function gonder(e: React.FormEvent) {
     e.preventDefault()
-    if (pin.length < 6) { setHata(HATALAR.pin_kisa); return }
+    if (pin.length < PIN_EN_AZ) { setHata(HATALAR.pin_kisa); return }
     if (pin !== tekrar) { setHata('İki PIN aynı değil.'); return }
     setBekliyor(true)
     setHata('')
@@ -116,7 +116,7 @@ function PinBelirle() {
       <motion.form onSubmit={gonder} className="giris-form" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="el giris-baslik">yks defteri</h1>
         <p className="kucuk">İlk kurulum: koç PIN'ini belirle. Bunu bir kez yaparsın; sonra bu PIN ile girersin.</p>
-        <label className="giris-etiket" htmlFor="pin">Yeni PIN (en az 6 hane)</label>
+        <label className="giris-etiket" htmlFor="pin">Yeni PIN (en az 4 hane)</label>
         <input id="pin" type="password" inputMode="numeric" autoComplete="new-password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />
         <label className="giris-etiket" htmlFor="pin2">PIN'i tekrar yaz</label>
         <input id="pin2" type="password" inputMode="numeric" autoComplete="new-password" value={tekrar} onChange={(e) => setTekrar(e.target.value)} />

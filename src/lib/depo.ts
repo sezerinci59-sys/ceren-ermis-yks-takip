@@ -6,7 +6,7 @@
 import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
-import { baglanIstek, cikisIstek, girisIstek, kocPinBelirleIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
+import { baglanIstek, denemeModu, cikisIstek, girisIstek, kocPinBelirleIstek, hepsiIstek, SunucuHatasi, yazIstek, yukleIstek } from './api'
 import { anahtarAlan, satirDuzelt, veriDuzelt } from './sema'
 import { BOS_VERI, type Degisiklik, type Ek, type Rol, type SatirTipi, type Sekme, type Veri } from './tipler'
 
@@ -101,6 +101,10 @@ export async function baslat() {
     oturum = (await db.get('kv', 'oturum')) || null
   }
   if (oturum && oturum.bitis < Date.now()) oturum = null
+  // Deneme modundan kalan oturum ve veriler gerçek sunucuya karışmasın
+  if (!denemeModu && oturum?.anahtar.startsWith('demo-')) {
+    oturum = null; veri = BOS_VERI; kuyruk = []; yuklemeler = []
+  }
   durum = { ...durum, hazir: true, veri: { ...BOS_VERI, ...veri }, kuyruk, yuklemeler, oturum, senkron: kuyruk.length ? 'bekliyor' : 'tamam' }
   dinleyiciler.forEach((f) => f())
 

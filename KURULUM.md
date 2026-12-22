@@ -27,7 +27,7 @@ Toplam 15 dakika. Sırayla git. Kısaca yapı şu: uygulama GitHub Pages'te duru
 
 Claude "bağladım" dedikten sonra:
 1. Koç adresini aç: https://sezerinci59-sys.github.io/ceren-ermis-yks-takip/#/koc
-2. "İlk kurulum: koç PIN'ini belirle" ekranı gelir. En az 6 haneli PIN'ini iki kez yaz, **PIN'i kaydet ve gir**.
+2. "İlk kurulum: koç PIN'ini belirle" ekranı gelir. En az 4 haneli PIN'ini iki kez yaz, **PIN'i kaydet ve gir**.
 3. PIN'i kimseyle paylaşma, Claude'a da yazma. Bu ekran kurulumdan sonra 7 gün açık kalır; sonra kimse PIN belirleyemez.
 
 ## 3. Ceren'in telefonunu bağla (PIN yok)

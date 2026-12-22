@@ -34,6 +34,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npx vite --port 5288 --strictPort --bypass-lock',
+    env: { VITE_DENEME: '1' }, // testler gerçek veriye asla dokunmasın
     url: 'http://localhost:5288/ceren-ermis-yks-takip/',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

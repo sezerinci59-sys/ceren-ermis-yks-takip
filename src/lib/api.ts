@@ -5,7 +5,8 @@ import type { Degisiklik, Rol } from './tipler'
 import { anahtarAlan, SEMA } from './sema'
 import { API_ADRESI } from '../yapilandirma'
 
-const URL_ = (import.meta.env?.VITE_API_URL as string | undefined)?.trim() || API_ADRESI.trim()
+// VITE_DENEME=1 (testler): gerçek sunucuya hiç bağlanma, deneme modunda çalış
+const URL_ = import.meta.env?.VITE_DENEME ? '' : (import.meta.env?.VITE_API_URL as string | undefined)?.trim() || API_ADRESI.trim()
 export const denemeModu = !URL_
 
 export const DENEME_PIN = { ogrenci: '1111', koc: '2222' }
@@ -38,9 +39,13 @@ function kontrol(c: Cevap): Cevap {
 export type OturumCevabi = { rol: Rol; anahtar: string; bitis: number }
 const oturumdan = (c: Cevap): OturumCevabi => ({ rol: c.rol as Rol, anahtar: c.anahtar as string, bitis: c.bitis as number })
 
+/** Uygulamada PIN en az 4 hane; sunucu en az 6 karakter istediği için kısa PIN sabit bir ön ekle tamamlanır */
+export const PIN_EN_AZ = 4
+export const sunucuPini = (pin: string) => (pin.length < 6 ? `koc-${pin}` : pin)
+
 /** Koç PIN'iyle giriş */
 export async function girisIstek(pin: string): Promise<OturumCevabi> {
-  return oturumdan(kontrol(await istek({ islem: 'giris', pin })))
+  return oturumdan(kontrol(await istek({ islem: 'giris', pin: denemeModu ? pin : sunucuPini(pin) })))
 }
 
 /** Sunucu durumu: koç PIN'i belirlenmiş mi? */
@@ -51,7 +56,7 @@ export async function durumIstek(): Promise<{ kocPinVar: boolean }> {
 
 /** Koç PIN'ini ilk kez belirle (sadece henüz yoksa) */
 export async function kocPinBelirleIstek(pin: string): Promise<OturumCevabi> {
-  return oturumdan(kontrol(await istek({ islem: 'kocPinBelirle', pin })))
+  return oturumdan(kontrol(await istek({ islem: 'kocPinBelirle', pin: sunucuPini(pin) })))
 }
 
 /** Öğrenci telefonu: bağlantı linkindeki kodla oturum aç (tek kullanımlık) */
@@ -72,7 +77,7 @@ export async function ogrenciCihazlariniCikarIstek(anahtar: string) {
 
 /** Koç PIN'ini değiştir */
 export async function kocPinDegistirIstek(anahtar: string, eski: string, yeni: string) {
-  kontrol(await istek({ islem: 'kocPinDegistir', anahtar, eski, yeni }))
+  kontrol(await istek({ islem: 'kocPinDegistir', anahtar, eski: sunucuPini(eski), yeni: sunucuPini(yeni) }))
 }
 
 /** Öğrencinin telefonda açacağı bağlantı linki */
