@@ -31,7 +31,7 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Koçun notları ve isteklere cevapları Bugün'de "Koçtan" bölümünde çıkar (`src/lib/koctan.ts`); görüldü işareti `KocNotlari`'nda `g~<istek id>`. Koç "gördü / henüz görmedi" bilgisini görür.
 - Bugün iş yoksa ya da bittiyse Bugün ekranı sıradaki günün planını gösterir.
 
-- Boşu olan her AYT matematik denemesinden sonra Bugün'de "N boşun hangi konulardandı?" kartı çıkar (`src/lib/bosKonular.ts`; yanıt `KocNotlari`'nda `bk~<plan id>`). Koç Haftalık özet'te konuyu ve programdaki yerini görür, önceliği ona göre verir.
+- Boşu olan her AYT matematik denemesinden sonra Bugün'de "N boşun hangi konulardandı?" kartı çıkar (`src/lib/bosKonular.ts`; yanıt `KocNotlari`'nda `bk~<plan id>`). Koç Haftalık özet'te konuyu ve programdaki yerini görür, önceliği ona göre verir. Karta yazılan her boş, öncelik puanında denemedeki bir yanlış kadar sayılır (`oncelikHesapla`).
 - Koç konulu işe not yazabilir (`gorevNotu`); programın kendi görev adları (paragraf, ek konu...) iş taşınınca korunur.
 
 ## İşaretler ve ceza

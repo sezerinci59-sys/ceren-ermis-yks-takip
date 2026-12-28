@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { bugun, gunEkle, gunFarki } from './tarih'
 import type { Calisma, Deneme, DersSonuc, Konu, Veri } from './tipler'
 import { useVeri } from './depo'
+import { bosDenemeler, bosYaniti } from './bosKonular'
 
 /* ---------- Ayarlar ---------- */
 
@@ -56,7 +57,7 @@ export interface OncelikAyar {
   varsayilan_soru: number // ortalama_soru bilinmiyorsa
   tazelik_gun: number // kaç günde bir çarpan +1 artar
   tazelik_ust: number // tazelik çarpanının üst sınırı
-  deneme_artis: number // denemede işaretlenen her yanlış için artış
+  deneme_artis: number // denemede işaretlenen her yanlış ve boş için artış
   deneme_ust: number
 }
 
@@ -184,7 +185,7 @@ export interface OncelikDetay {
  * öncelik = ortalama_soru^a × (1 − doğruluk)^b × tazelik^c × koç_çarpanı × deneme_çarpanı
  * - doğruluk: son 30 gün, doğru / (doğru + yanlış). Veri yoksa varsayılan.
  * - tazelik: 1 + (son çalışmadan beri gün / tazelik_gun), üst sınırlı. Hiç çalışılmadıysa üst sınır.
- * - deneme çarpanı: son 60 gündeki denemelerde bu konudan işaretlenen her yanlış için artış.
+ * - deneme çarpanı: son 60 gündeki denemelerde bu konudan işaretlenen her yanlış ve boş konular kartına yazılan her boş için artış.
  * Biten konularda doğruluk ve tazelik yine geçerlidir; bitmiş ama zayıf konu öne çıkabilir.
  */
 export function oncelikHesapla(v: Veri, a: Ayarlar, gun = bugun()): Map<string, OncelikDetay> {
@@ -202,10 +203,15 @@ export function oncelikHesapla(v: Veri, a: Ayarlar, gun = bugun()): Map<string, 
     if (c.tarih >= otuzGunOnce) ekle(c.konu_id, c.dogru, c.yanlis)
     if (!sonCalisma.has(c.konu_id) || c.tarih > sonCalisma.get(c.konu_id)!) sonCalisma.set(c.konu_id, c.tarih)
   }
-  const denemeYanlis = new Map<string, number>()
+  // Denemede yanlış işaretlenen ve boş bırakılan sorular aynı ağırlıkta
+  const denemeEksik = new Map<string, number>()
   for (const d of v.Denemeler) {
     if (d.tarih < altmisGunOnce) continue
-    for (const k of d.yanlis_konular) denemeYanlis.set(k, (denemeYanlis.get(k) || 0) + 1)
+    for (const k of d.yanlis_konular) denemeEksik.set(k, (denemeEksik.get(k) || 0) + 1)
+  }
+  for (const d of bosDenemeler(v)) {
+    if (d.tarih < altmisGunOnce) continue
+    for (const x of bosYaniti(v, d.anahtar) || []) denemeEksik.set(x.k, (denemeEksik.get(x.k) || 0) + x.n)
   }
   const sonuc = new Map<string, OncelikDetay>()
   for (const k of v.Konular) {
@@ -216,7 +222,7 @@ export function oncelikHesapla(v: Veri, a: Ayarlar, gun = bugun()): Map<string, 
     const dg = dogruluk ?? tanismaDogrulugu(k) ?? o.varsayilan_dogruluk
     const son = sonCalisma.get(k.id)
     const tazelik = son ? Math.min(o.tazelik_ust, 1 + gunFarki(son, gun) / o.tazelik_gun) : o.tazelik_ust
-    const deneme = Math.min(o.deneme_ust, 1 + (denemeYanlis.get(k.id) || 0) * o.deneme_artis)
+    const deneme = Math.min(o.deneme_ust, 1 + (denemeEksik.get(k.id) || 0) * o.deneme_artis)
     const koc = k.koc_agirlik_carpani || 1
     // (1 - doğruluk) sıfır olunca konu tamamen kaybolmasın diye küçük taban
     const zayiflik = Math.max(0.05, 1 - dg)
@@ -246,7 +252,7 @@ export const SEVIYE_ADI = ['bilmiyorum', 'biraz', 'iyiyim'] as const
 export function useOncelik() {
   const v = useVeri()
   const a = useAyarlar()
-  return useMemo(() => oncelikHesapla(v, a), [v.Konular, v.Calismalar, v.Denemeler, a]) // eslint-disable-line react-hooks/exhaustive-deps
+  return useMemo(() => oncelikHesapla(v, a), [v.Konular, v.Calismalar, v.Denemeler, v.Plan, v.KocNotlari, a]) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Bir konunun ilerlemesi (0..1): durum + çözülen soru üzerinden kaba bir gösterge */

@@ -17,7 +17,7 @@ const KAYDIRICILAR: Kaydirici[] = [
   { alan: 'us_tazelik', ad: 'Unutma', aciklama: 'Uzun süredir çalışılmayan konular öne çıkar.', en: 0, ek: 2, adim: 0.1 },
   { alan: 'tazelik_gun', ad: 'Unutma hızı', aciklama: 'Kaç günde bir unutma çarpanı 1 artar.', en: 3, ek: 45, adim: 1, bicim: (n) => `${n} gün` },
   { alan: 'tazelik_ust', ad: 'Unutma üst sınırı', aciklama: 'Unutma çarpanı en fazla bu kadar olur.', en: 1, ek: 4, adim: 0.25, bicim: (n) => `×${fmt(n)}` },
-  { alan: 'deneme_artis', ad: 'Deneme yanlışı', aciklama: 'Denemede işaretlenen her yanlış konuyu bu kadar yükseltir.', en: 0, ek: 0.5, adim: 0.05, bicim: (n) => `+%${Math.round(n * 100)}` },
+  { alan: 'deneme_artis', ad: 'Deneme yanlışı ve boşu', aciklama: 'Denemedeki her yanlış ve konusu yazılan her boş konuyu bu kadar yükseltir. En fazla 2 kat.', en: 0, ek: 0.5, adim: 0.05, bicim: (n) => `+%${Math.round(n * 100)}` },
   { alan: 'varsayilan_dogruluk', ad: 'Veri yokken doğruluk', aciklama: 'Hiç soru çözülmemiş konular için varsayılan.', en: 0.1, ek: 0.9, adim: 0.05, bicim: (n) => `%${Math.round(n * 100)}` },
 ]
 
@@ -44,7 +44,7 @@ export default function Oncelik() {
 
   function kaydetAyar() {
     kaydet('Ayarlar', ayarSatiri('oncelik', taslak))
-    toast('Öncelik ayarı kaydedildi. Plan taslakları yeni sıraya göre oluşacak.')
+    toast('Öncelik ayarı kaydedildi.')
   }
 
   return (

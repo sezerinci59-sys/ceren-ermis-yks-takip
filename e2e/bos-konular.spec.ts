@@ -49,6 +49,12 @@ test('boş konular kartı: çıkar, yazılır, bir daha sorulmaz, koç görür',
   await page.waitForTimeout(400)
   await page.screenshot({ path: bilgi.outputPath('koc-bos.png') })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  // Boşlar öncelik sıralamasını yükseltir
+  await page.goto('#/koc/oncelik')
+  await page.getByRole('button', { name: 'AYT', exact: true }).click()
+  await expect(page.locator('.oncelik-liste li', { hasText: 'Trigonometri' })).toContainText('deneme ×1,3')
+  await page.waitForTimeout(600)
+  await page.screenshot({ path: bilgi.outputPath('oncelik.png'), fullPage: true })
   expect(hatalar).toEqual([])
 })
 
