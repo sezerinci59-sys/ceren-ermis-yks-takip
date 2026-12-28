@@ -82,6 +82,8 @@ function ListeAlan({ deger, kaydetFn, etiket }: { deger: number[]; kaydetFn: (l:
   )
 }
 
+const MSU_TARIHLERI = [['msu_tarihi', 'MSÜ tarihi'], ['msu_basvuru_bas', 'MSÜ başvuru başlangıcı'], ['msu_basvuru_son', 'MSÜ başvuru son günü'], ['msu_gec_basvuru', 'MSÜ geç başvuru günü']] as const
+
 export default function Ayarlar() {
   const a = useAyarlar()
   const [saatler, setSaatler] = useState<GunSaati[]>(a.calisma_saatleri)
@@ -125,6 +127,12 @@ export default function Ayarlar() {
             <div className="ks-hata" role="alert">{tarihHata}</div>
           </div>
         </li>
+        {MSU_TARIHLERI.map(([anahtar, ad]) => (
+          <li key={anahtar}>
+            <div className="ks-et">{ad}</div>
+            <input type="date" value={a[anahtar]} aria-label={ad} onChange={(e) => e.target.value && yaz(anahtar, e.target.value)} />
+          </li>
+        ))}
         <li>
           <div className="ks-et">Puan türü<small>Şimdilik sadece Eşit Ağırlık.</small></div>
           <div><b className="el" style={{ fontSize: 24, fontWeight: 400 }}>EA</b> <span className="kucuk">değiştirilemez</span></div>

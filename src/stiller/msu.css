@@ -1,0 +1,8 @@
+/* MSÜ sayacı ve başvuru hatırlatması */
+.geri-sayim.msu { margin-top: 2px; gap: 8px; }
+.geri-sayim.msu b { font-size: 34px; }
+.geri-sayim.msu span { font-size: 13px; }
+.msu-kart { margin: 18px var(--kenar) 4px; padding: 12px 0 16px; border-top: 1.5px solid var(--murekkep); border-bottom: 1px solid var(--cizgi); }
+.msu-kart h2 { font: 400 26px/1.2 var(--el); margin-bottom: 4px; }
+.msu-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; max-width: 420px; }
+.msu-dugmeler .dugme { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 44px; }

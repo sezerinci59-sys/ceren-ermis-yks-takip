@@ -8,6 +8,7 @@ import { Bas } from '../../bilesenler/ortak'
 import BosKonular from './BosKonular'
 import GunDurumu from './GunDurumu'
 import { odulMu } from '../../lib/program'
+import { msuBasvurdu, msuHatirlatma } from '../../lib/msu'
 import { useVeri } from '../../lib/depo'
 import { cezaPuani, konuYanlislari, netYaz, useAyarlar } from '../../lib/hesap'
 import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
@@ -94,6 +95,7 @@ export default function Ozet() {
   const oncekiBit = gunEkle(hafta, -1)
 
   const ayar = useAyarlar()
+  const msuNot = msuBasvurdu(v.KocNotlari, ayar)
   const konular = useMemo(() => new Map(v.Konular.map((k) => [k.id, k])), [v.Konular])
 
   const o = useMemo(() => {
@@ -220,6 +222,10 @@ export default function Ozet() {
           <Bas className="dugme sade oz-kopyala" onClick={raporKopyala}>Raporu kopyala</Bas>
         </div>
       </div>
+
+      {(msuNot || msuHatirlatma(ayar, bugun())) && bugun() <= ayar.msu_tarihi && (
+        <p className="oz-satir kucuk"><span>MSÜ başvurusu: <b>{msuNot ? `başvurdu (${gunAy(msuNot.tarih.slice(0, 10))})` : `henüz başvurmadı, son gün ${gunAy(ayar.msu_basvuru_son)}`}</b></span></p>
+      )}
 
       <GunDurumu />
 

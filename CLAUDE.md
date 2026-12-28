@@ -32,6 +32,7 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Bugün iş yoksa ya da bittiyse Bugün ekranı sıradaki günün planını gösterir.
 
 - Boşu olan her AYT matematik denemesinden sonra Bugün'de "N boşun hangi konulardandı?" kartı çıkar (`src/lib/bosKonular.ts`; yanıt `KocNotlari`'nda `bk~<plan id>`). Koç Haftalık özet'te konuyu ve programdaki yerini görür, önceliği ona göre verir. Karta yazılan her boş, öncelik puanında denemedeki bir yanlış kadar sayılır (`oncelikHesapla`).
+- Bugün'de YKS sayacının altında MSÜ sayacı, başvuru döneminde hatırlatma kartı var (`src/lib/msu.ts`; tarihler Ayarlar'da, "Başvurdum" yanıtı `KocNotlari`'nda `ms~<yıl>`, koç Haftalık özet'te görür). MSÜ'nün soru yapısı TYT ile aynı.
 - Koç konulu işe not yazabilir (`gorevNotu`); programın kendi görev adları (paragraf, ek konu...) iş taşınınca korunur.
 
 ## İşaretler ve ceza

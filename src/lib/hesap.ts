@@ -13,6 +13,11 @@ export interface GunSaati { acik: boolean; baslangic: string; bitis: string }
 export interface Ayarlar {
   tyt_tarihi: string
   ayt_tarihi: string
+  /** MSÜ sınavı ve başvuru günleri (ÖSYM takvimi) */
+  msu_tarihi: string
+  msu_basvuru_bas: string
+  msu_basvuru_son: string
+  msu_gec_basvuru: string
   puan_turu: 'EA'
   ayt_fen_acik: boolean
   ayt_sosyal2_acik: boolean
@@ -66,6 +71,10 @@ const hafta = (b: string, s: string): GunSaati => ({ acik: true, baslangic: b, b
 export const VARSAYILAN_AYAR: Ayarlar = {
   tyt_tarihi: '2027-06-19',
   ayt_tarihi: '2027-06-20',
+  msu_tarihi: '2027-03-20',
+  msu_basvuru_bas: '2027-01-13',
+  msu_basvuru_son: '2027-02-10',
+  msu_gec_basvuru: '2027-02-16',
   puan_turu: 'EA',
   ayt_fen_acik: false,
   ayt_sosyal2_acik: false,

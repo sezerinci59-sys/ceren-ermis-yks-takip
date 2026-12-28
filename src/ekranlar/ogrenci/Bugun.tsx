@@ -14,6 +14,7 @@ import { koctanListesi, koctanOku, type Koctan } from '../../lib/koctan'
 import { EK_KONU, gorevNotu, izinGunu, odulMu } from '../../lib/program'
 import { sorulacakBos } from '../../lib/bosKonular'
 import BosKonuKarti from './BosKonuKarti'
+import MsuKarti from './MsuKarti'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
 import { ilkIzlenmemis, useIzlenenler, useKonuVideolari } from '../../lib/videolar'
 import '../../stiller/bugun.css'
@@ -92,6 +93,8 @@ export default function Bugun() {
   /* Geri sayım */
   const [hedefAd, hedefTarih] = a.tyt_tarihi >= bugunStr ? (['TYT', a.tyt_tarihi] as const) : (['AYT', a.ayt_tarihi] as const)
   const kalanGun = Math.max(0, gunFarki(bugunStr, hedefTarih))
+
+  const msuKalan = gunFarki(bugunStr, a.msu_tarihi)
 
   /* Koçtan: notlar ve isteklere cevaplar */
   const koctan = useMemo(() => koctanListesi(v, bugunStr), [v.KocNotlari, v.Istekler, bugunStr]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -222,9 +225,17 @@ export default function Bugun() {
             <em>{hedefAd}, {gunAy(hedefTarih)}</em>
           </span>
         </div>
+        {msuKalan >= 0 && (
+          <div className="geri-sayim msu">
+            <b className="el" aria-label={`MSÜ'ye ${msuKalan} gün kaldı`}>{msuKalan}</b>
+            <span>gün kaldı <em>MSÜ, {gunAy(a.msu_tarihi)}</em></span>
+          </div>
+        )}
       </header>
 
       <KoctanBolumu liste={koctan} />
+
+      <MsuKarti bugun={bugunStr} />
 
       {bosSoru && <BosKonuKarti key={bosSoru.anahtar} deneme={bosSoru} />}
 
