@@ -5,7 +5,8 @@ import { Bas } from '../../bilesenler/ortak'
 import { useVeri } from '../../lib/depo'
 import { bosSay, sebepKimligi, cezaPuani, dersEtiket, netYaz, useAyarlar } from '../../lib/hesap'
 import { bugun, gunEkle, saatYaz, uzunGun } from '../../lib/tarih'
-import { cezasiz, EK_KONU, telafiGunu } from '../../lib/program'
+import KayitDuzelt from './KayitDuzelt'
+import { cezasiz, EK_KONU, odulMu, telafiGunu } from '../../lib/program'
 import type { Calisma, Ceza, PlanBlok, PlanTip } from '../../lib/tipler'
 import '../../stiller/koc-ozet.css'
 import '../../stiller/koc-gun-durumu.css'
@@ -15,6 +16,7 @@ const IS_TURU: Record<PlanTip, string> = { konu: 'konu', soru: 'soru', tekrar: '
 interface Durum { yazi: string; fos: 'yesil' | 'kirmizi' | '' }
 
 function durumu(b: PlanBlok, ceza: Ceza | undefined, bugunMu: boolean): Durum {
+  if (odulMu(b)) return { yazi: '', fos: '' }
   switch (b.durum) {
     case 'yapildi': return { yazi: 'yapıldı', fos: 'yesil' }
     case 'yapilamadi': return { yazi: 'yapamadı', fos: 'kirmizi' }
@@ -37,6 +39,16 @@ function toplamYaz(l: Calisma[]): string {
   return [t.dk && `${t.dk} dk`, t.soru && `${t.soru} soru`, t.dogru && `${t.dogru} doğru`, t.yanlis && `${t.yanlis} yanlış`, t.bos && `${t.bos} boş`].filter(Boolean).join(', ')
 }
 
+/** Öğrencinin girdiği tek kayıt ve "Düzelt" düğmesi */
+function Kayit({ c, ac }: { c: Calisma; ac: () => void }) {
+  return (
+    <span className="gd-kayit">
+      <span className="kucuk">{toplamYaz([c]) || 'sayı girilmedi'}</span>
+      <Bas className="gd-duzelt" onClick={ac}>Düzelt</Bas>
+    </span>
+  )
+}
+
 export default function GunDurumu() {
   const v = useVeri()
   const ayar = useAyarlar()
@@ -44,6 +56,7 @@ export default function GunDurumu() {
   // null: bugün (gece yarısı geçince de bugünde kalır)
   const [secili, setSecili] = useState<string | null>(null)
   const gun = secili ?? bug
+  const [duzelt, setDuzelt] = useState<{ c: Calisma; ad: string } | null>(null)
   const git = (g: string) => setSecili(g >= bug ? null : g)
 
   const konular = useMemo(() => new Map(v.Konular.map((k) => [k.id, k])), [v.Konular])
@@ -61,7 +74,7 @@ export default function GunDurumu() {
       ders: konu ? dersEtiket(konu) : '',
       durum: durumu(b, v.Cezalar.find((c) => c.plan_id === b.id), gun === bug),
       sebep: b.durum === 'yapilamadi' || b.durum === 'atlandi' ? v.Calismalar.find((c) => c.id === sebepKimligi(b.id))?.not ?? '' : '',
-      toplam: b.durum === 'yapildi' ? toplamYaz(v.Calismalar.filter((c) => c.plan_id === b.id)) : '',
+      kayitlar: v.Calismalar.filter((c) => c.plan_id === b.id && !c.id.startsWith('y-')),
     }
   })
 
@@ -70,11 +83,12 @@ export default function GunDurumu() {
 
   // Yarına alınan iş bu günün hesabına girmez (haftalık özetteki oranla aynı)
   const kaydirilan = satirlar.filter((s) => s.b.durum === 'kaydirildi').length
+  const isSayisi = satirlar.filter((s) => !odulMu(s.b)).length - kaydirilan
   const yapilan = satirlar.filter((s) => s.b.durum === 'yapildi').length
   const kirmizi = satirlar.filter((s) => s.durum.fos === 'kirmizi').length
   const puan = cezaPuani(v.Cezalar.filter((c) => c.tarih === gun), ayar)
   const ozet = [
-    satirlar.length > kaydirilan && `${yapilan} / ${satirlar.length - kaydirilan} yapıldı`,
+    isSayisi > 0 && `${yapilan} / ${isSayisi} yapıldı`,
     kirmizi > 0 && `${kirmizi} kırmızı`,
     kaydirilan > 0 && `${kaydirilan} yarına alındı`,
     puan > 0 && `${netYaz(puan)} ceza puanı`,
@@ -98,7 +112,7 @@ export default function GunDurumu() {
         <p className="gd-bos">Bu gün için yayınlanmış plan yok.</p>
       ) : (
         <ul className="cizgili gd-liste">
-          {satirlar.map(({ b, ad, ders, durum, toplam, sebep }) => (
+          {satirlar.map(({ b, ad, ders, durum, kayitlar, sebep }) => (
             <li key={b.id}>
               <span className="gd-saat">{b.tip === 'video' ? 'gece' : `${saatYaz(b.baslangic_saati)}-${saatYaz(b.bitis_saati)}`}</span>
               <span className="gd-is">
@@ -109,7 +123,7 @@ export default function GunDurumu() {
               <span className="gd-durum">
                 <span className={durum.fos ? `fos ${durum.fos}` : 'silik'}>{durum.yazi}</span>
                 {sebep && <span className="kucuk">{sebep}</span>}
-                {toplam && <span className="kucuk">{toplam}</span>}
+                {kayitlar.map((c) => <Kayit key={c.id} c={c} ac={() => setDuzelt({ c, ad })} />)}
               </span>
             </li>
           ))}
@@ -128,13 +142,14 @@ export default function GunDurumu() {
                     <span className="gd-ad">{konu?.konu || c.not || 'Serbest çalışma'}</span>
                     <span className="kucuk">{[konu ? dersEtiket(konu) : '', c.tip].filter(Boolean).join(', ')}</span>
                   </span>
-                  <span className="kucuk">{toplamYaz([c])}</span>
+                  <Kayit c={c} ac={() => setDuzelt({ c, ad: konu?.konu || c.not || 'Serbest çalışma' })} />
                 </li>
               )
             })}
           </ul>
         </>
       )}
+      <KayitDuzelt kayit={duzelt?.c ?? null} ad={duzelt?.ad ?? ''} kapat={() => setDuzelt(null)} />
     </section>
   )
 }

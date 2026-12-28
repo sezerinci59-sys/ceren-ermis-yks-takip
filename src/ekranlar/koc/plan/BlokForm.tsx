@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Bas, YAY_YUMUSAK } from '../../../bilesenler/ortak'
 import { acikKonu, useAyarlar } from '../../../lib/hesap'
-import { EK_KONU, gorevNotu, PARAGRAF } from '../../../lib/program'
+import { EK_KONU, gorevNotu, odulMu, PARAGRAF } from '../../../lib/program'
 import { aramaMetni, noktali, trSirala, uzunGun } from '../../../lib/tarih'
 import type { Konu, PlanBlok, PlanTip } from '../../../lib/tipler'
 import { TIPLER, dk } from './ortak'
@@ -104,6 +104,7 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil, altta }:
         <div className="pz-alan">
           <label className="kucuk" htmlFor="pz-serbest">Görev</label>
           <input id="pz-serbest" value={b.serbest_gorev} onChange={(e) => set('serbest_gorev', e.target.value)} placeholder="Örneğin: Paragraf denemesi" />
+          {odulMu({ ...b, konu_id: '' }) && <p className="kucuk">Ödül iş sayılmaz: işaretlenmez, ceza yazılmaz.</p>}
         </div>
       )}
 

@@ -11,7 +11,7 @@ import { bosSay, sebepKimligi, acikKonu, cezaPuani, dersEtiket, konuTekrarYapild
 import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, gunuBul, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import { koctanListesi, koctanOku, type Koctan } from '../../lib/koctan'
-import { EK_KONU, gorevNotu, izinGunu } from '../../lib/program'
+import { EK_KONU, gorevNotu, izinGunu, odulMu } from '../../lib/program'
 import { sorulacakBos } from '../../lib/bosKonular'
 import BosKonuKarti from './BosKonuKarti'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
@@ -100,10 +100,11 @@ export default function Bugun() {
   const plan = useMemo(
     () =>
       v.Plan
-        .filter((b) => b.tarih === bugunStr && b.yayinlandi && b.durum !== 'atlandi')
+        .filter((b) => b.tarih === bugunStr && b.yayinlandi && b.durum !== 'atlandi' && !odulMu(b))
         .sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati) || x.sira - y.sira),
     [v.Plan, bugunStr],
   )
+  const oduller = useMemo(() => v.Plan.filter((b) => b.tarih === bugunStr && b.yayinlandi && odulMu(b)), [v.Plan, bugunStr])
   const izin = useMemo(() => izinGunu(v.Plan, bugunStr), [v.Plan, bugunStr])
   const bosSoru = useMemo(() => sorulacakBos(v, bugunStr), [v.Plan, v.Calismalar, v.Denemeler, v.KocNotlari, bugunStr]) // eslint-disable-line react-hooks/exhaustive-deps
   const planToplam = plan.filter((b) => b.durum !== 'kaydirildi').length
@@ -305,6 +306,17 @@ export default function Bugun() {
               </motion.li>
             )
           })}
+        </ul>
+      )}
+
+      {oduller.length > 0 && (
+        <ul className="cizgili plan-odul">
+          {oduller.map((b) => (
+            <li key={b.id} className="plan-satir">
+              <span className="saat">{saatYaz(b.baslangic_saati)}</span>
+              <span className="plan-orta"><span className="plan-baslik"><span className="fos sari">{b.serbest_gorev}</span></span></span>
+            </li>
+          ))}
         </ul>
       )}
 

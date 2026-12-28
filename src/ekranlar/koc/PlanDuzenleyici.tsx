@@ -10,7 +10,7 @@ import { coklu, durumAl, kaydet, sil, useVeri, yeniId } from '../../lib/depo'
 import { cezaPuani, useAyarlar } from '../../lib/hesap'
 import { simdiDakika } from '../../lib/otoplan'
 import { planIstekAcik, planIstekYeri } from '../../lib/planIstek'
-import { bitisTahmini, konuBitisHedefi, OTO_EK, otoBlok, programHaftasi, tumProgram } from '../../lib/program'
+import { bitisTahmini, konuBitisHedefi, odulMu, OTO_EK, otoBlok, programHaftasi, tumProgram } from '../../lib/program'
 import { bugun, gunAy, gunEkle, gunden, haftaBasi, isoGun, uzunGun } from '../../lib/tarih'
 import type { Istek, PlanBlok } from '../../lib/tipler'
 import AyGorunum from './plan/AyGorunum'
@@ -103,7 +103,7 @@ export default function PlanDuzenleyici() {
   const ozet = useMemo(() => {
     let dak = 0, tyt = 0, ayt = 0, deneme = 0
     for (const b of haftaBloklari) {
-      if (b.durum === 'kaydirildi') continue
+      if (b.durum === 'kaydirildi' || odulMu(b)) continue
       dak += Math.max(0, dk(b.bitis_saati) - dk(b.baslangic_saati))
       const k = konular.get(b.konu_id)
       if (k?.sinav === 'TYT') tyt++

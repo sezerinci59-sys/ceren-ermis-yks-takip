@@ -239,3 +239,11 @@ describe('kendiliğinden taslak', () => {
     expect(otoTaslak(veri({ Ayarlar: [{ anahtar: 'oto_taslak_2026-12-14', deger: 'true' }] }), '2026-12-13', 600)).toHaveLength(0)
   })
 })
+
+describe('ödül', () => {
+  const odul = { id: 'x1', tarih: '2026-12-08', baslangic_saati: '19:00', bitis_saati: '23:00', konu_id: '', serbest_gorev: 'Ödül: bu akşam serbestsin', tip: 'serbest', durum: 'bekliyor', yayinlandi: true, yayin_tarihi: '2026-12-01' }
+  it('ceza almaz, kapanmaz, aktarılmaz', () => {
+    expect(gunSonuDegisiklikleri(veri({ Plan: [odul] }), '2026-12-09')).toEqual([])
+    expect(gunSonuDegisiklikleri(veri({ Plan: [{ ...odul, serbest_gorev: 'Kitap oku' }] }), '2026-12-09').some((d) => d.sekme === 'Cezalar')).toBe(true)
+  })
+})

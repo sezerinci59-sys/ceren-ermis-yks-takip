@@ -46,10 +46,12 @@ const TELAFI_ILK_HAFTA = '2026-12-28'
 export const telafiGunu = (t: string) => gunNo(t) === 4 && (((gunFarki(TELAFI_ILK_HAFTA, haftaBasi(t)) / 7) % 2) + 2) % 2 === 0
 /** Koçun elle taşıdığı iş, üretildiği günün işi sayılır (telafi cuması başka güne alınsa da telafi kalır) */
 const asilGun = (b: PlanBlok) => { const m = /^o(\d{4})(\d\d)(\d\d)/.exec(b.id); return m ? `${m[1]}-${m[2]}-${m[3]}` : b.tarih }
+/** Koçun yazdığı ödül ("Ödül: bu akşam serbestsin"): yapılacak iş değildir; işaretlenmez, sayılmaz, ceza almaz, aktarılmaz */
+export const odulMu = (b: PlanBlok) => !b.konu_id && b.serbest_gorev.trim().toLocaleLowerCase('tr-TR').startsWith('ödül')
 /** İzinli gün: yayınlanmış işi olmayan pazar, ya da haftanın iki yanında iş varken boş bırakılmış gün (resmî tatil gibi) */
 export function izinGunu(plan: PlanBlok[], t: string): boolean {
   const pzt = haftaBasi(t), paz = gunEkle(pzt, 6)
-  const gunler = plan.filter((b) => b.yayinlandi && !b.id.endsWith('-d') && b.tarih >= pzt && b.tarih <= paz).map((b) => b.tarih)
+  const gunler = plan.filter((b) => b.yayinlandi && !odulMu(b) && !b.id.endsWith('-d') && b.tarih >= pzt && b.tarih <= paz).map((b) => b.tarih)
   if (gunler.includes(t)) return false
   return gunNo(t) === 6 || (gunler.some((g) => g < t) && gunler.some((g) => g > t))
 }

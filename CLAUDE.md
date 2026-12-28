@@ -38,6 +38,8 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - Yapıldı yeşil, yapılamadı kırmızı. Kırmızıda sebep zorunlu; koç "Gün gün durum"da görür.
 - Sebep, `Calismalar`'da `y-<plan id>` kimliğiyle süresiz kayıt olarak durur (tabloya sütun eklememek için).
 - Yapılmayan her saat 1 ceza puanı. Ödül ve ceza programının ayrıntısı koçla konuşulacak; kendiliğinden kurma.
+- Koçun "Ödül" ile başlayan serbest görevi iş değildir (`odulMu`): işaretlenmez, sayılmaz, ceza almaz, aktarılmaz.
+- Koç, öğrencinin girdiği kaydı Haftalık özet > Gün gün durum'dan düzeltir ya da siler (`KayitDuzelt`).
 - Gün 03.00'te döner (`tarih.ts` `bugun`).
 
 ## Teknik

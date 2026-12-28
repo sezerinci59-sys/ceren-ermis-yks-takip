@@ -7,7 +7,7 @@
 // sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
-import { cezasiz, izinGunu, PARAGRAF } from './program'
+import { cezasiz, izinGunu, odulMu, PARAGRAF } from './program'
 import { bugun, gunden, gunEkle, haftaBasi } from './tarih'
 import type { Degisiklik, PlanBlok, Veri } from './tipler'
 
@@ -26,7 +26,7 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
   const geceBas = a.gece_blok?.acik ? dk(a.gece_blok.baslangic) : 24 * 60
 
   const gecmis = v.Plan
-    .filter((p) => p.yayinlandi && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'yapilamadi' || p.durum === 'kaydirildi'))
+    .filter((p) => p.yayinlandi && !odulMu(p) && p.tarih < gun && (p.durum === 'bekliyor' || p.durum === 'yapilamadi' || p.durum === 'kaydirildi'))
     .sort((x, y) => (x.tarih + x.baslangic_saati).localeCompare(y.tarih + y.baslangic_saati))
 
   for (const p of gecmis) {

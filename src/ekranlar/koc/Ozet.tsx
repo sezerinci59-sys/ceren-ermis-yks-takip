@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
 import BosKonular from './BosKonular'
 import GunDurumu from './GunDurumu'
+import { odulMu } from '../../lib/program'
 import { useVeri } from '../../lib/depo'
 import { cezaPuani, konuYanlislari, netYaz, useAyarlar } from '../../lib/hesap'
 import { AYLAR, bugun, goreceli, saatYaz, gunAdi, gunAy, gunEkle, gunFarki, gunden, haftaBasi, uzunGun } from '../../lib/tarih'
@@ -42,7 +43,7 @@ function haftaToplam(c: Calisma[]): Toplam {
 const dogrulukOrani = (t: Toplam) => (t.dogru + t.yanlis > 0 ? t.dogru / (t.dogru + t.yanlis) : null)
 
 function planOrani(p: PlanBlok[]): number | null {
-  const pay = p.filter((b) => b.durum !== 'kaydirildi')
+  const pay = p.filter((b) => b.durum !== 'kaydirildi' && !odulMu(b))
   if (!pay.length) return null
   return pay.filter((b) => b.durum === 'yapildi').length / pay.length
 }

@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react'
 import { Bas } from '../../../bilesenler/ortak'
 import { kaydet, sil, yeniId } from '../../../lib/depo'
-import { EK_KONU } from '../../../lib/program'
+import { EK_KONU, odulMu } from '../../../lib/program'
 import { gunEkle, gunden, haftaBasi, isoGun, noktali } from '../../../lib/tarih'
 import type { Deneme, DonemHedefi, Konu, PlanBlok } from '../../../lib/tipler'
 import { KISA_GUN } from './ortak'
@@ -84,6 +84,7 @@ export default function AyGorunum({ ay, bugun, plan, konular, denemeler, hedefle
     const m = new Map<string, { say: number; yapilan: number; deneme: Set<string>; konu: Set<string>; taslak: boolean }>()
     const al = (g: string) => { let x = m.get(g); if (!x) { x = { say: 0, yapilan: 0, deneme: new Set(), konu: new Set(), taslak: false }; m.set(g, x) } return x }
     for (const b of plan) {
+      if (odulMu(b)) continue
       const x = al(b.tarih)
       if (b.durum !== 'kaydirildi') x.say++
       if (b.durum === 'yapildi') x.yapilan++
