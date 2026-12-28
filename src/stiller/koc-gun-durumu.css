@@ -27,3 +27,8 @@
   .gd-liste li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .gd-durum { align-items: flex-start; text-align: left; }
 }
+@media (max-width: 760px) {
+  .gd-secici { flex-wrap: nowrap; }
+  .gd-gun { min-width: 0; flex: 1; }
+  .gd-bugun { margin-left: 0; }
+}

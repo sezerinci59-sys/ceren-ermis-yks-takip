@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Bas } from '../../bilesenler/ortak'
+import BosKonular from './BosKonular'
 import GunDurumu from './GunDurumu'
 import { useVeri } from '../../lib/depo'
 import { cezaPuani, konuYanlislari, netYaz, useAyarlar } from '../../lib/hesap'
@@ -220,6 +221,8 @@ export default function Ozet() {
       </div>
 
       <GunDurumu />
+
+      <BosKonular />
 
       <div className="oz-bolum"><h2>Haftanın toplamı</h2></div>
       <div className="oz-sayilar">

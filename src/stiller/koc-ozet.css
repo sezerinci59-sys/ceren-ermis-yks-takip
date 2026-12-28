@@ -93,3 +93,9 @@
 @media (max-width: 1100px) { .oz-ceza { grid-template-columns: 1fr; gap: 14px; } }
 .oz-kopyala { margin-left: 14px; min-height: 40px; font-size: 14px; }
 .oz-kopyala { min-height: 44px; }
+/* Telefonda hafta ve gün seçici tek satırda kalsın, rapor düğmesi alta insin */
+@media (max-width: 760px) {
+  .oz-hafta { flex-wrap: wrap; }
+  .oz-hafta-ad { min-width: 0; flex: 1; }
+  .oz-hafta .oz-kopyala { flex-basis: 100%; margin-left: 0; }
+}

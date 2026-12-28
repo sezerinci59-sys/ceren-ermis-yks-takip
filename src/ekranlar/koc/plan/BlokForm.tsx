@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Bas, YAY_YUMUSAK } from '../../../bilesenler/ortak'
 import { acikKonu, useAyarlar } from '../../../lib/hesap'
+import { EK_KONU, gorevNotu, PARAGRAF } from '../../../lib/program'
 import { aramaMetni, noktali, trSirala, uzunGun } from '../../../lib/tarih'
 import type { Konu, PlanBlok, PlanTip } from '../../../lib/tipler'
 import { TIPLER, dk } from './ortak'
@@ -25,6 +26,7 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil, altta }:
   const a = useAyarlar()
   const [b, setB] = useState<PlanBlok>(taslak.blok)
   const [mod, setMod] = useState<'konu' | 'serbest'>(taslak.blok.konu_id || !taslak.blok.serbest_gorev ? 'konu' : 'serbest')
+  const [not, setNot] = useState(() => gorevNotu(taslak.blok))
   const [ara, setAra] = useState('')
   const [silOnay, setSilOnay] = useState(false)
   const set = <K extends keyof PlanBlok>(k: K, v: PlanBlok[K]) => setB((x) => ({ ...x, [k]: v }))
@@ -52,9 +54,16 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil, altta }:
 
   const gecerli = dk(b.bitis_saati) > dk(b.baslangic_saati) && !!b.tarih && (mod === 'konu' ? true : !!b.serbest_gorev.trim())
 
+  // Programın yazdığı görev adı (paragraf, ek konu, soru çözümü, gece konusu) iş taşınınca kaybolmasın
+  const programGorevi = () => {
+    const e = taslak.blok
+    if (!e.konu_id || !e.serbest_gorev || gorevNotu(e) || e.tip !== b.tip) return ''
+    return e.konu_id !== b.konu_id && [PARAGRAF, EK_KONU].includes(e.serbest_gorev) ? '' : e.serbest_gorev
+  }
+
   const tamam = () => {
     if (!gecerli) return
-    kaydet({ ...b, konu_id: mod === 'konu' ? b.konu_id : '', serbest_gorev: mod === 'serbest' ? b.serbest_gorev.trim() : '' }, taslak.yeni)
+    kaydet({ ...b, konu_id: mod === 'konu' ? b.konu_id : '', serbest_gorev: mod === 'serbest' ? b.serbest_gorev.trim() : not.trim() || programGorevi() }, taslak.yeni)
   }
 
   const icerik = (
@@ -89,6 +98,7 @@ export default function BlokForm({ taslak, konular, kapat, kaydet, sil, altta }:
             ))}
             {!sonuclar.length && <li className="kucuk pz-bos">Eşleşen konu yok.</li>}
           </ul>
+          {b.tip !== 'video' && <><label className="kucuk" htmlFor="pz-not">Not (öğrenci görür)</label><input id="pz-not" value={not} onChange={(e) => setNot(e.target.value)} placeholder="İsteğe bağlı" autoComplete="off" /></>}
         </div>
       ) : (
         <div className="pz-alan">

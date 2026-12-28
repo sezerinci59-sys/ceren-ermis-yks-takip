@@ -91,7 +91,7 @@ export default function GunDurumu() {
         {gun !== bug && <Bas className="gd-bugun kucuk" onClick={() => setSecili(null)}>bugün</Bas>}
       </div>
 
-      {telafiGunu(gun) && <p className="kucuk">Telafi günü: yeni konu yok, yapılamayanlar ve soru tekrarı var. Öğrenci bunu görmez.</p>}
+      {telafiGunu(gun) && satirlar.length > 0 && <p className="kucuk">Telafi günü: yeni konu yok, yapılamayanlar ve soru tekrarı var. Öğrenci bunu görmez.</p>}
       {ozet && <p className="gd-ozet">{ozet}</p>}
 
       {satirlar.length === 0 ? (

@@ -7,7 +7,7 @@
 // sadece sessizce kapanır.
 
 import { ayarlarOku } from './hesap'
-import { cezasiz, PARAGRAF } from './program'
+import { cezasiz, izinGunu, PARAGRAF } from './program'
 import { bugun, gunden, gunEkle, haftaBasi } from './tarih'
 import type { Degisiklik, PlanBlok, Veri } from './tipler'
 
@@ -70,7 +70,9 @@ export function gunSonuDegisiklikleri(v: Veri, gun = bugun()): Degisiklik[] {
     let yer: { bas: number; bit: number } | null = null
     for (let t = ilkGun; t <= haftaSonu && !yer; t = gunEkle(t, 1)) {
       const gunNo = (gunden(t).getDay() + 6) % 7
-      if (!a.calisma_saatleri[gunNo]?.acik || gunNo === a.bos_yarim_gun) continue
+      if (izinGunu(v.Plan, t)) continue
+      const calisilanPazar = gunNo === 6 // izin değilse koç o pazara iş koymuş demektir
+      if (!calisilanPazar && (!a.calisma_saatleri[gunNo]?.acik || gunNo === a.bos_yarim_gun)) continue
       yer = yerBul(gunBloklari(v, ekGunBloklari, t), dakika, geceBas)
       if (yer) hedefGun = t
     }

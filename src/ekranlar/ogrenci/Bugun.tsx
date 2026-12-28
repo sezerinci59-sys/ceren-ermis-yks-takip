@@ -6,12 +6,14 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AltPanel, Bas, SayiGir, YAY, YAY_YUMUSAK } from '../../bilesenler/ortak'
 import { EkBuyuk, EkSatir } from '../../bilesenler/EkOnizleme'
-import { coklu, kaydet, titret, useVeri, yeniId } from '../../lib/depo'
+import { coklu, durumAl, kaydet, titret, useVeri, yeniId } from '../../lib/depo'
 import { bosSay, sebepKimligi, acikKonu, cezaPuani, dersEtiket, konuTekrarYapildi, tekrarZamaniGeldi, useAyarlar, useOncelik, yanlisTekrarSonucu } from '../../lib/hesap'
 import { gunAdi, bugun, goreceli, kucuk, gunAy, gunEkle, gunFarki, gunuBul, noktali, saatYaz, uzunGun } from '../../lib/tarih'
 import type { Calisma, CalismaTip, Ek, Kaynak, Konu, PlanBlok, Yanlis } from '../../lib/tipler'
 import { koctanListesi, koctanOku, type Koctan } from '../../lib/koctan'
-import { EK_KONU } from '../../lib/program'
+import { EK_KONU, gorevNotu, izinGunu } from '../../lib/program'
+import { sorulacakBos } from '../../lib/bosKonular'
+import BosKonuKarti from './BosKonuKarti'
 import { VideoOynatici } from '../../bilesenler/VideoOynatici'
 import { ilkIzlenmemis, useIzlenenler, useKonuVideolari } from '../../lib/videolar'
 import '../../stiller/bugun.css'
@@ -102,7 +104,8 @@ export default function Bugun() {
         .sort((x, y) => x.baslangic_saati.localeCompare(y.baslangic_saati) || x.sira - y.sira),
     [v.Plan, bugunStr],
   )
-  const izin = gunAdi(bugunStr) === 'Pazar'
+  const izin = useMemo(() => izinGunu(v.Plan, bugunStr), [v.Plan, bugunStr])
+  const bosSoru = useMemo(() => sorulacakBos(v, bugunStr), [v.Plan, v.Calismalar, v.Denemeler, v.KocNotlari, bugunStr]) // eslint-disable-line react-hooks/exhaustive-deps
   const planToplam = plan.filter((b) => b.durum !== 'kaydirildi').length
   const planYapilan = plan.filter((b) => b.durum === 'yapildi').length
 
@@ -222,6 +225,8 @@ export default function Bugun() {
 
       <KoctanBolumu liste={koctan} />
 
+      {bosSoru && <BosKonuKarti key={bosSoru.anahtar} deneme={bosSoru} />}
+
       {simdiBlok && (
         <section className="simdi-satir" aria-label="Şimdi">
           <div className="simdi-metin">
@@ -289,6 +294,7 @@ export default function Bugun() {
                     {(b.tip === 'video' ? (b.serbest_gorev || dersAdi(konu)) : dersAdi(konu)) && (
                       <span className="plan-alt">{b.tip === 'video' ? b.serbest_gorev || dersAdi(konu) : dersAdi(konu)}</span>
                     )}
+                    {gorevNotu(b) && <span className="plan-alt plan-not">{gorevNotu(b)}</span>}
                     {konu && b.serbest_gorev === EK_KONU && <span className="plan-alt">ek konu, vaktin kalırsa</span>}
                     {b.id.endsWith('-d') && <span className="devir">önceki günden kaldı</span>}
                   </span>
@@ -317,6 +323,7 @@ export default function Bugun() {
                   <span className="plan-orta">
                     <span className="plan-baslik">{blokBaslik(b, konu)}</span>
                     {konu && <span className="plan-alt">{dersAdi(konu)}</span>}
+                    {gorevNotu(b) && <span className="plan-alt plan-not">{gorevNotu(b)}</span>}
                   </span>
                 </li>
               )
@@ -540,13 +547,17 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
     toast('İşaret kaldırıldı')
   }
 
+  // İzinli güne kaydırılmaz, sıradaki iş gününe geçer
   const kaydir = () => {
+    const plan = durumAl().veri.Plan
+    let hedef = gunEkle(blok.tarih, 1)
+    for (let i = 0; i < 6 && izinGunu(plan, hedef); i++) hedef = gunEkle(hedef, 1)
     coklu([
       { tip: 'kaydet', sekme: 'Plan', satir: { id: blok.id, durum: 'kaydirildi' } },
-      { tip: 'kaydet', sekme: 'Plan', satir: { ...blok, id: yeniId('p'), tarih: gunEkle(blok.tarih, 1), durum: 'bekliyor', yayinlandi: true, yayin_tarihi: bugun() } },
+      { tip: 'kaydet', sekme: 'Plan', satir: { ...blok, id: yeniId('p'), tarih: hedef, durum: 'bekliyor', yayinlandi: true, yayin_tarihi: bugun() } },
     ])
     kapat()
-    toast('Yarına kaydırıldı')
+    toast(hedef === gunEkle(bugun(), 1) ? 'Yarına kaydırıldı' : `${gunAdi(hedef)} gününe kaydırıldı`)
   }
 
   if (mod === 'yaptim') {
@@ -584,6 +595,7 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
   return (
     <>
       <p className="kucuk panel-bilgi">{bilgi}</p>
+      {gorevNotu(blok) && <p className="panel-bilgi">{gorevNotu(blok)}</p>}
       {video && secilen && (
         <div className="vd-blok">
           <VideoOynatici video={secilen} konuId={blok.konu_id} planId={blok.id} izlendiSonra={() => setIzlendi(true)} />
@@ -602,7 +614,7 @@ function BlokPanel({ blok, konu, kapat }: { blok: PlanBlok; konu?: Konu; kapat: 
         <li><Bas className="islem" onClick={() => { kapat(); git(`/sayac?plan=${blok.id}`) }}><span className="el">Başla</span><span className="kucuk">sayaçla çalış</span></Bas></li>
         <li><Bas className="islem" onClick={() => setMod('yaptim')}><span className="el">Yaptım</span><span className="kucuk">{video ? 'süreyi gir' : 'soru sayılarını gir'}</span></Bas></li>
         {(blok.durum === 'bekliyor' || blok.durum === 'yapilamadi') && <li><Bas className="islem" onClick={() => (blok.durum === 'yapilamadi' ? isaretKaldir() : setMod('yapamadim'))}><span className="el">{blok.durum === 'yapilamadi' ? 'İşareti kaldır' : 'Yapamadım'}</span><span className="kucuk">{blok.durum === 'yapilamadi' ? 'tekrar bekliyor olsun' : 'sebebini seç, kırmızı olsun'}</span></Bas></li>}
-        {blok.durum !== 'kaydirildi' && <li><Bas className="islem" onClick={kaydir}><span className="el">Kaydır</span><span className="kucuk">yarına al</span></Bas></li>}
+        {blok.durum !== 'kaydirildi' && <li><Bas className="islem" onClick={kaydir}><span className="el">Kaydır</span><span className="kucuk">sonraki güne al</span></Bas></li>}
       </ul>
     </>
   )

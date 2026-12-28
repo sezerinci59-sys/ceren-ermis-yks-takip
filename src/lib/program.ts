@@ -44,6 +44,17 @@ export const konuBitisHedefi = (a: Ayarlar) => gunEkle(a.tyt_tarihi, -BITIS_PAYI
 /** Bu haftadan başlayarak iki haftada bir cuma telafi günü */
 const TELAFI_ILK_HAFTA = '2026-12-28'
 export const telafiGunu = (t: string) => gunNo(t) === 4 && (((gunFarki(TELAFI_ILK_HAFTA, haftaBasi(t)) / 7) % 2) + 2) % 2 === 0
+/** Koçun elle taşıdığı iş, üretildiği günün işi sayılır (telafi cuması başka güne alınsa da telafi kalır) */
+const asilGun = (b: PlanBlok) => { const m = /^o(\d{4})(\d\d)(\d\d)/.exec(b.id); return m ? `${m[1]}-${m[2]}-${m[3]}` : b.tarih }
+/** İzinli gün: yayınlanmış işi olmayan pazar, ya da haftanın iki yanında iş varken boş bırakılmış gün (resmî tatil gibi) */
+export function izinGunu(plan: PlanBlok[], t: string): boolean {
+  const pzt = haftaBasi(t), paz = gunEkle(pzt, 6)
+  const gunler = plan.filter((b) => b.yayinlandi && !b.id.endsWith('-d') && b.tarih >= pzt && b.tarih <= paz).map((b) => b.tarih)
+  if (gunler.includes(t)) return false
+  return gunNo(t) === 6 || (gunler.some((g) => g < t) && gunler.some((g) => g > t))
+}
+/** Koçun işe yazdığı not (programın kendi yazdığı görev adları değil) */
+export const gorevNotu = (b: PlanBlok) => (b.konu_id && b.tip !== 'video' && ![SORU_GOREVI, EK_KONU, PARAGRAF].includes(b.serbest_gorev) ? b.serbest_gorev : '')
 const gunNo = (t: string) => (gunden(t).getDay() + 6) % 7
 const isGunu = (t: string) => gunNo(t) !== 6
 function komsuIsGunu(t: string, yon: 1 | -1): string {
@@ -78,9 +89,9 @@ function yapilamayanlar(plan: PlanBlok[]): string[] {
 
 /** Telafi cuması gelince: o güne kadar yapılamayan konular günün soru tekrarlarının yerine geçer */
 export function telafiDoldur(v: Veri, gun = bugun()): Degisiklik[] {
-  if (!telafiGunu(gun)) return []
-  const yerler = v.Plan.filter((b) => b.tarih === gun && b.yayinlandi && b.tip === 'soru' && konuTakibi(b) && b.durum === 'bekliyor' && !b.id.endsWith('-d'))
+  const yerler = v.Plan.filter((b) => b.tarih === gun && telafiGunu(asilGun(b)) && b.yayinlandi && b.tip === 'soru' && konuTakibi(b) && b.durum === 'bekliyor' && !b.id.endsWith('-d'))
     .sort((x, y) => zaman(x).localeCompare(zaman(y)))
+  if (!yerler.length) return []
   const kalan = yapilamayanlar(v.Plan)
   return yerler.slice(0, kalan.length).map((b, i) => ({ tip: 'kaydet', sekme: 'Plan', satir: { id: b.id, konu_id: kalan[i], tip: 'konu', serbest_gorev: '' } }))
 }

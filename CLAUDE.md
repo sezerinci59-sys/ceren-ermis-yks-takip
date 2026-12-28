@@ -15,7 +15,7 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - 14.00-16.00: bir önceki gece hazırlanan 1 (zor) ya da 2 (kolay) konu; konu anlatımı ve soru.
 - 16.30-18.30: 14.00'tekinin tersi (sözel ise sayısal), soru ağırlıklı.
 - Gece: saat gösterilmez; sıradaki iş gününün 14.00 konusu, video ya da defterden 1 saat.
-- Pazar izin. Pazartesinin gece hazırlığı cumartesi gecesi.
+- Pazar izin; koç pazara iş koyarsa çalışılır, haftanın içinde boş bırakılan gün izin sayılır (`izinGunu`): ceza yok, o güne iş aktarılmaz. Pazartesinin gece hazırlığı cumartesi gecesi.
 - İki haftada bir cuma telafi payı (ilki 1 Ocak 2027): yeni konu yok, yapılamayanlar ve soru tekrarı. **Öğrenci bunun telafi günü olduğunu görmez**, normal gün gibi görünür; koç görür.
 - Felsefe ve din ana sıraya girmez; haftada bir kısa ek konu, cezasız.
 - Paragraf: Pzt, Sal, Per 16.30-17.00'de 20 soru; 16.30 bloğunun içinden, günün süresi uzamaz.
@@ -30,6 +30,9 @@ Depo herkese açık: PIN, kişisel bilgi, net ya da konu cevabı yazma.
 - İstek `Istekler`'de `pr~` ile başlayan kimlikle durur (`src/lib/planIstek.ts`); koç Plan sayfasında görür. Bunlar uygulama geliştirme isteği değildir.
 - Koçun notları ve isteklere cevapları Bugün'de "Koçtan" bölümünde çıkar (`src/lib/koctan.ts`); görüldü işareti `KocNotlari`'nda `g~<istek id>`. Koç "gördü / henüz görmedi" bilgisini görür.
 - Bugün iş yoksa ya da bittiyse Bugün ekranı sıradaki günün planını gösterir.
+
+- Boşu olan her AYT matematik denemesinden sonra Bugün'de "N boşun hangi konulardandı?" kartı çıkar (`src/lib/bosKonular.ts`; yanıt `KocNotlari`'nda `bk~<plan id>`). Koç Haftalık özet'te konuyu ve programdaki yerini görür, önceliği ona göre verir.
+- Koç konulu işe not yazabilir (`gorevNotu`); programın kendi görev adları (paragraf, ek konu...) iş taşınınca korunur.
 
 ## İşaretler ve ceza
 - Yapıldı yeşil, yapılamadı kırmızı. Kırmızıda sebep zorunlu; koç "Gün gün durum"da görür.

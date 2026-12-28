@@ -1,0 +1,97 @@
+import { expect, giris, PIN, saatiSabitle, sunucuBekle, sunucuOku, test, tohumla, type Satir } from './yardimci'
+
+const is = (id: string, tarih: string, bas: string, bit: string, ek: Satir = {}): Satir => ({ id, tarih, baslangic_saati: bas, bitis_saati: bit, konu_id: '', serbest_gorev: '', tip: 'konu', hedef_soru: 0, durum: 'bekliyor', yayinlandi: true, yayin_tarihi: '2026-12-22', sira: 1, ...ek })
+const DENEME = is('o20261223a', '2026-12-23', '10:00', '13:00', { serbest_gorev: 'AYT sayısal denemesi (matematik)', tip: 'deneme', durum: 'yapildi' })
+const SONUC = { id: 'c1', tarih: '2026-12-23', konu_id: '', plan_id: 'o20261223a', tip: 'deneme', sure_dk: 0, cozulen: 40, dogru: 32, yanlis: 3, bos: 5, not: '' }
+
+test('boş konular kartı: çıkar, yazılır, bir daha sorulmaz, koç görür', async ({ page, context, hatalar }, bilgi) => {
+  await saatiSabitle(page, new Date('2026-12-28T09:30:00+03:00'))
+  await tohumla(context, { Plan: [DENEME, is('o20261228a', '2026-12-28', '10:00', '13:00', { serbest_gorev: 'Dershanede tam deneme', tip: 'deneme' }), is('o20270209b1', '2027-02-09', '14:00', '16:00', { konu_id: 'k109' })], Calismalar: [SONUC] })
+  await giris(page, PIN.ogrenci)
+  const kart = page.getByRole('region', { name: 'Boş bıraktığın konular' })
+  await expect(kart).toContainText('5 boşun hangi konulardandı?')
+  // Kapat + geri al
+  await kart.getByRole('button', { name: 'Yazmadan kapat' }).click()
+  await expect(kart).toHaveCount(0)
+  await page.getByRole('button', { name: 'Geri al' }).click()
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: bilgi.outputPath('kart.png') })
+  await kart.getByRole('button', { name: 'Konuları seç' }).click()
+  const arti = (ad: string) => page.getByRole('button', { name: `${ad} artır`, exact: true })
+  await expect(page.getByRole('button', { name: 'Kaydet' })).toBeDisabled()
+  for (let i = 0; i < 3; i++) await arti('Trigonometri').click()
+  await arti('Limit ve Süreklilik').click()
+  await arti('Dönüşüm Geometrisi').click()
+  await expect(arti('Türev')).toBeDisabled()
+  await page.getByRole('button', { name: 'Trigonometri azalt' }).click()
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: bilgi.outputPath('panel.png') })
+  // Yarıda kapatınca yazdıkları durur
+  await page.getByRole('button', { name: 'Sonra' }).click()
+  await kart.getByRole('button', { name: 'Devam et' }).click()
+  await expect(page.getByText('4 / 5')).toBeVisible()
+  await page.getByRole('button', { name: 'Kaydet' }).click()
+  await expect(kart).toHaveCount(0)
+  await sunucuBekle(page, 'KocNotlari', (n) => n.length === 1 && String(n[0].metin).includes('k109'), 'yanıt')
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Bugünün planı' })).toBeVisible()
+  await expect(kart).toHaveCount(0)
+  const db = await sunucuOku(page)
+  expect(db.Calismalar).toHaveLength(1)
+
+  await page.goto('#/ayarlar')
+  await page.getByRole('button', { name: 'Çıkış' }).click()
+  await giris(page, PIN.koc, '#/koc')
+  const bolum = page.getByRole('region', { name: 'Boş bıraktığı konular' })
+  await expect(bolum).toContainText('1 boşun konusunu yazmadı')
+  await expect(bolum.getByRole('listitem').first()).toHaveText(/Trigonometri2 boşdersi 9 Şubat/)
+  await bolum.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: bilgi.outputPath('koc-bos.png') })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(hatalar).toEqual([])
+})
+
+test('iş başka güne taşınınca program notu kaybolmaz; izinli gün ve çalışılan pazar öğrencide doğru görünür', async ({ page, context }, bilgi) => {
+  await saatiSabitle(page, new Date('2026-12-31T20:00:00+03:00'))
+  await tohumla(context, { Plan: [
+    is('o20261231p', '2026-12-31', '16:30', '17:00', { konu_id: 'k003', serbest_gorev: 'Paragraf çalışması', tip: 'soru', hedef_soru: 20, durum: 'yapildi' }),
+    is('o20261231c1', '2026-12-31', '17:00', '18:30', { konu_id: 'k125', tip: 'soru' }),
+    is('o20270101b1', '2027-01-01', '14:00', '16:00', { konu_id: 'k155', serbest_gorev: 'Soru çözümü, takılırsan konuya dön', tip: 'soru' }),
+    is('o20270102b1', '2027-01-03', '14:00', '15:00', { konu_id: 'k153' }),
+  ] })
+  await context.addInitScript(() => { sessionStorage.setItem('koc-plan-gorunum', 'gun'); sessionStorage.setItem('koc-plan-tarih', '2027-01-01') })
+  await giris(page, PIN.koc, '#/koc/plan')
+  await expect(page.locator('.pz-etiket')).toHaveText('Cuma, 1 Ocak')
+  await page.getByRole('button', { name: /^14\.00 / }).first().focus()
+  await page.keyboard.press('Enter')
+  await page.locator('#pz-tarih').fill('2027-01-02')
+  await page.getByRole('button', { name: 'Kaydet' }).last().click()
+  await sunucuBekle(page, 'Plan', (p) => p.find((b) => b.id === 'd~o20270101b1')?.serbest_gorev === 'Soru çözümü, takılırsan konuya dön', 'görev adı korundu')
+  await page.getByRole('button', { name: 'Sonraki' }).click()
+  await expect(page.locator('.pz-etiket')).toHaveText('Cumartesi, 2 Ocak')
+  await page.waitForTimeout(400)
+  await page.getByRole('button', { name: /^14\.00 / }).first().focus()
+  await page.keyboard.press('Enter')
+  await page.locator('#pz-not').fill('Önce konunun videosunu izle')
+  await page.getByRole('button', { name: 'Kaydet' }).last().click()
+  await page.waitForTimeout(400)
+  await page.getByRole('button', { name: /^Değişiklikleri yayınla/ }).click()
+  await sunucuBekle(page, 'Plan', (p) => p.length === 4 && p.find((b) => b.id === 'o20270101b1')?.tarih === '2027-01-02' && p.find((b) => b.id === 'o20270101b1')?.serbest_gorev === 'Önce konunun videosunu izle', 'yayında')
+  await page.getByRole('button', { name: 'Çıkış' }).click()
+
+  // 1 Ocak: izinli; dünden kalan 2 Ocak'a gider
+  await page.clock.setFixedTime(new Date('2027-01-01T11:00:00+03:00'))
+  await giris(page, PIN.ogrenci, '#/')
+  await expect(page.getByText('Bugün izinlisin.')).toBeVisible()
+  await sunucuBekle(page, 'Plan', (p) => p.find((b) => b.id === 'o20261231c1-d')?.tarih === '2027-01-02', 'izinli gün atlandı')
+  await sunucuBekle(page, 'Cezalar', (c) => c.every((x) => x.tarih !== '2027-01-01'), 'izin günü cezasız')
+  await expect(page.locator('.plan-sonraki')).toContainText('Önce konunun videosunu izle')
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: bilgi.outputPath('izin.png') })
+  // 3 Ocak pazar: iş görünür
+  await page.clock.setFixedTime(new Date('2027-01-03T11:00:00+03:00'))
+  await page.reload()
+  await expect(page.locator('.plan')).toContainText('Coğrafi Konum ve Harita Bilgisi')
+  await expect(page.getByText('Bugün izinlisin.')).toHaveCount(0)
+})

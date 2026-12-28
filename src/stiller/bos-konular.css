@@ -1,0 +1,16 @@
+.bk-kart { margin: 18px var(--kenar) 4px; padding: 12px 0 16px; border-top: 1.5px solid var(--murekkep); border-bottom: 1px solid var(--cizgi); }
+.bk-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.bk-ust h2 { font: 400 26px/1.2 var(--el); padding-top: 6px; }
+.bk-kapat { flex: none; width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; font-size: 28px; line-height: 1; color: var(--soluk); }
+.bk-ac { margin-top: 12px; }
+.bk-sayac { margin-bottom: 6px; }
+.bk-liste { max-height: 52dvh; overflow-y: auto; overscroll-behavior: contain; }
+.bk-liste h3 { margin: 12px 0 4px; font-weight: 500; }
+.bk-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 44px 26px 44px; align-items: center; min-height: 48px; }
+.bk-liste li.secili .bk-ad { font-weight: 500; }
+.bk-liste .sayi-dugme[disabled] { opacity: 0.25; }
+.bk-n { text-align: center; font-weight: 500; font-size: 18px; }
+.bk-deneme { margin-bottom: 16px; }
+.bk-koc { margin-top: 6px; }
+.bk-koc li { display: grid; grid-template-columns: minmax(0, 1fr) auto 9.5em; gap: 14px; align-items: baseline; padding: 9px 0; }
+.bk-koc li > :last-child { text-align: right; }
